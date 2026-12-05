@@ -161,6 +161,9 @@ h3{font-size:15px;margin:0}
 .cpn-open{flex:none;font-size:13px;font-weight:700;color:var(--accent-text);border:1px solid var(--accent);border-radius:6px;padding:9px 12px;text-decoration:none}
 .nw{white-space:nowrap}
 .cpn-tips{border-top:1px solid var(--line);margin:0}
+.saved{display:flex;flex-direction:column;gap:6px;border-color:var(--accent)}
+.saved .big{color:var(--accent-text)}
+.saved-none{margin:0}
 .stop{font-family:var(--f-display);background:var(--ink);color:var(--surface);width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;flex:none}
 .big{font-family:var(--f-num);font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:2px;overflow:hidden}
@@ -230,7 +233,7 @@ ko:{app:'일본 쇼핑 비서',sub:'어디가 제일 싼지, 아직 남아있는
  twOver:'초과분은 품목별 세율로 공항에서 과세돼요. 금액이 크면 자진신고하세요.',
  tipKR:'출국 전 국내 면세점에서 산 물건도 합산돼요. 직접 추가해 두세요.',
  addItem:'구매 직접 추가',name:'물건 이름',yen:'가격 (엔)',type:'종류',amount:'용량/수량',ml:'ml',sticks:'개비',add:'추가',
- example:'예시',clearEx:'예시 지우기',purchases:'구매 기록',noPurch:'기록된 구매가 없어요.',
+ example:'예시',clearEx:'예시 지우기',purchases:'구매 기록',cpSaved:'이번 여행에서 쿠폰으로 아낀 돈',cpSavedN:'쿠폰 쓴 매장 {n}곳',cpSavedNone:'아직 쿠폰으로 아낀 돈이 없어요. 장바구니에서 구매 완료를 누르면 쿠폰 할인이 여기에 쌓여요.',noPurch:'기록된 구매가 없어요.',
  lang:'언어',home:'국적 (입국 기준)',city:'쇼핑 지역',rates:'환율 (예시값, 직접 수정)',rKRW:'1엔 = 원',rTWD:'1엔 = 대만달러',rUSD:'1달러 = 엔',close:'닫기',
  korea:'한국',taiwan:'대만',tokyo:'도쿄 신주쿠',osaka:'오사카 난바',disclaim:'세금 계산은 참고용이에요. 정확한 금액은 세관에서 확정돼요.',m:'m',
  snapBtn:'가격표 찍어서 제보',snapFind:'가격표 찍어서 찾기',quickLabel:'자주 찾는 말',seenLabel:'최근 본 상품',staffBtn:'점원에게 보여주기',ckBtn:'계산대에서 보여주기',ckCoupon:'이 쿠폰 쓸게요',ckTaxfree:'면세로 해 주세요',ckPassport:'여권 여기 있어요',ckTotal:'예상 결제 금액',ckSteps:'결제 전에 쿠폰 화면을 먼저 보여 주세요|면세는 여권 실물이 필요해요|결제한 뒤에는 쿠폰을 쓸 수 없어요',ckShot:'스크린샷 쿠폰은 안 돼요. 쿠폰 페이지를 열어서 보여 주세요.',map:'지도',staffMean:'이 상품 어디 있어요?|이 상품 재고 있어요?|면세로 살 수 있어요?',staffTabs:'어디 있어요?|재고 있어요?|면세 돼요?',staffClose:'화면을 누르면 닫혀요',quick:'파스,선크림,감기약,안약,위장약,진통제,마스크팩,립밤',findTitle:'가격표로 찾기',viewFound:'이 상품 보기',findDesc:'가격표나 선반 라벨을 찍으면 어떤 상품인지 찾아줘요. 가격이 맞으면 그대로 제보할 수도 있어요.',snapTitle:'가격표 제보',snapDesc:'가격표나 선반 라벨을 찍으면 상품과 가격을 읽어서 채워줘요. 틀린 부분은 고쳐서 올려주세요.',
@@ -269,7 +272,7 @@ zh:{app:'日本購物小幫手',sub:'哪裡最便宜、還有沒有貨',sample:'
  twOver:'超過部分會在機場依品項稅率課稅，金額大時請主動申報。',
  tipKR:'出國前在韓國免稅店買的也要合計，請自行加入。',
  addItem:'手動新增購買',name:'物品名稱',yen:'價格（日圓）',type:'種類',amount:'容量/數量',ml:'ml',sticks:'支',add:'新增',
- example:'範例',clearEx:'清除範例',purchases:'購買紀錄',noPurch:'還沒有購買紀錄。',
+ example:'範例',clearEx:'清除範例',purchases:'購買紀錄',cpSaved:'這趟旅行用優惠券省下的錢',cpSavedN:'用了優惠券的店 {n} 家',cpSavedNone:'還沒有用優惠券省下的錢。在購物車按下已購買後，優惠券折扣會累積在這裡。',noPurch:'還沒有購買紀錄。',
  lang:'語言',home:'國籍（入境標準）',city:'購物地區',rates:'匯率（範例值，可自行修改）',rKRW:'1日圓 = 韓元',rTWD:'1日圓 = 新台幣',rUSD:'1美元 = 日圓',close:'關閉',
  korea:'韓國',taiwan:'台灣',tokyo:'東京 新宿',osaka:'大阪 難波',disclaim:'稅額僅供參考，實際金額以海關為準。',m:'m',
  snapBtn:'拍價格標籤回報',snapFind:'拍價格標籤搜尋',quickLabel:'常用關鍵字',seenLabel:'最近看過',staffBtn:'給店員看',ckBtn:'結帳時出示',ckCoupon:'我要用這張優惠券',ckTaxfree:'麻煩幫我辦免稅',ckPassport:'這是我的護照',ckTotal:'預估付款金額',ckSteps:'付款前先出示優惠券畫面|免稅需要護照正本|付款後就不能用優惠券了',ckShot:'不接受截圖的優惠券，請打開優惠券頁面出示。',map:'地圖',staffMean:'這個商品在哪裡？|這個商品還有庫存嗎？|可以免稅購買嗎？',staffTabs:'在哪裡？|有庫存嗎？|可以免稅嗎？',staffClose:'點一下畫面即可關閉',quick:'貼布,防曬,感冒藥,眼藥水,胃藥,止痛,面膜,護唇膏',findTitle:'用價格標籤搜尋',viewFound:'查看此商品',findDesc:'拍下價格標籤或貨架標示，會幫你找出是哪個商品。價格正確的話也可以直接回報。',snapTitle:'價格標籤回報',snapDesc:'拍下價格標籤或貨架標示，會自動讀取商品與價格。有錯請修正後再送出。',
@@ -505,6 +508,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const yen=n=>'¥'+Math.round(n).toLocaleString('ja-JP');
 // Rough amount in the traveler's home currency, shown under yen prices.
 const hm=n=>`<span class="hm">${homeAmt(n)}</span>`;
+// Yen the coupon takes off one stop, against the tax-included shelf prices.
+const cpnYen=g=>Math.max(0,g.lines.reduce((n,l)=>n+withTax(l.b,l.p)*l.q,0)-Math.round(g.paid));
 const homeAmt=n=>S.home==='KR'?'≈ '+Math.round(n*S.rates.krw).toLocaleString('ko-KR')+'원':'≈ NT$'+Math.round(n*S.rates.twd).toLocaleString('zh-TW');
 const pname=p=>p[S.lang]||p.ko;
 const sname=s=>s[S.lang]||s.ko;
@@ -756,7 +761,7 @@ function viewList(){
   const got=new Set((S.got||[]).filter(id=>S.list.some(l=>l.id===id)));
   const groups=plan.groups.map((g,i)=>{
     const need=Math.ceil(5000-g.sub);const shown=g.lines.reduce((n,l)=>n+withTax(l.b,l.p)*l.q,0);
-    const cpnIn=Math.max(0,shown-Math.round(g.paid)),refIn=Math.round(g.paid)-Math.round(g.net);
+    const cpnIn=cpnYen(g),refIn=Math.round(g.paid)-Math.round(g.net);
     const gotN=g.lines.filter(l=>got.has(l.p.id)).length;
     return `<div class="group">
       <div class="between"><div class="row"><span class="stop">${i+1}</span><h3>${esc(sname(g.st))}</h3><span class="small muted num">${g.st.dist}${t('m')}</span>${mapLink(g.st)}${gotN?`<span class="got${gotN===g.lines.length?' all':''}">${gotN===g.lines.length?t('gotAll'):`${t('gotMark')} ${gotN}/${g.lines.length}`}</span>`:''}</div>
@@ -811,6 +816,14 @@ function capInfo(){const KR=S.home==='KR';let gen=0;
   S.purchases.forEach(x=>{if(x.type==='general'||(!KR&&x.type==='perfume'))gen+=x.yen;});
   return {gen,limit:KR?800:35000,conv:y=>KR?y/S.rates.usd:y*S.rates.twd,
     fmt:v=>KR?'$'+Math.round(v).toLocaleString('en-US'):'NT$'+Math.round(v).toLocaleString('zh-TW')};}
+// Running total of coupon discounts recorded with each finished stop.
+function savedHTML(){
+  const used=S.purchases.filter(x=>x.cpn>0),sum=used.reduce((n,x)=>n+x.cpn,0);
+  if(!sum)return `<p class="small muted saved-none">${t('cpSavedNone')}</p>`;
+  return `<div class="card pad saved"><span class="small muted">${t('cpSaved')}</span>
+    <div class="row" style="align-items:baseline"><span class="big">${yen(sum)}</span><span class="muted num">${homeAmt(sum)}</span></div>
+    <span class="small muted">${t('cpSavedN',{n:used.length})}</span></div>`;
+}
 function viewTrack(){
   const KR=S.home==='KR';let gen=0,alcMl=0,alcN=0,alcYen=0,tob=0,perf=0;
   S.purchases.forEach(x=>{if(x.type==='general')gen+=x.yen;else if(x.type==='alcohol'){alcMl+=x.vol||0;alcN++;alcYen+=x.yen;}else if(x.type==='tobacco')tob+=x.vol||0;else if(x.type==='perfume'){perf+=x.vol||0;if(!KR)gen+=x.yen;}});
@@ -837,7 +850,7 @@ function viewTrack(){
     ${KR?lim(t('perfume'),perf<=100,perf+'ml',t('perfKR')):''}</div>`;
   const hasEx=S.purchases.some(x=>x.ex);
   const list=S.purchases.length?S.purchases.map((x,i)=>`<div class="li"><div><div class="rank-name">${esc(typeof x.n==='object'?(x.n[S.lang]||x.n.ko):x.n)}</div>
-     <div class="row small muted"><span>${t(x.type)}${x.vol?` · ${x.vol}${x.type==='tobacco'?t('sticks'):'ml'}`:''}</span>${x.ex?`<span class="pill warn">${t('example')}</span>`:''}</div></div>
+     <div class="row small muted"><span>${t(x.type)}${x.vol?` · ${x.vol}${x.type==='tobacco'?t('sticks'):'ml'}`:''}</span>${x.ex?`<span class="pill warn">${t('example')}</span>`:''}${x.cpn?`<span class="pill accent">${t('couponApplied',{c:x.cpn.toLocaleString('ja-JP')})}</span>`:''}</div></div>
      <div class="row"><span class="price">${yen(x.yen)}</span><button class="del" data-a="delp" data-v="${i}" aria-label="${S.lang==='ko'?'삭제':'刪除'}">✕</button></div></div>`).join(''):`<div class="empty">${t('noPurch')}</div>`;
   return `<div><h2>${t('trackTitle')}</h2><span class="small muted">${KR?t('trackKR'):t('trackTW')}</span></div>
    <div class="card pad" style="display:flex;flex-direction:column;gap:10px">
@@ -846,6 +859,7 @@ function viewTrack(){
      <div class="bar ${cls}" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
      <span class="small muted">${yen(gen)}</span>
    </div>
+   ${savedHTML()}
    ${taxBox}${limits}
    ${KR?`<p class="small muted" style="margin:0">${t('tipKR')}</p>`:''}
    <div class="card"><div class="pad between" style="border-bottom:1px solid var(--line)"><h3>${t('purchases')}</h3>${hasEx?`<button class="chip-btn" data-a="clearex">${t('clearEx')}</button>`:''}</div>${list}</div>
@@ -1077,7 +1091,7 @@ const A={
  got:v=>{const g=new Set(S.got||[]);g.has(v)?g.delete(v):g.add(v);S.got=[...g];const y=window.scrollY;render();window.scrollTo(0,y);},
  report:v=>{const[sid,pid,st]=v.split('|');const k=sid+'|'+pid;S.reports[k]={st,at:Date.now()};
    const live=shareReport(k,{st});toast(live?t('reportedShared'):t('reported'));render();},
- done:()=>{const{plan}=computePlan();plan.groups.forEach(g=>{const n=g.lines.map(l=>pname(l.p)).join(', ');S.purchases.push({n:sname(g.st)+' · '+n,yen:Math.round(g.net),type:'general'});});
+ done:()=>{const{plan}=computePlan();plan.groups.forEach(g=>{const n=g.lines.map(l=>pname(l.p)).join(', ');const c=g.cpn?cpnYen(g):0;S.purchases.push({n:sname(g.st)+' · '+n,yen:Math.round(g.net),type:'general',...(c?{cpn:c}:{})});});
    S.list=[];S.got=[];S.tab='track';toast(t('recorded'));window.scrollTo(0,0);render();},
  delp:v=>{S.purchases.splice(+v,1);render();},
  clearex:()=>{S.purchases=S.purchases.filter(x=>!x.ex);render();},
