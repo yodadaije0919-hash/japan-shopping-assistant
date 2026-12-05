@@ -161,6 +161,8 @@ h3{font-size:15px;margin:0}
 .cpn-open{flex:none;font-size:13px;font-weight:700;color:var(--accent-text);border:1px solid var(--accent);border-radius:6px;padding:9px 12px;text-decoration:none}
 .nw{white-space:nowrap}
 .cpn-tips{border-top:1px solid var(--line);margin:0}
+.cpn-basis{margin:0;border-bottom:1px solid var(--line)}
+.cpn-lost{color:var(--bad)}
 .saved{display:flex;flex-direction:column;gap:6px;border-color:var(--accent)}
 .saved .big{color:var(--accent-text)}
 .saved-none{margin:0}
@@ -216,7 +218,7 @@ ko:{app:'일본 쇼핑 비서',sub:'어디가 제일 싼지, 아직 남아있는
  search:'상품 이름으로 찾기 (예: 동전파스)',noResult:'찾는 상품이 없어요. 다른 이름이나 분류로 찾아보세요.',more:'더 보기 · 남은 {n}개',sortLabel:'정렬',sortPop:'인기순',sortCheap:'싼 순',all:'전체',med:'의약품',cos:'화장품',food:'과자·식품',life:'생활용품',
  back:'← 목록',storesNear:'{city} 근처 매장',taxIn:'세금 포함',afterRefund:'면세 환급 후',notCarried:'취급 안 함',
  ok:'재고 있음',low:'얼마 안 남음',out:'품절',agoMin:'{m}분 전',agoH:'{h}시간 전',people:'{n}명 제보',mine:'내 제보',
- have:'있어요',soldout:'품절이에요',reported:'제보 고마워요. 시제품에서는 이 기기에만 저장돼요.',couponUpTo:'쿠폰 최대 {p}%',couponAny:'쿠폰 {p}%',couponUntil:'{d}까지',couponEst:'조건 추정',couponTerms:'쿠폰 조건',couponNext:'¥{need} 더 사면 쿠폰 {p}%',fillHead:'이걸 담으면 쿠폰 {p}%',fillCost:'실제 +¥{x}',fillNote:'실제 금액은 쿠폰·면세를 넣은 경로 합계가 늘어나는 만큼이에요. 필요한 물건일 때만 담으세요.',cpHead:'쓸 수 있는 쿠폰',cpOpen:'쿠폰 열기',cpInPlan:'동선에 있음',cpTier:'¥{min} 이상 {p}%',cpAfter:'할인 후 ¥{n} 이상',cpBicScope:'약·화장품·생활용품',cpTips:'계산대에서: 결제 전에 쿠폰 화면을 보여 주세요. 결제한 뒤에는 적용이 안 되고, 다른 할인과는 같이 못 써요. 돈키호테는 스크린샷이 안 돼요.',
+ have:'있어요',soldout:'품절이에요',reported:'제보 고마워요. 시제품에서는 이 기기에만 저장돼요.',couponUpTo:'쿠폰 최대 {p}%',couponAny:'쿠폰 {p}%',couponUntil:'{d}까지',couponEst:'조건 추정',couponTerms:'쿠폰 조건',couponNext:'¥{need} 더 사면 쿠폰 {p}%',fillHead:'이걸 담으면 쿠폰 {p}%',fillCost:'실제 +¥{x}',fillNote:'실제 금액은 쿠폰·면세를 넣은 경로 합계가 늘어나는 만큼이에요. 필요한 물건일 때만 담으세요.',cpHead:'쓸 수 있는 쿠폰',cpEndsTrip:'{d}에 끝나요. 그 전에 가세요',cpBasis:'여행 날짜 {a} ~ {b} 기준',cpLostOne:'{s}({d} 끝)',cpLostTrip:'여행 땐 못 써요: {list}',cpLostStop:'쿠폰이 {d}에 끝나서 여행 땐 못 써요',tripDates:'여행 날짜 (쿠폰을 이 날짜 기준으로 계산)',tripFrom:'시작',tripTo:'끝',cpOpen:'쿠폰 열기',cpInPlan:'동선에 있음',cpTier:'¥{min} 이상 {p}%',cpAfter:'할인 후 ¥{n} 이상',cpBicScope:'약·화장품·생활용품',cpTips:'계산대에서: 결제 전에 쿠폰 화면을 보여 주세요. 결제한 뒤에는 적용이 안 되고, 다른 할인과는 같이 못 써요. 돈키호테는 스크린샷이 안 돼요.',
  addList:'장바구니에 담기',added:'장바구니에 담았어요',inList:'장바구니에 {q}개 있어요',
  listTitle:'내 장바구니',listEmpty:'아직 담은 상품이 없어요. 인기나 가격비교 탭에서 담아보세요.',
  planTitle:'추천 쇼핑 동선',planDesc:'품절 제보가 있는 매장은 빼고, 면세와 쿠폰을 계산해서 골랐어요.',gotAll:'다 담았어요',emptyPicks:'관광객이 많이 사는 상품',findMore:'가격비교에서 더 찾기',capUse:'다 사면 면세한도 {lim} 중 {use}',capPrev:'이미 산 것 {p} 포함',capOver:'{n} 넘어요',gotMark:'집었어요',
@@ -255,7 +257,7 @@ zh:{app:'日本購物小幫手',sub:'哪裡最便宜、還有沒有貨',sample:'
  search:'搜尋商品名稱（例：樂膚貼）',noResult:'找不到商品，請換個名稱或分類試試。',more:'顯示更多・還有 {n} 項',sortLabel:'排序',sortPop:'熱門',sortCheap:'最便宜',all:'全部',med:'醫藥品',cos:'美妝',food:'零食食品',life:'生活用品',
  back:'← 列表',storesNear:'{city}附近店家',taxIn:'含稅',afterRefund:'退稅後',notCarried:'未販售',
  ok:'有貨',low:'剩不多',out:'缺貨',agoMin:'{m}分鐘前',agoH:'{h}小時前',people:'{n}人回報',mine:'我的回報',
- have:'有貨',soldout:'缺貨了',reported:'謝謝回報，原型中只存在這台裝置。',couponUpTo:'優惠券最高 {p}%',couponAny:'優惠券 {p}%',couponUntil:'至 {d}',couponEst:'條件推估',couponTerms:'優惠券條件',couponNext:'再買¥{need}可用優惠券 {p}%',fillHead:'加購這個可用優惠券 {p}%',fillCost:'實際 +¥{x}',fillNote:'實際金額是含優惠券與免稅後路線總額增加的部分。需要的東西再加購就好。',cpHead:'可用優惠券',cpOpen:'打開優惠券',cpInPlan:'在路線中',cpTier:'滿¥{min} {p}%',cpAfter:'折扣後滿¥{n}',cpBicScope:'藥品・化妝品・日用品',cpTips:'結帳時：請在付款前出示優惠券畫面，付款後無法套用，也不能與其他折扣併用。唐吉訶德不接受截圖。',
+ have:'有貨',soldout:'缺貨了',reported:'謝謝回報，原型中只存在這台裝置。',couponUpTo:'優惠券最高 {p}%',couponAny:'優惠券 {p}%',couponUntil:'至 {d}',couponEst:'條件推估',couponTerms:'優惠券條件',couponNext:'再買¥{need}可用優惠券 {p}%',fillHead:'加購這個可用優惠券 {p}%',fillCost:'實際 +¥{x}',fillNote:'實際金額是含優惠券與免稅後路線總額增加的部分。需要的東西再加購就好。',cpHead:'可用優惠券',cpEndsTrip:'{d} 結束，請在那之前去',cpBasis:'以旅行日期 {a} ~ {b} 計算',cpLostOne:'{s}（{d} 結束）',cpLostTrip:'旅行時無法使用：{list}',cpLostStop:'優惠券 {d} 結束，旅行時無法使用',tripDates:'旅行日期（優惠券以此日期計算）',tripFrom:'開始',tripTo:'結束',cpOpen:'打開優惠券',cpInPlan:'在路線中',cpTier:'滿¥{min} {p}%',cpAfter:'折扣後滿¥{n}',cpBicScope:'藥品・化妝品・日用品',cpTips:'結帳時：請在付款前出示優惠券畫面，付款後無法套用，也不能與其他折扣併用。唐吉訶德不接受截圖。',
  addList:'加入購物清單',added:'已加入購物清單',inList:'清單裡有{q}個',
  listTitle:'我的購物清單',listEmpty:'還沒有加入商品，到熱門或比價頁加入吧。',
  planTitle:'推薦購物路線',planDesc:'排除有缺貨回報的店家，計算免稅與優惠券後挑選。',gotAll:'全部拿齊了',emptyPicks:'觀光客常買的商品',findMore:'到比價頁找更多',capUse:'全部買下後，免稅額度 {lim} 已用 {use}',capPrev:'含已購買 {p}',capOver:'超過 {n}',gotMark:'已拿',
@@ -452,7 +454,16 @@ const CHAINS=[
 // Bic Camera gives 5% on drugs/cosmetics/daily goods when the total after the coupon is 5,000 yen or more.
 const CP_HINT=10000; // only nudge toward the next coupon tier when it is within reach
 const today=()=>new Date().toLocaleDateString('sv-SE');
-const cpLive=st=>st.cp&&(!st.cp.until||st.cp.until>=today())?st.cp:null;
+// Coupons are judged on the day the user will shop: the trip's first day when one is set and still ahead, else today.
+const isDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d);
+const tripFrom=()=>S.trip&&isDay(S.trip.from)?S.trip.from:'',tripTo=()=>!tripFrom()?'':isDay(S.trip.to)&&S.trip.to>=S.trip.from?S.trip.to:S.trip.from;
+const shopDay=()=>{const d=today(),f=tripFrom();return f>d?f:d;};
+const cpLive=st=>st.cp&&(!st.cp.until||st.cp.until>=shopDay())?st.cp:null;
+const dotDate=d=>d.replace(/-/g,'.');
+// A coupon that is valid now but ends before the trip starts.
+const cpLost=st=>!!(st.cp&&st.cp.until&&st.cp.until>=today()&&!cpLive(st));
+// End date text; a warning when the coupon ends partway through the trip.
+const cpUntilTxt=c=>!c.until?'':c.until<tripTo()?t('cpEndsTrip',{d:dotDate(c.until)}):t('couponUntil',{d:dotDate(c.until)});
 function cpRate(st,gross){const c=cpLive(st);if(!c)return 0;let p=0;for(const[min,r]of c.tiers)if(gross>=min)p=r;
   return c.after&&gross*(1-p/100)<c.after?0:p;}
 function cpNext(st,gross){const c=cpLive(st);const n=c&&c.tiers.find(([min])=>gross<min);return n?{need:n[0]-gross,p:n[1]}:null;}
@@ -460,7 +471,7 @@ const cpSrc=c=>typeof c.src==='string'?c.src:c.src[S.lang]||c.src.ko;
 const cpLink=(c,label)=>`<a class="maplink" href="${cpSrc(c)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 function cpLabel(st){const c=cpLive(st);if(!c)return'';const max=c.tiers[c.tiers.length-1][1];
   const head=c.tiers.length>1?t('couponUpTo',{p:max}):t('couponAny',{p:max});
-  return [head,c.until?t('couponUntil',{d:c.until.replace(/-/g,'.')}):'',c.est?t('couponEst'):''].filter(Boolean).join(' · ');}
+  return [head,cpUntilTxt(c),c.est?t('couponEst'):''].filter(Boolean).join(' · ');}
 const DIST={tokyo:{donki:240,matsukiyo:120,cocokara:410,sugi:650,daikoku:880,bic:330},
             osaka:{donki:180,matsukiyo:300,cocokara:520,sugi:760,daikoku:140,bic:610}};
 
@@ -546,11 +557,14 @@ function couponsHTML(){
   const maxP=c=>c.tiers[c.tiers.length-1][1];
   const rows=CHAINS.filter(cpLive).sort((a,b)=>(inPlan.has(b.id)-inPlan.has(a.id))||(maxP(b.cp)-maxP(a.cp))).map(st=>{const c=st.cp;
     const tiers=c.tiers.map(([min,p])=>`<span class="nw">${min?t('cpTier',{min:min.toLocaleString('ja-JP'),p}):`${p}%`}</span>`).join(' · ');
-    const extra=[c.scope?t(c.scope):'',c.after?t('cpAfter',{n:c.after.toLocaleString('ja-JP')}):'',c.until?t('couponUntil',{d:c.until.replace(/-/g,'.')}):'',c.est?t('couponEst'):''].filter(Boolean).join(' · ');
+    const extra=[c.scope?t(c.scope):'',c.after?t('cpAfter',{n:c.after.toLocaleString('ja-JP')}):'',cpUntilTxt(c),c.est?t('couponEst'):''].filter(Boolean).join(' · ');
     return `<div class="cpn-row"><div class="cpn-meta"><span class="row"><b>${esc(sname(st))}</b>${inPlan.has(st.id)?`<span class="pill accent">${t('cpInPlan')}</span>`:''}</span>
       <span class="small num">${tiers}</span>${extra?`<span class="small muted">${extra}</span>`:''}</div>
       <a class="cpn-open" href="${cpSrc(c)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(sname(st)+' '+t('cpOpen'))}">${t('cpOpen')}</a></div>`;}).join('');
-  return rows?`<h3 class="sub-h">${t('cpHead')}</h3><div class="card">${rows}<p class="small muted pad cpn-tips">${t('cpTips')}</p></div>`:'';
+  const lost=CHAINS.filter(cpLost).map(st=>t('cpLostOne',{s:sname(st),d:dotDate(st.cp.until)})).join(', ');
+  const basis=tripFrom()?`<p class="small muted pad cpn-basis">${t('cpBasis',{a:dotDate(tripFrom()),b:dotDate(tripTo())})}</p>`:'';
+  const lostP=lost?`<p class="small pad cpn-tips cpn-lost">${t('cpLostTrip',{list:esc(lost)})}</p>`:'';
+  return rows||lost?`<h3 class="sub-h">${t('cpHead')}</h3><div class="card">${basis}${rows}${lostP}<p class="small muted pad cpn-tips">${t('cpTips')}</p></div>`:'';
 }
 function viewHome(){
   const tour=S.rank==='tourist';
@@ -771,7 +785,8 @@ function viewList(){
         `<span class="pill warn">${t('taxfreeNo')}</span><span class="small muted">${t('needMore',{need:need.toLocaleString('ja-JP'),ref:Math.floor(5000*.1).toLocaleString('ja-JP')})}</span>`}
         ${g.cpn?`<span class="pill accent">${t('couponApplied',{c:cpnIn.toLocaleString('ja-JP')})}</span>`:''}
         ${(()=>{const n=cpNext(g.st,g.gross);return n&&n.need<=CP_HINT?`<span class="small muted">${t('couponNext',{need:Math.ceil(n.need).toLocaleString('ja-JP'),p:n.p})}</span>`:'';})()}
-        ${cpLive(g.st)?cpLink(cpLive(g.st),t('couponTerms')):''}</div>
+        ${cpLive(g.st)?cpLink(cpLive(g.st),t('couponTerms')):''}
+        ${cpLost(g.st)?`<span class="small cpn-lost">${t('cpLostStop',{d:dotDate(g.st.cp.until)})}</span>`:''}</div>
       ${fillHTML(g,plan.total)}
       ${g.cpn||g.elig?`<button class="btn ghost ck-btn" data-a="checkout" data-v="${g.st.id}">${t('ckBtn')}</button>`:''}
     </div>`;}).join('');
@@ -882,6 +897,9 @@ function openSettings(){
       <label>${t('lang')}<select id="sLang"><option value="ko">한국어</option><option value="zh">繁體中文</option></select></label>
       <label>${t('home')}<select id="sHome"><option value="KR">${t('korea')}</option><option value="TW">${t('taiwan')}</option></select></label>
       <label class="full">${t('city')}<select id="sCity"><option value="tokyo">${t('tokyo')}</option><option value="osaka">${t('osaka')}</option></select></label>
+      <span class="full small muted">${t('tripDates')}</span>
+      <label>${t('tripFrom')}<input id="sFrom" type="date" value="${tripFrom()}"></label>
+      <label>${t('tripTo')}<input id="sTo" type="date" value="${tripFrom()&&S.trip.to?tripTo():''}" min="${tripFrom()}"></label>
       <span class="full small muted">${t('rates')}</span>
       <label>${t('rKRW')}<input id="sKRW" type="number" inputmode="decimal" min="0" step="0.01" value="${S.rates.krw}"></label>
       <label>${t('rTWD')}<input id="sTWD" type="number" inputmode="decimal" min="0" step="0.001" value="${S.rates.twd}"></label>
@@ -1138,6 +1156,9 @@ document.addEventListener('change',e=>{
   if(id==='sHome'){S.home=e.target.value;render();}
   if(id==='sCity'){S.city=e.target.value;render();}
   if(id==='sKRW'||id==='sTWD'||id==='sUSD')render();
+  if(id==='sFrom'||id==='sTo'){let from=document.getElementById('sFrom').value,to=document.getElementById('sTo').value;
+    if(!from)to='';else if(to&&to<from)to=from;
+    S.trip=from?{from,to}:null;save();openSettings();render();}
   if(id==='nStore'&&SN){SN.sid=e.target.value;snapDerived();}
   if(id==='nProd'&&SN){SN.pid=e.target.value;snapDerived();}
   if(id==='nPhoto'&&SN&&e.target.files&&e.target.files[0]){const me=SN;shrink(e.target.files[0]).then(b=>{if(SN!==me)return;if(SN.url)URL.revokeObjectURL(SN.url);
