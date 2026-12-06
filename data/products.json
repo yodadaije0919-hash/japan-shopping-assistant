@@ -1,6 +1,6 @@
 {
  "source": "Yahoo!ショッピング 商品検索API v3",
- "fetchedAt": "2026-11-16T04:13:24.984Z",
+ "fetchedAt": "2026-12-06T03:22:49.178Z",
  "products": [
   {
    "id": "roihi",
@@ -1510,6 +1510,116 @@
    },
    "reviews": 67,
    "needs_review": []
+  },
+  {
+   "id": "biorefoam",
+   "cat": "wash",
+   "query": "ビオレ マシュマロホイップ モイスチャー 150ml",
+   "jan": "4901301250162",
+   "name_ja": "ビオレ マシュマロホイップ モイスチャー本体 150ml 花王 返品種別A",
+   "brand": "Biore",
+   "image": "https://item-shopping.c.yimg.jp/i/j/joshin_4901301250162-73-30001049",
+   "online": {
+    "median": 666,
+    "min": 560,
+    "sellers": 28
+   },
+   "reviews": 11,
+   "needs_review": [
+    "JAN 미확정 (검색 결과 최다 JAN)"
+   ]
+  },
+  {
+   "id": "hadalabofoam",
+   "cat": "wash",
+   "query": "肌ラボ 極潤 泡洗顔 160ml",
+   "jan": "4987241199556",
+   "name_ja": "肌ラボ 極潤 ヒアルロン泡洗顔 160mL 洗顔料 保湿 ワセリン配合",
+   "brand": "肌ラボ",
+   "image": "https://item-shopping.c.yimg.jp/i/j/rd-lohaco_2643091",
+   "online": {
+    "median": 660,
+    "min": 529,
+    "sellers": 19
+   },
+   "reviews": 262,
+   "needs_review": [
+    "JAN 미확정 (검색 결과 최다 JAN)"
+   ]
+  },
+  {
+   "id": "dhcoil",
+   "cat": "wash",
+   "query": "DHC 薬用ディープクレンジングオイル 200ml",
+   "jan": "4511413514481",
+   "name_ja": "DHC 薬用ディープクレンジングオイル L オリーブオイル メイク落とし 200ml",
+   "brand": "DHC",
+   "image": "https://item-shopping.c.yimg.jp/i/j/kito_4511413514481-2",
+   "online": {
+    "median": 2717,
+    "min": 2680,
+    "sellers": 3
+   },
+   "reviews": 1,
+   "needs_review": [
+    "JAN 미확정 (검색 결과 최다 JAN)"
+   ]
+  },
+  {
+   "id": "softymo",
+   "cat": "wash",
+   "query": "ソフティモ スピーディ クレンジングオイル 240ml",
+   "jan": "4971710576214",
+   "name_ja": "コーセーコスメポート　ソフティモ　スピーディ　クレンジングオイル　240mL",
+   "brand": "KOSE",
+   "image": "https://item-shopping.c.yimg.jp/i/j/ladydrugheartshop_4971710576214",
+   "online": {
+    "median": 767,
+    "min": 632,
+    "sellers": 19
+   },
+   "reviews": 2,
+   "needs_review": [
+    "JAN 미확정 (검색 결과 최다 JAN)"
+   ]
+  },
+  {
+   "id": "bifesta",
+   "cat": "wash",
+   "query": "ビフェスタ クレンジングローション ブライトアップ 400ml",
+   "jan": "4902806113112",
+   "name_ja": "ビフェスタ ミセラークレンジングウォーター ブライトアップ 400ml マンダム [クレンジングローション 拭き取り オイルフリー 化粧落とし 洗顔] 爆買",
+   "brand": "Bifesta",
+   "image": "https://item-shopping.c.yimg.jp/i/j/hc7_4902806113112",
+   "online": {
+    "median": 1175,
+    "min": 1175,
+    "sellers": 1
+   },
+   "reviews": 1,
+   "needs_review": [
+    "JAN 미확정 (검색 결과 최다 JAN)",
+    "같은 JAN 판매처 1곳뿐"
+   ]
+  },
+  {
+   "id": "suisai",
+   "cat": "wash",
+   "query": "スイサイ ビューティクリア パウダーウォッシュ 32個",
+   "jan": "4973167823859",
+   "name_ja": "【カネボウ】スイサイ ビューティクリア パウダーウォッシュN(0.4g*32個入)※ご注文時に欠品となる場合がございます。欠品時は別途ご連絡致します。",
+   "brand": "suisai",
+   "image": "https://item-shopping.c.yimg.jp/i/j/maido-drug_4973167823859",
+   "online": {
+    "median": 1680,
+    "min": 1679,
+    "sellers": 2
+   },
+   "reviews": 0,
+   "needs_review": [
+    "JAN 미확정 (검색 결과 최다 JAN)",
+    "같은 JAN 판매처 2곳뿐"
+   ]
   }
  ]
 }
