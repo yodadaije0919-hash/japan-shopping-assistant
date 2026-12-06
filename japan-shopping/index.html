@@ -59,6 +59,8 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .ck-items,.ck-steps{list-style:none;margin:0;padding:0;width:100%;max-width:440px;text-align:left;font-size:15px}
 .ck-items li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #eee}
 .ck-total{display:flex;justify-content:space-between;width:100%;max-width:440px;font-size:17px}
+.ck-party{display:flex;flex-direction:column;gap:3px;width:100%;max-width:440px;text-align:left;font-size:14px;color:#222;background:#fff6d6;border:1px solid #e8d48a;border-radius:6px;padding:10px 12px}
+.ck-party-warn{font-size:12.5px;color:#8a5a00}
 .ck-steps{font-size:13.5px;color:#555;display:flex;flex-direction:column;gap:4px}
 .ck-steps li::before{content:"· "}
 .ck .ck-close{background:#fff;color:#111;border-color:#ccc;min-height:44px;padding:8px 24px}
@@ -240,6 +242,7 @@ ko:{app:'일본 쇼핑 비서',sub:'어디가 제일 싼지, 아직 남아있는
  example:'예시',clearEx:'예시 지우기',purchases:'구매 기록',cpSaved:'이번 여행에서 쿠폰으로 아낀 돈',cpSavedN:'쿠폰 쓴 매장 {n}곳',cpSavedNone:'아직 쿠폰으로 아낀 돈이 없어요. 장바구니에서 구매 완료를 누르면 쿠폰 할인이 여기에 쌓여요.',noPurch:'기록된 구매가 없어요.',
  lang:'언어',home:'국적 (입국 기준)',city:'쇼핑 지역',rates:'환율 (예시값, 직접 수정)',rKRW:'1엔 = 원',rTWD:'1엔 = 대만달러',rUSD:'1달러 = 엔',close:'닫기',
  korea:'한국',taiwan:'대만',tokyo:'도쿄 신주쿠',osaka:'오사카 난바',disclaim:'세금 계산은 참고용이에요. 정확한 금액은 세관에서 확정돼요.',m:'m',
+ party:'같이 결제할 일행 (나 포함)',ckParty:'{n}명이 비슷하게 사서 한 번에 내면 {g} → 쿠폰 {r}% (각자 내면 {s}%)',ckPartySave:'모두 합쳐 약 {y} 더 아껴요 · 1인당 약 {p}',ckPartyWarn:'면세 환급과 입국 면세한도는 결제한 한 사람 기준이에요. 합친 금액이 모두 그 사람 몫으로 잡혀요.',
  snapBtn:'가격표 찍어서 제보',snapFind:'가격표 찍어서 찾기',quickLabel:'자주 찾는 말',seenLabel:'최근 본 상품',staffBtn:'점원에게 보여주기',ckBtn:'계산대에서 보여주기',ckCoupon:'이 쿠폰 쓸게요',ckTaxfree:'면세로 해 주세요',ckPassport:'여권 여기 있어요',ckTotal:'예상 결제 금액',ckSteps:'결제 전에 쿠폰 화면을 먼저 보여 주세요|면세는 여권 실물이 필요해요|결제한 뒤에는 쿠폰을 쓸 수 없어요',ckShot:'스크린샷 쿠폰은 안 돼요. 쿠폰 페이지를 열어서 보여 주세요.',map:'지도',staffMean:'이 상품 어디 있어요?|이 상품 재고 있어요?|면세로 살 수 있어요?',staffTabs:'어디 있어요?|재고 있어요?|면세 돼요?',staffClose:'화면을 누르면 닫혀요',quick:'파스,선크림,감기약,안약,위장약,진통제,마스크팩,립밤',findTitle:'가격표로 찾기',viewFound:'이 상품 보기',findDesc:'가격표나 선반 라벨을 찍으면 어떤 상품인지 찾아줘요. 가격이 맞으면 그대로 제보할 수도 있어요.',snapTitle:'가격표 제보',snapDesc:'가격표나 선반 라벨을 찍으면 상품과 가격을 읽어서 채워줘요. 틀린 부분은 고쳐서 올려주세요.',
  store:'매장',photo:'가격표 사진 찍기 또는 고르기',photoAgain:'다시 찍기',readTag:'사진에서 읽기',reading:'읽는 중… (10~30초)',stop:'중지',
  noAuto:'이 화면에서는 자동 읽기를 쓸 수 없어요. 직접 입력해 주세요.',product:'상품',choose:'상품 고르기',priceExcl:'세전 가격 (엔)',inclIs:'세금 포함 {p}',stockNow:'지금 재고',
@@ -279,6 +282,7 @@ zh:{app:'日本購物小幫手',sub:'哪裡最便宜、還有沒有貨',sample:'
  example:'範例',clearEx:'清除範例',purchases:'購買紀錄',cpSaved:'這趟旅行用優惠券省下的錢',cpSavedN:'用了優惠券的店 {n} 家',cpSavedNone:'還沒有用優惠券省下的錢。在購物車按下已購買後，優惠券折扣會累積在這裡。',noPurch:'還沒有購買紀錄。',
  lang:'語言',home:'國籍（入境標準）',city:'購物地區',rates:'匯率（範例值，可自行修改）',rKRW:'1日圓 = 韓元',rTWD:'1日圓 = 新台幣',rUSD:'1美元 = 日圓',close:'關閉',
  korea:'韓國',taiwan:'台灣',tokyo:'東京 新宿',osaka:'大阪 難波',disclaim:'稅額僅供參考，實際金額以海關為準。',m:'m',
+ party:'一起結帳的人數（含自己）',ckParty:'{n} 人買差不多的量一起結帳 {g} → 優惠券 {r}%（各自結帳 {s}%）',ckPartySave:'全部合計約多省 {y} · 每人約 {p}',ckPartyWarn:'退稅和入境免稅額都以結帳的那一人計算，合併的金額全部算在他身上。',
  snapBtn:'拍價格標籤回報',snapFind:'拍價格標籤搜尋',quickLabel:'常用關鍵字',seenLabel:'最近看過',staffBtn:'給店員看',ckBtn:'結帳時出示',ckCoupon:'我要用這張優惠券',ckTaxfree:'麻煩幫我辦免稅',ckPassport:'這是我的護照',ckTotal:'預估付款金額',ckSteps:'付款前先出示優惠券畫面|免稅需要護照正本|付款後就不能用優惠券了',ckShot:'不接受截圖的優惠券，請打開優惠券頁面出示。',map:'地圖',staffMean:'這個商品在哪裡？|這個商品還有庫存嗎？|可以免稅購買嗎？',staffTabs:'在哪裡？|有庫存嗎？|可以免稅嗎？',staffClose:'點一下畫面即可關閉',quick:'貼布,防曬,感冒藥,眼藥水,胃藥,止痛,面膜,護唇膏',findTitle:'用價格標籤搜尋',viewFound:'查看此商品',findDesc:'拍下價格標籤或貨架標示，會幫你找出是哪個商品。價格正確的話也可以直接回報。',snapTitle:'價格標籤回報',snapDesc:'拍下價格標籤或貨架標示，會自動讀取商品與價格。有錯請修正後再送出。',
  store:'店家',photo:'拍攝或選擇價格標籤照片',photoAgain:'重拍',readTag:'從照片讀取',reading:'讀取中…（約10~30秒）',stop:'停止',
  noAuto:'此畫面無法自動讀取，請手動輸入。',product:'商品',choose:'選擇商品',priceExcl:'未稅價格（日圓）',inclIs:'含稅 {p}',stockNow:'目前庫存',
@@ -610,6 +614,15 @@ const STAFF_Q=['この商品は<br>どこにありますか？','この商品の
 // Checkout card for one route stop: Japanese lines for the cashier (coupon, tax-free), the items in Japanese, and the
 // traveler's own reminders. Coupons only apply when shown before paying, so the coupon page is one tap away here.
 const CK_JA={coupon:'このクーポンを<br>使います',taxfree:'免税で<br>お願いします',passport:'パスポートは<br>こちらです'};
+// Paying together: assume each companion buys about as much, so one receipt of gross × n may reach a higher coupon tier.
+const PARTY_MAX=10;
+const partyN=()=>Math.min(PARTY_MAX,Math.max(1,parseInt(S.party,10)||1));
+function partyHTML(g){
+  const n=partyN();if(n<2||!cpLive(g.st))return '';
+  const solo=cpRate(g.st,g.gross),all=cpRate(g.st,g.gross*n);if(all<=solo)return '';
+  const sub=g.sub*n,paid=sub-Math.floor(sub*all/100)+Math.floor(g.tax*n*(1-all/100)),save=g.paid*n-paid;
+  return `<div class="ck-party"><b>${esc(t('ckParty',{n,g:yen(g.gross*n),r:all,s:solo}))}</b><span>${esc(t('ckPartySave',{y:yen(save),p:yen(paid/n)}))}</span><span class="ck-party-warn">${esc(t('ckPartyWarn'))}</span>${solo?'':`<a class="btn ck-open" href="${cpSrc(cpLive(g.st))}" target="_blank" rel="noopener noreferrer">${t('cpOpen')}</a>`}</div>`;
+}
 function openCheckout(stId){
   const g=computePlan().plan.groups.find(x=>x.st.id===stId);if(!g)return;
   const c=g.cpn?cpLive(g.st):null,steps=t('ckSteps').split('|');
@@ -621,6 +634,7 @@ function openCheckout(stId){
       ${k==='coupon'?`<a class="btn ck-open" href="${cpSrc(c)}" target="_blank" rel="noopener noreferrer">${t('cpOpen')}</a>`:''}</div>`).join('')}
     <ul class="ck-items" lang="ja">${g.lines.map(l=>`<li><span>${esc(l.p.ja)}</span><span class="num">× ${l.q}</span></li>`).join('')}</ul>
     <div class="ck-total"><span>${t('ckTotal')}</span><b class="num">${yen(g.paid)}</b></div>
+    ${partyHTML(g)}
     <ul class="ck-steps">${[c&&steps[0],g.elig&&steps[1],c&&steps[2],c&&c.noShot&&t('ckShot')].filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     <button class="chip-btn ck-close" data-a="closeSheet">${t('close')}</button></div>`;
   sh.hidden=false;sh.querySelector('.ck').scrollTop=0;(sh.querySelector('.ck-open')||sh.querySelector('.ck-close')).focus({preventScroll:true});
@@ -917,6 +931,7 @@ function openSettings(){
       <span class="full small muted">${t('tripDates')}</span>
       <label>${t('tripFrom')}<input id="sFrom" type="date" value="${tripFrom()}"></label>
       <label>${t('tripTo')}<input id="sTo" type="date" value="${tripFrom()&&S.trip.to?tripTo():''}" min="${tripFrom()}"></label>
+      <label class="full">${t('party')}<input id="sParty" type="number" inputmode="numeric" min="1" max="${PARTY_MAX}" step="1" value="${partyN()}"></label>
       <span class="full small muted">${t('rates')}</span>
       <label>${t('rKRW')}<input id="sKRW" type="number" inputmode="decimal" min="0" step="0.01" value="${S.rates.krw}"></label>
       <label>${t('rTWD')}<input id="sTWD" type="number" inputmode="decimal" min="0" step="0.001" value="${S.rates.twd}"></label>
@@ -1174,6 +1189,7 @@ document.addEventListener('change',e=>{
   if(id==='sHome'){S.home=e.target.value;render();}
   if(id==='sCity'){S.city=e.target.value;render();}
   if(id==='sKRW'||id==='sTWD'||id==='sUSD')render();
+  if(id==='sParty'){S.party=Math.min(PARTY_MAX,Math.max(1,parseInt(e.target.value,10)||1));e.target.value=S.party;save();render();}
   if(id==='sFrom'||id==='sTo'){let from=document.getElementById('sFrom').value,to=document.getElementById('sTo').value;
     if(!from)to='';else if(to&&to<from)to=from;
     S.trip=from?{from,to}:null;save();openSettings();render();}
