@@ -1,5 +1,11 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>일본 쇼핑 비서</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="한국·대만 여행자를 위한 일본 드럭스토어 쇼핑 비서: 관광객 쿠폰, 면세 환급, 입국 면세한도를 한 화면에서.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -128,6 +134,7 @@ h3{font-size:15px;margin:0}
 .back{border:0;background:transparent;padding:0;color:var(--accent-text);font-weight:500;align-self:flex-start}
 .store{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
 .store:first-of-type{border-top:0}
+.store .pill.line{white-space:normal}
 .store.best{background:color-mix(in srgb,var(--tag) 12%,transparent)}
 .report{display:flex;gap:6px;flex:none}
 .report button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:5px 10px;font-size:12.5px;white-space:nowrap}
@@ -202,7 +209,8 @@ h3{font-size:15px;margin:0}
 .empty .btn{width:auto;margin-top:14px}
 @media (prefers-reduced-motion:no-preference){.rank-row,.cats button,.seg button{transition:background .15s,color .15s}}
 </style>
-
+</head>
+<body>
 <div class="app">
   <header class="top"><div class="wrap top-row" id="top"></div><div class="sample wrap" id="sampleBar"></div></header>
   <main class="wrap" id="view"></main>
@@ -214,22 +222,23 @@ h3{font-size:15px;margin:0}
 <script>
 /* ---------- text ---------- */
 const T = {
-ko:{app:'일본 쇼핑 비서',sub:'어디가 제일 싼지, 아직 남아있는지',sample:'샘플 데이터로 만든 시제품이에요. 가격·재고는 실제와 달라요.',
- settings:'설정',tHome:'인기',tCompare:'가격비교',tList:'장바구니',tTrack:'면세한도',
- tourist:'관광객 인기',local:'현지인 인기',touristDesc:'한국·대만 여행자가 이번 주 많이 찾은 상품',localDesc:'일본 현지인이 실제로 많이 사는 상품',
- lowest:'최저',localRank:'현지 {n}위',tourRank:'관광객 {n}위',hidden:'관광객은 잘 모르는 템',rising:'시즌 급상승',
+ko:{app:'일본 쇼핑 비서',sub:'쿠폰과 면세를 챙겨서 사는 일본 쇼핑',sample:'가격은 야후 쇼핑 온라인 참고가예요. 매장 가격과 재고는 여행자 제보가 있을 때만 보여요.',
+ reportedAt:'제보',refShort:'참고가',noStockRep:'재고 제보 없음',noPriceRep:'가격 제보 없음',refGuess:'야후 쇼핑에 가격이 없어 어림잡은 값이에요',storesNote:'매장 가격과 재고는 여행자 제보만 보여요. 직접 보셨다면 아래 버튼으로 알려 주세요.',altPlain:'쿠폰·면세 없이 참고가로 사면',
+ settings:'설정',tHome:'인기',tCompare:'상품찾기',tList:'장바구니',tTrack:'면세한도',
+ tourist:'여행자 단골템',local:'현지인 단골템',touristDesc:'한국·대만 여행자가 많이 사 가는 대표 상품이에요 (편집 추천)',localDesc:'일본 사람들이 평소에 자주 쓰는 상품이에요 (편집 추천)',
+ hidden:'관광객은 잘 모르는 템',rising:'겨울 추천',
  refundTitle:'11월 1일부터 일본 면세가 환급 방식으로 바뀌었어요',refundBody:'매장에서는 세금 포함 가격을 내고, 출국할 때 공항 세관에서 확인받은 뒤 소비세를 돌려받아요. 한 매장에서 하루 5,000엔(세전) 이상 사야 대상이에요. 환급 수수료는 매장마다 달라요. 과자·화장품·약 같은 소모품은 일본에서 조금이라도 쓰면 환급받지 못해요. 세관 확인은 짐을 부치기 전에 받아야 해요.',
  search:'상품 이름으로 찾기 (예: 동전파스)',noResult:'찾는 상품이 없어요. 다른 이름이나 분류로 찾아보세요.',more:'더 보기 · 남은 {n}개',sortLabel:'정렬',sortPop:'인기순',sortCheap:'싼 순',all:'전체',med:'의약품',cos:'화장품',wash:'세안·클렌징',food:'과자·식품',life:'생활용품',
- back:'← 목록',storesNear:'{city} 근처 매장',taxIn:'세금 포함',afterRefund:'면세 환급 후',notCarried:'취급 안 함',
+ back:'← 목록',storesNear:'{city} 매장',taxIn:'세금 포함',afterRefund:'면세 환급 후',
  ok:'재고 있음',low:'얼마 안 남음',out:'품절',agoMin:'{m}분 전',agoH:'{h}시간 전',people:'{n}명 제보',mine:'내 제보',
- have:'있어요',soldout:'품절이에요',reported:'제보 고마워요. 시제품에서는 이 기기에만 저장돼요.',couponUpTo:'쿠폰 최대 {p}%',couponAny:'쿠폰 {p}%',couponUntil:'{d}까지',couponEst:'조건 추정',couponTerms:'쿠폰 조건',couponNext:'¥{need} 더 사면 쿠폰 {p}%',fillHead:'이걸 담으면 쿠폰 {p}%',fillCost:'실제 +¥{x}',fillNote:'실제 금액은 쿠폰·면세를 넣은 경로 합계가 늘어나는 만큼이에요. 필요한 물건일 때만 담으세요.',cpHead:'쓸 수 있는 쿠폰',cpChecked:'{d} 확인 · {n}일 전',cpCheckedToday:'오늘 확인',cpStale:'조건이 바뀌었을 수 있어요. 쿠폰 열기로 확인하세요.',cpSame:'조건 같아요',cpSameDone:'오늘 확인한 걸로 바꿨어요',cpEndsTrip:'{d}에 끝나요. 그 전에 가세요',cpBasis:'여행 날짜 {a} ~ {b} 기준',cpLostOne:'{s}({d} 끝)',cpLostTrip:'여행 땐 못 써요: {list}',cpLostStop:'쿠폰이 {d}에 끝나서 여행 땐 못 써요',tripDates:'여행 날짜 (쿠폰을 이 날짜 기준으로 계산)',tripFrom:'시작',tripTo:'끝',cpOpen:'쿠폰 열기',cpInPlan:'동선에 있음',cpTier:'¥{min} 이상 {p}%',cpAfter:'할인 후 ¥{n} 이상',cpBicScope:'약·화장품·생활용품',cpTips:'계산대에서: 결제 전에 쿠폰 화면을 보여 주세요. 결제한 뒤에는 적용이 안 되고, 다른 할인과는 같이 못 써요. 돈키호테는 스크린샷이 안 돼요.',
+ have:'있어요',soldout:'품절이에요',reported:'제보 고마워요. 이 기기에 저장했어요.',couponUpTo:'쿠폰 최대 {p}%',couponAny:'쿠폰 {p}%',couponUntil:'{d}까지',couponEst:'조건 추정',couponTerms:'쿠폰 조건',couponNext:'¥{need} 더 사면 쿠폰 {p}%',fillHead:'이걸 담으면 쿠폰 {p}%',fillCost:'실제 +¥{x}',fillNote:'실제 금액은 쿠폰·면세를 넣은 경로 합계가 늘어나는 만큼이에요. 필요한 물건일 때만 담으세요.',cpHead:'쓸 수 있는 쿠폰',cpChecked:'{d} 확인 · {n}일 전',cpCheckedToday:'오늘 확인',cpStale:'조건이 바뀌었을 수 있어요. 쿠폰 열기로 확인하세요.',cpSame:'조건 같아요',cpSameDone:'오늘 확인한 걸로 바꿨어요',cpEndsTrip:'{d}에 끝나요. 그 전에 가세요',cpBasis:'여행 날짜 {a} ~ {b} 기준',cpLostOne:'{s}({d} 끝)',cpLostTrip:'여행 땐 못 써요: {list}',cpLostStop:'쿠폰이 {d}에 끝나서 여행 땐 못 써요',tripDates:'여행 날짜 (쿠폰을 이 날짜 기준으로 계산)',tripFrom:'시작',tripTo:'끝',cpOpen:'쿠폰 열기',cpInPlan:'동선에 있음',cpTier:'¥{min} 이상 {p}%',cpAfter:'할인 후 ¥{n} 이상',cpBicScope:'약·화장품·생활용품',cpTips:'계산대에서: 결제 전에 쿠폰 화면을 보여 주세요. 결제한 뒤에는 적용이 안 되고, 다른 할인과는 같이 못 써요. 돈키호테는 스크린샷이 안 돼요.',
  addList:'장바구니에 담기',added:'장바구니에 담았어요',inList:'장바구니에 {q}개 있어요',
- listTitle:'내 장바구니',listEmpty:'아직 담은 상품이 없어요. 인기나 가격비교 탭에서 담아보세요.',
- planTitle:'추천 쇼핑 동선',planDesc:'품절 제보가 있는 매장은 빼고, 면세와 쿠폰을 계산해서 골랐어요.',gotAll:'다 담았어요',emptyPicks:'관광객이 많이 사는 상품',findMore:'가격비교에서 더 찾기',capUse:'다 사면 면세한도 {lim} 중 {use}',capPrev:'이미 산 것 {p} 포함',capOver:'{n} 넘어요',gotMark:'집었어요',
+ listTitle:'내 장바구니',listEmpty:'아직 담은 상품이 없어요. 인기나 상품찾기 탭에서 담아보세요.',
+ planTitle:'추천 쇼핑 동선',planDesc:'참고가로 계산해서 쿠폰과 면세 환급을 가장 많이 받는 매장을 골랐어요. 품절 제보가 있는 매장은 뺐어요.',gotAll:'다 담았어요',emptyPicks:'관광객이 많이 사는 상품',findMore:'상품찾기에서 더 보기',capUse:'다 사면 면세한도 {lim} 중 {use}',capPrev:'이미 산 것 {p} 포함',capOver:'{n} 넘어요',gotMark:'집었어요',
  totalNet:'예상 실결제 (환급 후)',shareList:'목록 공유',shareHead:'일본 쇼핑 목록',copied:'목록을 복사했어요. 메신저에 붙여 넣으세요.',copyFail:'복사하지 못했어요',stores:'매장 {n}곳',
  taxfreeOk:'면세 대상',taxfreeNo:'면세 기준 미달',needMore:'¥{need} 더 사면 약 ¥{ref} 환급',refund:'환급 예정 ¥{r}',couponApplied:'쿠폰 -¥{c}',
- altCheap:'각 상품 최저가 매장만 골라 사기',altOne:'한 곳에서 다 사기 ({s})',altNone:'한 곳에서 다 살 수 있는 매장 없음',save:'¥{s} 절약',
- unavailable:'근처에서 구할 수 없음: {names}',done:'구매 완료로 면세한도에 기록',recorded:'면세한도에 기록했어요',
+ altOne:'한 곳에서 다 사기 ({s})',save:'¥{s} 절약',
+ unavailable:'품절 제보 때문에 살 곳이 없어요: {names}',done:'구매 완료로 면세한도에 기록',recorded:'면세한도에 기록했어요',
  onlineRef:'온라인 참고가',onlineNote:'야후 쇼핑 {n}곳 중앙값 · {d} 기준 · 배송비 제외, 매장가와 달라요',trackTitle:'입국 면세한도',trackKR:'한국 입국 기준 · 1인 미화 800달러',trackTW:'대만 입국 기준 · 1인 NT$35,000',
  used:'사용',left:'남음',over:'초과',
  alcohol:'술',tobacco:'담배',perfume:'향수',general:'일반 물품',
@@ -241,12 +250,12 @@ ko:{app:'일본 쇼핑 비서',sub:'어디가 제일 싼지, 아직 남아있는
  addItem:'구매 직접 추가',name:'물건 이름',yen:'가격 (엔)',type:'종류',amount:'용량/수량',ml:'ml',sticks:'개비',add:'추가',
  example:'예시',clearEx:'예시 지우기',purchases:'구매 기록',cpSaved:'이번 여행에서 쿠폰으로 아낀 돈',cpSavedN:'쿠폰 쓴 매장 {n}곳',cpSavedNone:'아직 쿠폰으로 아낀 돈이 없어요. 장바구니에서 구매 완료를 누르면 쿠폰 할인이 여기에 쌓여요.',noPurch:'기록된 구매가 없어요.',
  lang:'언어',home:'국적 (입국 기준)',city:'쇼핑 지역',rates:'환율 (예시값, 직접 수정)',rKRW:'1엔 = 원',rTWD:'1엔 = 대만달러',rUSD:'1달러 = 엔',close:'닫기',
- korea:'한국',taiwan:'대만',tokyo:'도쿄 신주쿠',osaka:'오사카 난바',disclaim:'세금 계산은 참고용이에요. 정확한 금액은 세관에서 확정돼요.',m:'m',
+ korea:'한국',taiwan:'대만',tokyo:'도쿄 신주쿠',osaka:'오사카 난바',disclaim:'세금 계산은 참고용이에요. 정확한 금액은 세관에서 확정돼요.',
  party:'같이 결제할 일행 (나 포함)',ckParty:'{n}명이 비슷하게 사서 한 번에 내면 {g} → 쿠폰 {r}% (각자 내면 {s}%)',ckPartySave:'모두 합쳐 약 {y} 더 아껴요 · 1인당 약 {p}',ckPartyWarn:'면세 환급과 입국 면세한도는 결제한 한 사람 기준이에요. 합친 금액이 모두 그 사람 몫으로 잡혀요.',
  snapBtn:'가격표 찍어서 제보',snapFind:'가격표 찍어서 찾기',quickLabel:'자주 찾는 말',seenLabel:'최근 본 상품',staffBtn:'점원에게 보여주기',ckBtn:'계산대에서 보여주기',ckCoupon:'이 쿠폰 쓸게요',ckTaxfree:'면세로 해 주세요',ckPassport:'여권 여기 있어요',ckTotal:'예상 결제 금액',ckSteps:'결제 전에 쿠폰 화면을 먼저 보여 주세요|면세는 여권 실물이 필요해요|결제한 뒤에는 쿠폰을 쓸 수 없어요',ckShot:'스크린샷 쿠폰은 안 돼요. 쿠폰 페이지를 열어서 보여 주세요.',map:'지도',staffMean:'이 상품 어디 있어요?|이 상품 재고 있어요?|면세로 살 수 있어요?',staffTabs:'어디 있어요?|재고 있어요?|면세 돼요?',staffClose:'화면을 누르면 닫혀요',quick:'파스,선크림,감기약,안약,위장약,진통제,마스크팩,립밤',findTitle:'가격표로 찾기',viewFound:'이 상품 보기',findDesc:'가격표나 선반 라벨을 찍으면 어떤 상품인지 찾아줘요. 가격이 맞으면 그대로 제보할 수도 있어요.',snapTitle:'가격표 제보',snapDesc:'가격표나 선반 라벨을 찍으면 상품과 가격을 읽어서 채워줘요. 틀린 부분은 고쳐서 올려주세요.',
  store:'매장',photo:'가격표 사진 찍기 또는 고르기',photoAgain:'다시 찍기',readTag:'사진에서 읽기',reading:'읽는 중… (10~30초)',stop:'중지',
  noAuto:'이 화면에서는 자동 읽기를 쓸 수 없어요. 직접 입력해 주세요.',product:'상품',choose:'상품 고르기',priceExcl:'세전 가격 (엔)',inclIs:'세금 포함 {p}',stockNow:'지금 재고',
- warnDiff:'평소 가격({p})과 차이가 커요. 숫자를 한 번 더 확인해 주세요.',submitRep:'제보하기',localOnly:'시제품에서는 제보가 이 기기에만 저장돼요.',
+ warnDiff:'참고가({p})와 차이가 커요. 숫자를 한 번 더 확인해 주세요.',submitRep:'제보하기',localOnly:'제보는 이 기기에만 저장돼요.',
  repDone:'제보했어요. +10점',points:'내 제보 포인트 {n}점',snapPitch:'가격표를 찍어 올리면 다른 여행자도 같이 봐요.',myPrice:'내 가격 제보 · {a}',
  conf_high:'인식 확실',conf_medium:'인식 보통',conf_low:'인식 불확실',sale:'세일가',
  shareLive:'여행자 {n}명의 제보가 바로 보여요',shareLoading:'다른 여행자 제보를 불러오는 중…',
@@ -254,22 +263,23 @@ ko:{app:'일본 쇼핑 비서',sub:'어디가 제일 싼지, 아직 남아있는
  shareOff:'이 화면에서는 공유가 안 돼서 제보가 이 기기에만 저장돼요.',sharedOk:'제보했어요. 다른 여행자에게도 보여요. +10점',
  reportedShared:'제보 고마워요. 다른 여행자에게도 보여요.',shareFail:'공유에 실패해서 이 기기에만 저장했어요.',
  errDenied:'자동 읽기를 허용하지 않았어요. 직접 입력해 주세요.',errRate:'요청이 많아요. 잠시 후 다시 눌러 주세요.',errRead:'가격표를 읽지 못했어요. 더 가까이서 다시 찍어 주세요.',errGeneric:'읽기에 실패했어요. 직접 입력해 주세요.'},
-zh:{app:'日本購物小幫手',sub:'哪裡最便宜、還有沒有貨',sample:'這是用範例資料做的原型，價格與庫存非真實資訊。',
- settings:'設定',tHome:'熱門',tCompare:'比價',tList:'購物清單',tTrack:'免稅額度',
- tourist:'觀光客熱門',local:'在地人熱門',touristDesc:'本週韓國、台灣旅客最常找的商品',localDesc:'日本在地人實際常買的商品',
- lowest:'最低',localRank:'在地第{n}名',tourRank:'觀光客第{n}名',hidden:'觀光客少知道',rising:'季節熱賣',
+zh:{app:'日本購物小幫手',sub:'優惠券、退稅一次搞定的日本購物',sample:'價格為Yahoo購物網路參考價。店內價格與庫存只在有旅客回報時顯示。',
+ reportedAt:'回報',refShort:'參考價',noStockRep:'尚無庫存回報',noPriceRep:'尚無價格回報',refGuess:'Yahoo購物沒有價格，這是估計值',storesNote:'店內價格與庫存只顯示旅客回報，親眼看到的話請用下方按鈕告訴大家。',altPlain:'不用優惠券、不退稅以參考價購買',
+ settings:'設定',tHome:'熱門',tCompare:'找商品',tList:'購物清單',tTrack:'免稅額度',
+ tourist:'旅客必買',local:'在地人愛用',touristDesc:'韓國、台灣旅客常買的代表商品（編輯推薦）',localDesc:'日本人平常愛用的商品（編輯推薦）',
+ hidden:'觀光客少知道',rising:'冬季推薦',
  refundTitle:'11月1日起日本免稅改為退稅制',refundBody:'在店內先付含稅價，出境時經機場海關確認後退還消費稅。同一店家同一天購買滿5,000日圓（未稅）才適用。退稅手續費依店家而異。零食、化妝品、藥品等消耗品在日本用過（即使只用一部分）就不能退稅。海關確認要在托運行李之前完成。',
  search:'搜尋商品名稱（例：樂膚貼）',noResult:'找不到商品，請換個名稱或分類試試。',more:'顯示更多・還有 {n} 項',sortLabel:'排序',sortPop:'熱門',sortCheap:'最便宜',all:'全部',med:'醫藥品',cos:'美妝',wash:'洗面・卸妝',food:'零食食品',life:'生活用品',
- back:'← 列表',storesNear:'{city}附近店家',taxIn:'含稅',afterRefund:'退稅後',notCarried:'未販售',
+ back:'← 列表',storesNear:'{city}店家',taxIn:'含稅',afterRefund:'退稅後',
  ok:'有貨',low:'剩不多',out:'缺貨',agoMin:'{m}分鐘前',agoH:'{h}小時前',people:'{n}人回報',mine:'我的回報',
- have:'有貨',soldout:'缺貨了',reported:'謝謝回報，原型中只存在這台裝置。',couponUpTo:'優惠券最高 {p}%',couponAny:'優惠券 {p}%',couponUntil:'至 {d}',couponEst:'條件推估',couponTerms:'優惠券條件',couponNext:'再買¥{need}可用優惠券 {p}%',fillHead:'加購這個可用優惠券 {p}%',fillCost:'實際 +¥{x}',fillNote:'實際金額是含優惠券與免稅後路線總額增加的部分。需要的東西再加購就好。',cpHead:'可用優惠券',cpChecked:'{d} 確認 · {n} 天前',cpCheckedToday:'今天確認',cpStale:'條件可能已改變，請按「打開優惠券」確認。',cpSame:'條件相同',cpSameDone:'已改為今天確認',cpEndsTrip:'{d} 結束，請在那之前去',cpBasis:'以旅行日期 {a} ~ {b} 計算',cpLostOne:'{s}（{d} 結束）',cpLostTrip:'旅行時無法使用：{list}',cpLostStop:'優惠券 {d} 結束，旅行時無法使用',tripDates:'旅行日期（優惠券以此日期計算）',tripFrom:'開始',tripTo:'結束',cpOpen:'打開優惠券',cpInPlan:'在路線中',cpTier:'滿¥{min} {p}%',cpAfter:'折扣後滿¥{n}',cpBicScope:'藥品・化妝品・日用品',cpTips:'結帳時：請在付款前出示優惠券畫面，付款後無法套用，也不能與其他折扣併用。唐吉訶德不接受截圖。',
+ have:'有貨',soldout:'缺貨了',reported:'謝謝回報，已存在這台裝置。',couponUpTo:'優惠券最高 {p}%',couponAny:'優惠券 {p}%',couponUntil:'至 {d}',couponEst:'條件推估',couponTerms:'優惠券條件',couponNext:'再買¥{need}可用優惠券 {p}%',fillHead:'加購這個可用優惠券 {p}%',fillCost:'實際 +¥{x}',fillNote:'實際金額是含優惠券與免稅後路線總額增加的部分。需要的東西再加購就好。',cpHead:'可用優惠券',cpChecked:'{d} 確認 · {n} 天前',cpCheckedToday:'今天確認',cpStale:'條件可能已改變，請按「打開優惠券」確認。',cpSame:'條件相同',cpSameDone:'已改為今天確認',cpEndsTrip:'{d} 結束，請在那之前去',cpBasis:'以旅行日期 {a} ~ {b} 計算',cpLostOne:'{s}（{d} 結束）',cpLostTrip:'旅行時無法使用：{list}',cpLostStop:'優惠券 {d} 結束，旅行時無法使用',tripDates:'旅行日期（優惠券以此日期計算）',tripFrom:'開始',tripTo:'結束',cpOpen:'打開優惠券',cpInPlan:'在路線中',cpTier:'滿¥{min} {p}%',cpAfter:'折扣後滿¥{n}',cpBicScope:'藥品・化妝品・日用品',cpTips:'結帳時：請在付款前出示優惠券畫面，付款後無法套用，也不能與其他折扣併用。唐吉訶德不接受截圖。',
  addList:'加入購物清單',added:'已加入購物清單',inList:'清單裡有{q}個',
- listTitle:'我的購物清單',listEmpty:'還沒有加入商品，到熱門或比價頁加入吧。',
- planTitle:'推薦購物路線',planDesc:'排除有缺貨回報的店家，計算免稅與優惠券後挑選。',gotAll:'全部拿齊了',emptyPicks:'觀光客常買的商品',findMore:'到比價頁找更多',capUse:'全部買下後，免稅額度 {lim} 已用 {use}',capPrev:'含已購買 {p}',capOver:'超過 {n}',gotMark:'已拿',
+ listTitle:'我的購物清單',listEmpty:'還沒有加入商品，到熱門或找商品頁加入吧。',
+ planTitle:'推薦購物路線',planDesc:'以參考價計算，挑出優惠券與退稅最划算的店家，並排除有缺貨回報的店。',gotAll:'全部拿齊了',emptyPicks:'觀光客常買的商品',findMore:'到找商品頁看更多',capUse:'全部買下後，免稅額度 {lim} 已用 {use}',capPrev:'含已購買 {p}',capOver:'超過 {n}',gotMark:'已拿',
  totalNet:'預估實付（退稅後）',shareList:'分享清單',shareHead:'日本購物清單',copied:'已複製清單，貼到聊天軟體即可。',copyFail:'無法複製',stores:'{n}間店',
  taxfreeOk:'可免稅',taxfreeNo:'未達免稅門檻',needMore:'再買¥{need}約可退¥{ref}',refund:'預計退稅 ¥{r}',couponApplied:'優惠券 -¥{c}',
- altCheap:'每樣都去最便宜的店買',altOne:'全部在同一家買（{s}）',altNone:'沒有一家能買齊',save:'省 ¥{s}',
- unavailable:'附近買不到：{names}',done:'標記已購買並記入免稅額度',recorded:'已記入免稅額度',
+ altOne:'全部在同一家買（{s}）',save:'省 ¥{s}',
+ unavailable:'因缺貨回報找不到可買的店：{names}',done:'標記已購買並記入免稅額度',recorded:'已記入免稅額度',
  onlineRef:'網路參考價',onlineNote:'Yahoo購物 {n}家中位數 · {d} · 不含運費，與店內價格不同',trackTitle:'入境免稅額度',trackKR:'韓國入境標準・每人 US$800',trackTW:'台灣入境標準・每人 NT$35,000',
  used:'已用',left:'剩餘',over:'超過',
  alcohol:'酒',tobacco:'菸',perfume:'香水',general:'一般物品',
@@ -281,12 +291,12 @@ zh:{app:'日本購物小幫手',sub:'哪裡最便宜、還有沒有貨',sample:'
  addItem:'手動新增購買',name:'物品名稱',yen:'價格（日圓）',type:'種類',amount:'容量/數量',ml:'ml',sticks:'支',add:'新增',
  example:'範例',clearEx:'清除範例',purchases:'購買紀錄',cpSaved:'這趟旅行用優惠券省下的錢',cpSavedN:'用了優惠券的店 {n} 家',cpSavedNone:'還沒有用優惠券省下的錢。在購物車按下已購買後，優惠券折扣會累積在這裡。',noPurch:'還沒有購買紀錄。',
  lang:'語言',home:'國籍（入境標準）',city:'購物地區',rates:'匯率（範例值，可自行修改）',rKRW:'1日圓 = 韓元',rTWD:'1日圓 = 新台幣',rUSD:'1美元 = 日圓',close:'關閉',
- korea:'韓國',taiwan:'台灣',tokyo:'東京 新宿',osaka:'大阪 難波',disclaim:'稅額僅供參考，實際金額以海關為準。',m:'m',
+ korea:'韓國',taiwan:'台灣',tokyo:'東京 新宿',osaka:'大阪 難波',disclaim:'稅額僅供參考，實際金額以海關為準。',
  party:'一起結帳的人數（含自己）',ckParty:'{n} 人買差不多的量一起結帳 {g} → 優惠券 {r}%（各自結帳 {s}%）',ckPartySave:'全部合計約多省 {y} · 每人約 {p}',ckPartyWarn:'退稅和入境免稅額都以結帳的那一人計算，合併的金額全部算在他身上。',
  snapBtn:'拍價格標籤回報',snapFind:'拍價格標籤搜尋',quickLabel:'常用關鍵字',seenLabel:'最近看過',staffBtn:'給店員看',ckBtn:'結帳時出示',ckCoupon:'我要用這張優惠券',ckTaxfree:'麻煩幫我辦免稅',ckPassport:'這是我的護照',ckTotal:'預估付款金額',ckSteps:'付款前先出示優惠券畫面|免稅需要護照正本|付款後就不能用優惠券了',ckShot:'不接受截圖的優惠券，請打開優惠券頁面出示。',map:'地圖',staffMean:'這個商品在哪裡？|這個商品還有庫存嗎？|可以免稅購買嗎？',staffTabs:'在哪裡？|有庫存嗎？|可以免稅嗎？',staffClose:'點一下畫面即可關閉',quick:'貼布,防曬,感冒藥,眼藥水,胃藥,止痛,面膜,護唇膏',findTitle:'用價格標籤搜尋',viewFound:'查看此商品',findDesc:'拍下價格標籤或貨架標示，會幫你找出是哪個商品。價格正確的話也可以直接回報。',snapTitle:'價格標籤回報',snapDesc:'拍下價格標籤或貨架標示，會自動讀取商品與價格。有錯請修正後再送出。',
  store:'店家',photo:'拍攝或選擇價格標籤照片',photoAgain:'重拍',readTag:'從照片讀取',reading:'讀取中…（約10~30秒）',stop:'停止',
  noAuto:'此畫面無法自動讀取，請手動輸入。',product:'商品',choose:'選擇商品',priceExcl:'未稅價格（日圓）',inclIs:'含稅 {p}',stockNow:'目前庫存',
- warnDiff:'與平常價格（{p}）差距大，請再確認一次。',submitRep:'送出回報',localOnly:'原型中回報只存在這台裝置。',
+ warnDiff:'與參考價（{p}）差距大，請再確認一次。',submitRep:'送出回報',localOnly:'回報只存在這台裝置。',
  repDone:'已回報，+10點',points:'我的回報點數 {n}點',snapPitch:'拍下價格標籤上傳，其他旅客也看得到。',myPrice:'我的價格回報・{a}',
  conf_high:'辨識清楚',conf_medium:'辨識普通',conf_low:'辨識不確定',sale:'特價',
  shareLive:'看得到{n}位旅客的回報',shareLoading:'正在載入其他旅客的回報…',
@@ -490,45 +500,38 @@ const cpLink=(c,label)=>`<a class="maplink" href="${cpSrc(c)}" target="_blank" r
 function cpLabel(st){const c=cpLive(st);if(!c)return'';const max=c.tiers[c.tiers.length-1][1];
   const head=c.tiers.length>1?t('couponUpTo',{p:max}):t('couponAny',{p:max});
   return [head,cpUntilTxt(c),c.est?t('couponEst'):''].filter(Boolean).join(' · ');}
-const DIST={tokyo:{donki:240,matsukiyo:120,cocokara:410,sugi:650,daikoku:880,bic:330},
-            osaka:{donki:180,matsukiyo:300,cocokara:520,sugi:760,daikoku:140,bic:610}};
-
-function rnd(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return (h>>>0)/4294967296;}
-function stores(){return CHAINS.map(c=>({...c,sid:S.city+'-'+c.id,dist:DIST[S.city][c.id]})).sort((a,b)=>a.dist-b.dist);}
+// No free, lawful source gives real shelf prices or stock per store, so the app never makes them up:
+// a store price or stock state is shown only when a traveler reported it. Everything else uses the
+// Yahoo! Shopping online median (tax included) as one reference price for every chain.
+function stores(){return CHAINS.map(c=>({...c,sid:S.city+'-'+c.id}));}
 function latestPrice(k){
   const mine=S.priceRep&&S.priceRep[k],sh=SHARED.price[k];
   if(mine&&(!sh||mine.at>=sh.at))return{b:mine.b,at:mine.at,mine:true};
   return sh?{b:sh.b,at:sh.at,mine:sh.mine}:null;
 }
+// Pre-tax price used for planning at a store: a traveler's report there, else the reference price.
 function priceAt(st,p){
   const r=latestPrice(st.sid+'|'+p.id);
-  if(r)return r.b;
-  return basePrice(st,p);
-}
-function basePrice(st,p){
-  if(st.id==='bic'&&p.cat==='food')return null;
-  if(st.id!=='donki'&&rnd(st.sid+p.id+'c')<.1)return null;
-  const x=p.base*st.f*(.94+rnd(st.sid+p.id)*.14);
-  return Math.max(98,Math.round(x/10)*10-2);
+  return r?r.b:refB(p);
 }
 const rate=p=>p.cat==='food'?.08:.10;
 const withTax=(b,p)=>Math.floor(b*(1+rate(p)));
+// Reference price before tax, from the online median (tax included); the hand-set estimate only if Yahoo had none.
+// Cold-season items (hot) get a "winter pick" mark only from November to March.
+const isWinterPick=p=>!!p.hot&&[10,11,0,1,2].includes(new Date().getMonth());
+const refB=p=>p.onl?Math.round(p.onl/(1+rate(p))):p.base;
+// Stock is known only from reports; with none, st is null ("no report yet").
 function stockOf(st,p){
   const k=st.sid+'|'+p.id,u=S.reports[k],sh=SHARED.stock[k];
   const mins=at=>Math.max(0,Math.round((Date.now()-at)/60000));
   if(sh&&(!u||sh.at>u.at))return{st:sh.st,mine:sh.mine,ago:mins(sh.at),n:sh.n};
   if(u)return{st:u.st,mine:true,ago:mins(u.at),n:sh&&sh.st===u.st?sh.n:1};
-  let r=rnd(k+'s');if(p.hot)r*=.55;
-  return{st:r<.12?'out':r<.3?'low':'ok',ago:5+Math.floor(rnd(k+'m')*170),n:1+Math.floor(rnd(k+'n')*9)};
+  return{st:null};
 }
 
 /* ---------- state ---------- */
-function samplePurchases(){return[
- {n:{ko:'유니클로 겨울옷',zh:'UNIQLO 冬裝'},yen:14900,type:'general',ex:true},
- {n:{ko:'공항 면세점 위스키',zh:'機場免稅店威士忌'},yen:8800,type:'alcohol',vol:700,ex:true},
- {n:{ko:'캐릭터 굿즈',zh:'角色周邊'},yen:6200,type:'general',ex:true}];}
 function defaults(){return{lang:'ko',home:'KR',city:'tokyo',rates:{krw:9.4,twd:.21,usd:150},tab:'home',rank:'tourist',detail:null,q:'',cat:'all',
- list:[{id:'roihi',q:2},{id:'kyusoku',q:3},{id:'eyebon',q:1},{id:'hadalabo',q:1},{id:'kairo',q:1}],purchases:samplePurchases(),reports:{},priceRep:{},points:0};}
+ list:[],purchases:[],reports:{},priceRep:{},points:0};}
 let S;try{S=Object.assign(defaults(),JSON.parse(localStorage.getItem('jsa-v1')||'{}'));}catch(e){S=defaults();}
 function save(){try{localStorage.setItem('jsa-v1',JSON.stringify(S));}catch(e){}}
 
@@ -546,8 +549,13 @@ const sname=s=>s[S.lang]||s.ko;
 const CITY_JA={tokyo:'新宿',osaka:'難波'};
 const mapLink=st=>`<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(st.ja+' '+(CITY_JA[S.city]||''))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(sname(st)+' '+t('map'))}">${t('map')}</a>`;
 const ago=m=>m<60?t('agoMin',{m}):t('agoH',{h:Math.round(m/60)});
-function lowestOf(p){let best=null,any=null;for(const st of stores()){const b=priceAt(st,p);if(b==null)continue;if(!any||b<any.b)any={b,st};if(stockOf(st,p).st!=='out'&&(!best||b<best.b))best={b,st};}return best||any;}
-function stockPill(s){const cls={ok:'good',low:'warn',out:'bad'}[s.st];
+// The price to show for a product: the cheapest reported store price that is not sold out, else the reference price (st null).
+function lowestOf(p){let best=null;for(const st of stores()){const r=latestPrice(st.sid+'|'+p.id);
+  if(r&&stockOf(st,p).st!=='out'&&(!best||r.b<best.b))best={b:r.b,st};}return best||{b:refB(p),st:null};}
+// Yellow tag with the price and where it comes from: a store with a report, or "reference price".
+const priceSide=p=>{const lo=lowestOf(p),y=withTax(lo.b,p);
+  return `<span class="tag">${yen(y)}</span>${hm(y)}<span class="small muted">${lo.st?`${t('reportedAt')} · ${esc(sname(lo.st))}`:t('refShort')}</span>`;};
+function stockPill(s){if(!s.st)return `<span class="small muted">${t('noStockRep')}</span>`;const cls={ok:'good',low:'warn',out:'bad'}[s.st];
   const meta=(s.mine?t('mine')+' · ':'')+ago(s.ago)+(s.n>1||!s.mine?' · '+t('people',{n:s.n||1}):'');
   return `<span class="pill ${cls}">${t(s.st)}</span><span class="small muted">${meta}</span>`;}
 
@@ -589,19 +597,18 @@ function couponsHTML(){
 }
 function viewHome(){
   const tour=S.rank==='tourist';
+  // An editors' pick list, not measured sales: tr/lr only set the order, so no rank numbers are shown as data.
   const items=[...PRODUCTS].sort((a,b)=>tour?a.tr-b.tr:a.lr-b.lr).slice(0,12);
-  const rows=items.map((p,i)=>{
-    const lo=lowestOf(p);
+  const rows=items.map(p=>{
     const hidden=!tour&&p.tr-p.lr>=7;
     const note=!tour&&(S.lang==='zh'?p.lz:p.lk);
-    return `<button class="rank-row" data-a="open" data-v="${p.id}">
-      <span class="rank-n">${i+1}</span>${thumb(p)}
+    const pills=(hidden?`<span class="pill accent">${t('hidden')}</span>`:'')+(isWinterPick(p)?`<span class="pill warn">${t('rising')}</span>`:'');
+    return `<div class="rank-item"><button class="rank-row" style="grid-template-columns:44px 1fr auto" data-a="open" data-v="${p.id}">
+      ${thumb(p)}
       <span class="rank-main"><span class="rank-name">${esc(pname(p))}</span><span class="jp">${esc(p.ja)}</span>
-        ${note?`<span class="small muted">${esc(note)}</span>`:''}
-        <span class="row">${tour?`<span class="pill line">${t('localRank',{n:p.lr})}</span>`:`<span class="pill line">${t('tourRank',{n:p.tr})}</span>`}
-        ${hidden?`<span class="pill accent">${t('hidden')}</span>`:''}${p.hot?`<span class="pill bad">${t('rising')}</span>`:''}</span></span>
-      <span class="rank-side">${lo?`<span class="tag">${yen(withTax(lo.b,p))}</span>${hm(withTax(lo.b,p))}<span class="small muted">${t('lowest')} · ${esc(sname(lo.st))}</span>`:''}</span>
-    </button>`;}).join('');
+        ${note?`<span class="small muted">${esc(note)}</span>`:''}${pills?`<span class="row">${pills}</span>`:''}</span>
+      <span class="rank-side">${priceSide(p)}</span>
+    </button>${qaddBtn(p)}</div>`;}).join('');
   return `<div class="seg" role="group"><button data-a="rank" data-v="tourist" aria-pressed="${tour}">${t('tourist')}</button><button data-a="rank" data-v="local" aria-pressed="${!tour}">${t('local')}</button></div>
    <p class="small muted" style="margin:-6px 0 0">${tour?t('touristDesc'):t('localDesc')}</p>
    <div class="card rank">${rows}</div>
@@ -666,13 +673,13 @@ function filtered(){
 let SHOWN=20;
 function qaddBtn(p){const l=S.list.find(x=>x.id===p.id);
   return `<button class="qadd${l?' on':''}" data-a="qadd" data-v="${p.id}" aria-label="${esc(pname(p))} · ${l?t('inList',{q:l.q}):t('addList')}">${l?`✓ ${l.q}`:'+'}</button>`;}
-function itemRow(p){const lo=lowestOf(p);return `<div class="rank-item"><button class="rank-row" style="grid-template-columns:44px 1fr auto" data-a="open" data-v="${p.id}">
+function itemRow(p){return `<div class="rank-item"><button class="rank-row" style="grid-template-columns:44px 1fr auto" data-a="open" data-v="${p.id}">
    ${thumb(p)}<span class="rank-main"><span class="rank-name">${esc(pname(p))}</span><span class="jp">${esc(p.ja)}</span></span>
-   <span class="rank-side">${lo?`<span class="tag">${yen(withTax(lo.b,p))}</span>${hm(withTax(lo.b,p))}<span class="small muted">${esc(sname(lo.st))}</span>`:''}</span></button>${qaddBtn(p)}</div>`;}
+   <span class="rank-side">${priceSide(p)}</span></button>${qaddBtn(p)}</div>`;}
 function resultsHTML(){
   let all=filtered();
-  // Cheapest first uses the same nearby lowest price as the yellow tag; products with no price go last.
-  if(S.sort==='cheap'){const pr=p=>{const lo=lowestOf(p);return lo?withTax(lo.b,p):Infinity;};all=all.map(p=>[pr(p),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
+  // Cheapest first uses the same price as the yellow tag (a reported store price, else the reference price).
+  if(S.sort==='cheap'){const pr=p=>withTax(lowestOf(p).b,p);all=all.map(p=>[pr(p),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
   if(!all.length)return `<div class="empty">${t('noResult')}<br><button class="btn ghost" data-a="snapFind">${t('snapFind')}</button></div>`;
   // The full catalog is long, so the unfiltered list grows 20 at a time; a search or category shows everything.
   const list=!S.q.trim()&&S.cat==='all'?all.slice(0,SHOWN):all;const rest=all.length-list.length;
@@ -698,29 +705,35 @@ function viewCompare(){
    <div class="card rank" id="results">${resultsHTML()}</div>`;
 }
 function viewDetail(p){
-  const rows=stores().map(st=>({st,b:priceAt(st,p),s:stockOf(st,p)}));
-  const avail=rows.filter(r=>r.b!=null);
-  const minB=Math.min(...avail.filter(r=>r.s.st!=='out').map(r=>r.b));
+  // One row per chain: the coupon, a map search, and a price or stock state only when someone reported it.
+  const rows=stores().map(st=>({st,r:latestPrice(st.sid+'|'+p.id),s:stockOf(st,p)}));
+  const live=rows.filter(x=>x.r&&x.s.st!=='out');
+  const minB=live.length?Math.min(...live.map(x=>x.r.b)):null;
   const inList=S.list.find(l=>l.id===p.id);
-  const body=rows.sort((a,b)=>(a.b??1e9)-(b.b??1e9)).map(r=>{
-    const best=r.b===minB&&r.s.st!=='out';
-    const cp=cpLabel(r.st);
+  const ord=x=>x.r?x.r.b:1e9+(cpLive(x.st)?0:1);
+  const body=rows.sort((a,b)=>ord(a)-ord(b)).map(x=>{
+    const best=x.r&&x.r.b===minB&&x.s.st!=='out';
+    const cp=cpLabel(x.st);
+    const price=x.r?`${best?`<span class="tag">${yen(withTax(x.r.b,p))}</span>`:`<span class="price">${yen(withTax(x.r.b,p))}</span>`}<div>${hm(withTax(x.r.b,p))}</div>
+         <div class="small muted">${t('afterRefund')} <span class="num">${yen(x.r.b)}</span></div>
+         ${(()=>{const a=ago(Math.max(0,Math.round((Date.now()-x.r.at)/60000)));
+           return x.r.mine?`<span class="pill accent">${t('myPrice',{a})}</span>`:`<span class="pill good">${t('people',{n:1})} · ${a}</span>`;})()}`
+      :`<span class="small muted">${t('noPriceRep')}</span>`;
     return `<div class="store ${best?'best':''}">
-     <div class="between"><div><h3>${esc(sname(r.st))}</h3><span class="small muted num">${r.st.dist}${t('m')}</span>${mapLink(r.st)}${cp?` <span class="pill line">${cp}</span>${cpLink(cpLive(r.st),t('couponTerms'))}`:''}</div>
-      <div style="text-align:right">${r.b==null?`<span class="small muted">${t('notCarried')}</span>`:
-        `${best?`<span class="tag">${yen(withTax(r.b,p))}</span>`:`<span class="price">${yen(withTax(r.b,p))}</span>`}<div>${hm(withTax(r.b,p))}</div>
-         <div class="small muted">${t('afterRefund')} <span class="num">${yen(r.b)}</span></div>
-         ${(()=>{const lp=latestPrice(r.st.sid+'|'+p.id);if(!lp)return'';const a=ago(Math.max(0,Math.round((Date.now()-lp.at)/60000)));
-           return lp.mine?`<span class="pill accent">${t('myPrice',{a})}</span>`:`<span class="pill good">${t('people',{n:1})} · ${a}</span>`;})()}`}</div></div>
-     ${r.b==null?'':`<div class="between"><div class="row">${stockPill(r.s)}</div>
-      <div class="report"><button data-a="report" data-v="${r.st.sid}|${p.id}|ok">${t('have')}</button><button data-a="report" data-v="${r.st.sid}|${p.id}|out">${t('soldout')}</button></div></div>`}
+     <div class="between" style="align-items:flex-start"><div style="min-width:0"><h3>${esc(sname(x.st))}</h3>${mapLink(x.st)}${cp?` <span class="pill line">${cp}</span>${cpLink(cpLive(x.st),t('couponTerms'))}`:''}</div>
+      <div style="text-align:right;flex:none">${price}</div></div>
+     <div class="between"><div class="row">${stockPill(x.s)}</div>
+      <div class="report"><button data-a="report" data-v="${x.st.sid}|${p.id}|ok">${t('have')}</button><button data-a="report" data-v="${x.st.sid}|${p.id}|out">${t('soldout')}</button></div></div>
     </div>`;}).join('');
+  const ref=withTax(refB(p),p);
+  const pills=(p.tr-p.lr>=7?`<span class="pill accent">${t('hidden')}</span>`:'')+(isWinterPick(p)?`<span class="pill warn">${t('rising')}</span>`:'');
   return `<button class="back" data-a="back">${t('back')}</button>
    <div class="row" style="align-items:flex-start;gap:14px;flex-wrap:nowrap">${thumb(p,'hero-img')}<div style="min-width:0"><h2>${esc(pname(p))}</h2><div class="jp">${esc(p.ja)}</div>
-    <div class="row" style="margin-top:8px"><span class="pill line">${t('tourRank',{n:p.tr})}</span><span class="pill line">${t('localRank',{n:p.lr})}</span>${p.hot?`<span class="pill bad">${t('rising')}</span>`:''}</div></div></div>
+    ${pills?`<div class="row" style="margin-top:8px">${pills}</div>`:''}</div></div>
+   <div class="card online between"><div style="min-width:0"><b>${t('onlineRef')}</b><div class="small muted">${p.onl?t('onlineNote',{n:p.n,d:YDATA_AT}):t('refGuess')}</div>${p.jan?`<div class="small muted num">JAN ${p.jan}</div>`:''}</div>
+    <div style="text-align:right;flex:none"><span class="tag">${yen(ref)}</span><div>${hm(ref)}</div></div></div>
    <button class="btn ghost" data-a="staff" data-v="${p.id}">${t('staffBtn')}</button>
-   ${p.onl?`<div class="card online between"><div style="min-width:0"><b>${t('onlineRef')}</b><div class="small muted">${t('onlineNote',{n:p.n,d:YDATA_AT})}</div><div class="small muted num">JAN ${p.jan}</div></div><span class="price">${yen(p.onl)}</span></div>`:''}
-   <div class="between"><span class="small muted">${t('storesNear',{city:t(S.city)})}</span><span class="small muted">${t('taxIn')} / ${t('afterRefund')}</span></div>
+   <div style="display:flex;flex-direction:column;gap:2px"><span class="small muted">${t('storesNear',{city:t(S.city)})}</span><span class="small muted">${t('storesNote')}</span></div>
    <div class="card">${body}</div>
    <div class="row" style="justify-content:space-between">
      <div class="stepper"><button data-a="dq" data-v="-1" aria-label="-">−</button><span id="dq">${S._dq||1}</span><button data-a="dq" data-v="1" aria-label="+">+</button></div>
@@ -733,7 +746,7 @@ function viewDetail(p){
 function computePlan(list=S.list){
   const sts=stores();
   const items=list.map(l=>({p:P[l.id],q:l.q})).filter(x=>x.p);
-  const opts=items.map(it=>sts.map((st,si)=>{const b=priceAt(st,it.p);const s=stockOf(st,it.p);return(b!=null&&s.st!=='out')?{si,b}:null;}).filter(Boolean));
+  const opts=items.map(it=>sts.map((st,si)=>stockOf(st,it.p).st!=='out'?{si,b:priceAt(st,it.p)}:null).filter(Boolean));
   const ok=items.map((_,i)=>opts[i].length>0);
   const idx=items.map((_,i)=>i).filter(i=>ok[i]);
   function evalA(asg){
@@ -745,7 +758,7 @@ function computePlan(list=S.list){
       const taxA=Math.floor(x.tax*(1-cp/100));const elig=x.sub>=5000;
       const paid=x.sub-cpn+taxA;const net=paid-(elig?taxA:0);total+=net;
       return{...x,st,gross,cpn,taxA,elig,paid,net};});
-    return{total,groups:groups.sort((a,b)=>a.st.dist-b.st.dist)};
+    return{total,groups:groups.sort((a,b)=>b.gross-a.gross)};
   }
   function improve(asg){
     let cur=evalA(asg).total;
@@ -761,12 +774,13 @@ function computePlan(list=S.list){
     return asg;
   }
   const cheap=items.map((_,i)=>ok[i]?opts[i].reduce((a,b)=>b.b<a.b?b:a).si:-1);
-  const cheapEval=evalA(cheap);
   let single=null;
   sts.forEach((st,si)=>{if(idx.every(i=>opts[i].some(o=>o.si===si))){const a=items.map(()=>si);const e=evalA(a);if(!single||e.total<single.e.total)single={st,e,a};}});
   let best=improve(cheap);let bestE=evalA(best);
   if(single){const a=improve(single.a);const e=evalA(a);if(e.total<bestE.total){best=a;bestE=e;}}
-  return{plan:bestE,cheapEval,single,missing:items.filter((_,i)=>!ok[i]).map(x=>x.p)};
+  // What the same items cost at the shelf with no coupon and no tax refund, to show what the route saves.
+  const plain=idx.reduce((n,i)=>n+withTax(refB(items[i].p),items[i].p)*items[i].q,0);
+  return{plan:bestE,single,plain,missing:items.filter((_,i)=>!ok[i]).map(x=>x.p)};
 }
 
 // What the allowance would look like if this cart were bought on top of what is already recorded.
@@ -801,7 +815,7 @@ function viewList(){
    <button class="btn ghost" data-a="tab" data-v="compare">${t('findMore')}</button>`;
   const items=S.list.map(l=>`<div class="li"><div><div class="rank-name">${esc(pname(P[l.id]))}</div><div class="jp">${P[l.id].ja}</div></div>
     <div class="stepper"><button data-a="lq" data-v="${l.id}|-1" aria-label="-">−</button><span>${l.q}</span><button data-a="lq" data-v="${l.id}|1" aria-label="+">+</button></div></div>`).join('');
-  const {plan,cheapEval,single,missing}=computePlan();
+  const {plan,single,plain,missing}=computePlan();
   // Items ticked off while shopping, kept by product so a re-planned route keeps the ticks.
   const got=new Set((S.got||[]).filter(id=>S.list.some(l=>l.id===id)));
   const groups=plan.groups.map((g,i)=>{
@@ -809,7 +823,7 @@ function viewList(){
     const cpnIn=cpnYen(g),refIn=Math.round(g.paid)-Math.round(g.net);
     const gotN=g.lines.filter(l=>got.has(l.p.id)).length;
     return `<div class="group">
-      <div class="between"><div class="row"><span class="stop">${i+1}</span><h3>${esc(sname(g.st))}</h3><span class="small muted num">${g.st.dist}${t('m')}</span>${mapLink(g.st)}${gotN?`<span class="got${gotN===g.lines.length?' all':''}">${gotN===g.lines.length?t('gotAll'):`${t('gotMark')} ${gotN}/${g.lines.length}`}</span>`:''}</div>
+      <div class="between"><div class="row"><span class="stop">${i+1}</span><h3>${esc(sname(g.st))}</h3>${mapLink(g.st)}${gotN?`<span class="got${gotN===g.lines.length?' all':''}">${gotN===g.lines.length?t('gotAll'):`${t('gotMark')} ${gotN}/${g.lines.length}`}</span>`:''}</div>
         <span class="price">${yen(g.net)}</span></div>
       ${g.lines.map(l=>{const on=got.has(l.p.id);return `<button class="pick" role="checkbox" aria-checked="${on}" data-a="got" data-v="${l.p.id}"><span class="box" aria-hidden="true">✓</span><span class="pick-name" style="min-width:0">${esc(pname(l.p))} × ${l.q}</span><span class="num muted">${yen(withTax(l.b,l.p)*l.q)}</span></button>`;}).join('')}
       <div class="row">${g.elig?`<span class="pill good">${t('taxfreeOk')}</span><span class="pill line">${t('refund',{r:refIn.toLocaleString('ja-JP')})}</span>`:
@@ -832,8 +846,8 @@ function viewList(){
     </div>
     ${groups}
     <div class="pad" style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line)">
-     ${alt(t('altCheap'),cheapEval.total)}
-     ${single?alt(t('altOne',{s:sname(single.st)}),single.e.total):`<span class="small muted">${t('altNone')}</span>`}
+     ${alt(t('altPlain'),plain)}
+     ${single&&plan.groups.length>1?alt(t('altOne',{s:sname(single.st)}),single.e.total):''}
      ${missing.length?`<span class="small" style="color:var(--bad)">${t('unavailable',{names:missing.map(pname).join(', ')})}</span>`:''}
     </div>
    </div>
@@ -954,14 +968,14 @@ function snapDerived(){
   if(!SN)return;const p=P[SN.pid];const st=stores().find(s=>s.sid===SN.sid);const b=parseInt(SN.price,10);
   const incl=document.getElementById('nIncl'),warn=document.getElementById('nWarn'),btn=document.getElementById('nSubmit');
   if(incl)incl.textContent=p&&b>0?t('inclIs',{p:yen(withTax(b,p))}):'';
-  const cur=p&&st?basePrice(st,p):null;
+  const cur=p?refB(p):null;
   if(warn){const off=cur&&b>0&&Math.abs(b-cur)/cur>.5;warn.hidden=!off;if(off)warn.textContent=t('warnDiff',{p:yen(cur)});}
   if(btn)btn.disabled=!(p&&b>0&&b<200000);
   const view=document.getElementById('nView');if(view)view.hidden=!p;
 }
 function renderSnap(){
   const sh=document.getElementById('sheet');
-  const opts=stores().map(s=>`<option value="${s.sid}">${esc(sname(s))} · ${s.dist}${t('m')}</option>`).join('');
+  const opts=stores().map(s=>`<option value="${s.sid}">${esc(sname(s))}</option>`).join('');
   const prods=`<option value="">${t('choose')}</option>`+['med','cos','wash','food','life'].map(c=>`<optgroup label="${t(c)}">${PRODUCTS.filter(p=>p.cat===c).map(p=>`<option value="${p.id}">${esc(pname(p))}</option>`).join('')}</optgroup>`).join('');
   sh.innerHTML=`<div class="sheet-in" role="dialog" aria-modal="true" aria-label="${t(SN.find?'findTitle':'snapTitle')}">
     <div class="between"><h2>${t(SN.find?'findTitle':'snapTitle')}</h2><button class="chip-btn" data-a="closeSnap">${t('close')}</button></div>
@@ -1211,3 +1225,5 @@ document.addEventListener('focusout',()=>{setTimeout(()=>{if(SHARE.deferred&&!SN
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const sh=document.getElementById('sheet');if(!sh.hidden){if(SN)closeSnap();else{sh.hidden=true;render();}}}});
 render();
 </script>
+</body>
+</html>
