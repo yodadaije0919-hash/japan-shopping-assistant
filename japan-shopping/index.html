@@ -83,7 +83,7 @@ h3{font-size:15px;margin:0}
 .num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
 .pad{padding:14px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px;gap:3px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px;gap:3px}
 .seg button{border:0;background:transparent;border-radius:4px;padding:9px 6px;font-weight:500;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
 .notice{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;background:var(--accent-soft);font-size:13.5px}
@@ -177,6 +177,8 @@ h3{font-size:15px;margin:0}
 .saved{display:flex;flex-direction:column;gap:6px;border-color:var(--accent)}
 .saved .big{color:var(--accent-text)}
 .saved-none{margin:0}
+.rank-no{font-weight:700;color:var(--muted);text-align:center}
+.rank-no.top{color:var(--accent-text)}
 .rcpt{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;margin-top:2px}
 .rcpt label{display:flex;flex-direction:column;gap:4px}
 .rcpt-in{display:flex;gap:6px}
@@ -231,7 +233,7 @@ const T = {
 ko:{app:'일본 쇼핑 비서',sub:'쿠폰과 면세를 챙겨서 사는 일본 쇼핑',sample:'가격은 야후 쇼핑 온라인 참고가예요. 매장 가격과 재고는 여행자 제보가 있을 때만 보여요.',
  reportedAt:'제보',refShort:'참고가',noStockRep:'재고 제보 없음',noPriceRep:'가격 제보 없음',refGuess:'야후 쇼핑에 가격이 없어 어림잡은 값이에요',storesNote:'매장 가격과 재고는 여행자 제보만 보여요. 직접 보셨다면 아래 버튼으로 알려 주세요.',altPlain:'쿠폰·면세 없이 참고가로 사면',
  settings:'설정',tHome:'인기',tCompare:'상품찾기',tList:'장바구니',tTrack:'면세한도',
- tourist:'여행자 단골템',local:'현지인 단골템',touristDesc:'한국·대만 여행자가 많이 사 가는 대표 상품이에요 (편집 추천)',localDesc:'일본 사람들이 평소에 자주 쓰는 상품이에요 (편집 추천)',
+ tourist:'여행자 단골템',local:'현지인 단골템',users:'여행자 순위',usersDesc:'이 앱을 쓰는 여행자들이 장바구니에 담은 상품 순위예요 · {n}명 참여',usersDesc0:'이 앱을 쓰는 여행자들이 장바구니에 담은 상품 순위예요',usersFew:'아직 참여한 사람이 적어서 순위가 자주 바뀌어요.',usersNone:'아직 담은 사람이 없어요. 상품을 담으면 순위에 들어가요.',usersOff:'순위는 Claude 아티팩트로 열었을 때만 보여요. 거기서 다른 여행자들이 담은 상품이 모여요.',usersLoading:'순위를 불러오는 중이에요',usersSlow:'순위를 불러오지 못했어요. 잠시 뒤에 다시 열어 보세요.',pickedBy:'{n}명이 담았어요',usersPriv:'한 사람이 여러 번 담아도 1명으로 세요. 이름은 저장하지 않아요.',touristDesc:'한국·대만 여행자가 많이 사 가는 대표 상품이에요 (편집 추천)',localDesc:'일본 사람들이 평소에 자주 쓰는 상품이에요 (편집 추천)',
  hidden:'관광객은 잘 모르는 템',rising:'겨울 추천',
  refundTitle:'11월 1일부터 일본 면세가 환급 방식으로 바뀌었어요',refundBody:'매장에서는 세금 포함 가격을 내고, 출국할 때 공항 세관에서 확인받은 뒤 소비세를 돌려받아요. 한 매장에서 하루 5,000엔(세전) 이상 사야 대상이에요. 환급 수수료는 매장마다 달라요. 과자·화장품·약 같은 소모품은 일본에서 조금이라도 쓰면 환급받지 못해요. 세관 확인은 짐을 부치기 전에 받아야 해요.',
  search:'상품 이름으로 찾기 (예: 동전파스)',noResult:'찾는 상품이 없어요. 다른 이름이나 분류로 찾아보세요.',more:'더 보기 · 남은 {n}개',sortLabel:'정렬',sortPop:'인기순',sortCheap:'싼 순',all:'전체',med:'의약품',cos:'화장품',wash:'세안·클렌징',food:'과자·식품',life:'생활용품',
@@ -272,7 +274,7 @@ ko:{app:'일본 쇼핑 비서',sub:'쿠폰과 면세를 챙겨서 사는 일본 
 zh:{app:'日本購物小幫手',sub:'優惠券、退稅一次搞定的日本購物',sample:'價格為Yahoo購物網路參考價。店內價格與庫存只在有旅客回報時顯示。',
  reportedAt:'回報',refShort:'參考價',noStockRep:'尚無庫存回報',noPriceRep:'尚無價格回報',refGuess:'Yahoo購物沒有價格，這是估計值',storesNote:'店內價格與庫存只顯示旅客回報，親眼看到的話請用下方按鈕告訴大家。',altPlain:'不用優惠券、不退稅以參考價購買',
  settings:'設定',tHome:'熱門',tCompare:'找商品',tList:'購物清單',tTrack:'免稅額度',
- tourist:'旅客必買',local:'在地人愛用',touristDesc:'韓國、台灣旅客常買的代表商品（編輯推薦）',localDesc:'日本人平常愛用的商品（編輯推薦）',
+ tourist:'旅客必買',local:'在地人愛用',users:'旅客排行',usersDesc:'使用這個 App 的旅客加入購物車的商品排行 · {n} 人參與',usersDesc0:'使用這個 App 的旅客加入購物車的商品排行',usersFew:'參與的人還不多，排行可能常常變動。',usersNone:'還沒有人加入商品。加入購物車就會算進排行。',usersOff:'排行只有用 Claude Artifact 開啟時才會顯示，其他旅客加入的商品會彙整在那裡。',usersLoading:'正在載入排行',usersSlow:'無法載入排行，請稍後再開一次。',pickedBy:'{n} 人加入',usersPriv:'同一個人加入多次也只算 1 人，不會儲存姓名。',touristDesc:'韓國、台灣旅客常買的代表商品（編輯推薦）',localDesc:'日本人平常愛用的商品（編輯推薦）',
  hidden:'觀光客少知道',rising:'冬季推薦',
  refundTitle:'11月1日起日本免稅改為退稅制',refundBody:'在店內先付含稅價，出境時經機場海關確認後退還消費稅。同一店家同一天購買滿5,000日圓（未稅）才適用。退稅手續費依店家而異。零食、化妝品、藥品等消耗品在日本用過（即使只用一部分）就不能退稅。海關確認要在托運行李之前完成。',
  search:'搜尋商品名稱（例：樂膚貼）',noResult:'找不到商品，請換個名稱或分類試試。',more:'顯示更多・還有 {n} 項',sortLabel:'排序',sortPop:'熱門',sortCheap:'最便宜',all:'全部',med:'醫藥品',cos:'美妝',wash:'洗面・卸妝',food:'零食食品',life:'生活用品',
@@ -537,7 +539,7 @@ function stockOf(st,p){
 
 /* ---------- state ---------- */
 function defaults(){return{lang:'ko',home:'KR',city:'tokyo',rates:{krw:9.4,twd:.21,usd:150},tab:'home',rank:'tourist',detail:null,q:'',cat:'all',
- list:[],purchases:[],reports:{},priceRep:{},points:0};}
+ list:[],purchases:[],picks:[],reports:{},priceRep:{},points:0};}
 let S;try{S=Object.assign(defaults(),JSON.parse(localStorage.getItem('jsa-v1')||'{}'));}catch(e){S=defaults();}
 function save(){try{localStorage.setItem('jsa-v1',JSON.stringify(S));}catch(e){}}
 
@@ -601,8 +603,28 @@ function couponsHTML(){
   const lostP=lost?`<p class="small pad cpn-tips cpn-lost">${t('cpLostTrip',{list:esc(lost)})}</p>`:'';
   return rows||lost?`<h3 class="sub-h">${t('cpHead')}</h3><div class="card">${basis}${rows}${lostP}<p class="small muted pad cpn-tips">${t('cpTips')}</p></div>`:'';
 }
+// Ranking by this app's own users: how many travelers put each product in their cart (one count per person).
+const USERS_FEW=5,USERS_TOP=15;
+function usersHTML(){
+  if(PICKS.state==='off')return `<div class="card empty">${t('usersOff')}</div>`;
+  if(PICKS.state==='loading')return `<div class="card empty">${t('usersLoading')}</div>`;
+  if(PICKS.state==='slow'&&!PICKS.people)return `<div class="card empty">${t('usersSlow')}</div>`;
+  const ranked=Object.entries(PICKS.counts).filter(([id])=>P[id]).sort((a,b)=>b[1]-a[1]||P[a[0]].tr-P[b[0]].tr).slice(0,USERS_TOP);
+  if(!ranked.length)return `<div class="card empty">${t('usersNone')}</div>`;
+  let place=0,prev=null;
+  const rows=ranked.map(([id,n],i)=>{if(n!==prev){place=i+1;prev=n;}const p=P[id];
+    return `<div class="rank-item"><button class="rank-row" style="grid-template-columns:20px 44px 1fr auto" data-a="open" data-v="${p.id}">
+      <span class="rank-no num${place<=3?' top':''}">${place}</span>${thumb(p)}
+      <span class="rank-main"><span class="rank-name">${esc(pname(p))}</span><span class="jp">${esc(p.ja)}</span><span class="small muted">${t('pickedBy',{n})}</span></span>
+      <span class="rank-side">${priceSide(p)}</span></button>${qaddBtn(p)}</div>`;}).join('');
+  return `${PICKS.people<USERS_FEW?`<p class="small muted" style="margin:0">${t('usersFew')}</p>`:''}<div class="card rank">${rows}</div>`;
+}
 function viewHome(){
-  const tour=S.rank==='tourist';
+  if(S.rank==='users')return `${segHTML()}
+   <p class="small muted" style="margin:-6px 0 0">${PICKS.state==='off'||PICKS.state==='loading'?t('usersDesc0'):t('usersDesc',{n:PICKS.people})}<br>${t('usersPriv')}</p>
+   ${usersHTML()}
+   ${couponsHTML()}`;
+  const tour=S.rank!=='local';
   // An editors' pick list, not measured sales: tr/lr only set the order, so no rank numbers are shown as data.
   const items=[...PRODUCTS].sort((a,b)=>tour?a.tr-b.tr:a.lr-b.lr).slice(0,12);
   const rows=items.map(p=>{
@@ -615,13 +637,15 @@ function viewHome(){
         ${note?`<span class="small muted">${esc(note)}</span>`:''}${pills?`<span class="row">${pills}</span>`:''}</span>
       <span class="rank-side">${priceSide(p)}</span>
     </button>${qaddBtn(p)}</div>`;}).join('');
-  return `<div class="seg" role="group"><button data-a="rank" data-v="tourist" aria-pressed="${tour}">${t('tourist')}</button><button data-a="rank" data-v="local" aria-pressed="${!tour}">${t('local')}</button></div>
+  return `${segHTML()}
    <p class="small muted" style="margin:-6px 0 0">${tour?t('touristDesc'):t('localDesc')}</p>
    <div class="card rank">${rows}</div>
    ${couponsHTML()}
    <div class="notice"><b>${t('refundTitle')}</b><span>${t('refundBody')}</span></div>`;
 }
 
+const segHTML=()=>{const cur=['local','users'].includes(S.rank)?S.rank:'tourist';
+  return `<div class="seg" role="group">${['tourist','local','users'].map(k=>`<button data-a="rank" data-v="${k}" aria-pressed="${cur===k}">${t(k)}</button>`).join('')}</div>`;};
 // Questions for the show-to-staff card (where is it / in stock / tax-free), in the same order as staffTabs.
 const STAFF_Q=['この商品は<br>どこにありますか？','この商品の<br>在庫はありますか？','免税で<br>購入できますか？'];
 // Checkout card for one route stop: Japanese lines for the cashier (coupon, tax-free), the items in Japanese, and the
@@ -1152,7 +1176,7 @@ function shareReport(k,entry){
     const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
     const uid=user?await user.id():null;
     if(!db||!uid)return;
-    SHARE.db=db;SHARE.uid=uid;SHARE.state='loading';safeRender();
+    SHARE.db=db;SHARE.uid=uid;SHARE.state='loading';watchPicks(db,uid);safeRender();
     const timer=setTimeout(()=>{if(SHARE.state==='loading'){SHARE.state='slow';safeRender();}},10000);
     db.collection('reports').onSnapshot(snap=>{
       const own=snap.docs.find(d=>d.id===uid);
@@ -1163,6 +1187,40 @@ function shareReport(k,entry){
     },err=>{clearTimeout(timer);SHARE.state=(err&&err.code==='revoked')?'off':'slow';safeRender();});
   }catch(e){}
 })();
+
+// picks/<viewerId> = {ids:[productId,...]} — products this traveler ever put in the cart; everyone reads all to rank them.
+const PICKS_MAX=200;
+const PICKS={state:'off',counts:{},people:0,chain:Promise.resolve(),pending:0};
+function writePicks(){
+  if(!SHARE.db||!SHARE.uid||SHARE.state==='ro')return;
+  const body={ids:S.picks.slice(-PICKS_MAX),v:1};PICKS.pending++;
+  PICKS.chain=PICKS.chain.then(()=>SHARE.db.doc('picks/'+SHARE.uid).set(body)).catch(()=>{}).finally(()=>{PICKS.pending--;});
+}
+function notePick(id){
+  if(!P[id])return;S.picks=Array.isArray(S.picks)?S.picks:[];if(S.picks.includes(id))return;
+  S.picks=[...S.picks,id].slice(-PICKS_MAX);save();writePicks();
+}
+function aggregatePicks(docs){
+  const counts={};let people=0;
+  for(const d of docs){const b=d.data&&d.data();const ids=b&&Array.isArray(b.ids)?b.ids:null;if(!ids)continue;
+    const set=new Set(ids.slice(0,PICKS_MAX).filter(x=>typeof x==='string'&&P[x]));if(!set.size)continue;
+    people++;set.forEach(x=>{counts[x]=(counts[x]||0)+1;});}
+  PICKS.counts=counts;PICKS.people=people;
+}
+function watchPicks(db,uid){
+  PICKS.state='loading';let merged=false;
+  const timer=setTimeout(()=>{if(PICKS.state==='loading'){PICKS.state='slow';safeRender();}},10000);
+  db.collection('picks').onSnapshot(snap=>{
+    // First server answer: merge picks made offline with the ones already saved, and save the union once.
+    if(!merged&&!snap.metadata.fromCache){merged=true;const own=snap.docs.find(d=>d.id===uid);const b=own&&own.data();
+      const saved=b&&Array.isArray(b.ids)?b.ids.filter(x=>typeof x==='string'&&P[x]):[];
+      const local=[...(Array.isArray(S.picks)?S.picks:[]),...S.list.map(l=>l.id)];const all=[...new Set([...saved,...local])].slice(-PICKS_MAX);
+      S.picks=all;save();if(all.length>saved.length)writePicks();}
+    aggregatePicks(snap.docs);
+    if(!snap.metadata.fromCache){clearTimeout(timer);PICKS.state='live';}
+    if(S.tab==='home'&&S.rank==='users')safeRender();
+  },()=>{clearTimeout(timer);PICKS.state='slow';if(S.tab==='home')safeRender();});
+}
 
 /* ---------- render + events ---------- */
 /* Required credit for the Yahoo! JAPAN Web API (format A). Do not restyle. */
@@ -1188,10 +1246,10 @@ const A={
  shareList:()=>{const txt=listText();
    // The phone's share sheet when the page may use it; otherwise copy (a cancelled share stays cancelled).
    if(navigator.share)navigator.share({text:txt}).catch(e=>{if(e&&e.name!=='AbortError')copyText(txt);});else copyText(txt);},
- qadd:(v,el)=>{const l=S.list.find(x=>x.id===v);if(l)l.q+=1;else S.list.push({id:v,q:1});toast(t('added'));
+ qadd:(v,el)=>{notePick(v);const l=S.list.find(x=>x.id===v);if(l)l.q+=1;else S.list.push({id:v,q:1});toast(t('added'));
    // In the cart the route appears at once; in the list only the button changes, keeping scroll and search focus.
    if(S.tab==='list'){render();return;}save();renderTabs();if(el&&P[v])el.outerHTML=qaddBtn(P[v]);},
- add:v=>{const q=S._dq||1;const l=S.list.find(x=>x.id===v);if(l)l.q+=q;else S.list.push({id:v,q});toast(t('added'));render();},
+ add:v=>{notePick(v);const q=S._dq||1;const l=S.list.find(x=>x.id===v);if(l)l.q+=q;else S.list.push({id:v,q});toast(t('added'));render();},
  lq:v=>{const[id,d]=v.split('|');const l=S.list.find(x=>x.id===id);if(!l)return;l.q+=(+d);if(l.q<=0){S.list=S.list.filter(x=>x.id!==id);S.got=(S.got||[]).filter(x=>x!==id);}render();},
  got:v=>{const g=new Set(S.got||[]);g.has(v)?g.delete(v):g.add(v);S.got=[...g];const y=window.scrollY;render();window.scrollTo(0,y);},
  report:v=>{const[sid,pid,st]=v.split('|');const k=sid+'|'+pid;S.reports[k]={st,at:Date.now()};
