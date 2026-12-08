@@ -177,6 +177,12 @@ h3{font-size:15px;margin:0}
 .saved{display:flex;flex-direction:column;gap:6px;border-color:var(--accent)}
 .saved .big{color:var(--accent-text)}
 .saved-none{margin:0}
+.rcpt{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.rcpt label{display:flex;flex-direction:column;gap:4px}
+.rcpt-in{display:flex;gap:6px}
+.rcpt-in input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:8px 10px;font:inherit}
+.rcpt .row{flex-wrap:wrap;gap:6px}
+.rcpt-miss{color:var(--bad);font-weight:600}
 .stop{font-family:var(--f-display);background:var(--ink);color:var(--surface);width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;flex:none}
 .big{font-family:var(--f-num);font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:2px;overflow:hidden}
@@ -248,7 +254,7 @@ ko:{app:'일본 쇼핑 비서',sub:'쿠폰과 면세를 챙겨서 사는 일본 
  twOver:'초과분은 품목별 세율로 공항에서 과세돼요. 금액이 크면 자진신고하세요.',
  tipKR:'출국 전 국내 면세점에서 산 물건도 합산돼요. 직접 추가해 두세요.',
  addItem:'구매 직접 추가',name:'물건 이름',yen:'가격 (엔)',type:'종류',amount:'용량/수량',ml:'ml',sticks:'개비',add:'추가',
- example:'예시',clearEx:'예시 지우기',purchases:'구매 기록',cpSaved:'이번 여행에서 쿠폰으로 아낀 돈',cpSavedN:'쿠폰 쓴 매장 {n}곳',cpSavedNone:'아직 쿠폰으로 아낀 돈이 없어요. 장바구니에서 구매 완료를 누르면 쿠폰 할인이 여기에 쌓여요.',noPurch:'기록된 구매가 없어요.',
+ example:'예시',clearEx:'예시 지우기',purchases:'구매 기록',cpSaved:'이번 여행에서 쿠폰으로 아낀 돈',cpSavedN:'쿠폰 쓴 매장 {n}곳',cpSavedNone:'아직 쿠폰으로 아낀 돈이 없어요. 장바구니에서 구매 완료를 누르면 쿠폰 할인이 여기에 쌓여요.',noPurch:'기록된 구매가 없어요.',rcptLabel:'영수증으로 쿠폰 확인',rcptPh:'영수증 합계 (엔)',rcptBtn:'확인',rcptPaid:'영수증 {y}',rcptOk:'쿠폰 적용 금액과 비슷해요',rcptMiss:'쿠폰이 빠진 금액에 더 가까워요 ({c} 차이)',rcptFar:'예상 금액({e})과 {d} 달라요. 영수증에 「クーポン」이나 「値引」 줄이 있는지 보세요.',rcptEdit:'고치기',rcptHint:'참고가로 계산한 예상 금액과 비교해요',rcptMeanMiss:'쿠폰이 적용 안 된 것 같아요',rcptMeanRedo:'취소하고 다시 계산할 수 있나요?',rcptExp:'쿠폰 적용 예상',rcptSteps:'영수증과 쿠폰 화면을 함께 보여 주세요|계산한 그 매장에서 바로 물어보세요. 다시 계산이 안 될 수도 있어요',
  lang:'언어',home:'국적 (입국 기준)',city:'쇼핑 지역',rates:'환율 (예시값, 직접 수정)',rKRW:'1엔 = 원',rTWD:'1엔 = 대만달러',rUSD:'1달러 = 엔',close:'닫기',
  korea:'한국',taiwan:'대만',tokyo:'도쿄 신주쿠',osaka:'오사카 난바',disclaim:'세금 계산은 참고용이에요. 정확한 금액은 세관에서 확정돼요.',
  party:'같이 결제할 일행 (나 포함)',ckParty:'{n}명이 비슷하게 사서 한 번에 내면 {g} → 쿠폰 {r}% (각자 내면 {s}%)',ckPartySave:'모두 합쳐 약 {y} 더 아껴요 · 1인당 약 {p}',ckPartyWarn:'면세 환급과 입국 면세한도는 결제한 한 사람 기준이에요. 합친 금액이 모두 그 사람 몫으로 잡혀요.',
@@ -289,7 +295,7 @@ zh:{app:'日本購物小幫手',sub:'優惠券、退稅一次搞定的日本購�
  twOver:'超過部分會在機場依品項稅率課稅，金額大時請主動申報。',
  tipKR:'出國前在韓國免稅店買的也要合計，請自行加入。',
  addItem:'手動新增購買',name:'物品名稱',yen:'價格（日圓）',type:'種類',amount:'容量/數量',ml:'ml',sticks:'支',add:'新增',
- example:'範例',clearEx:'清除範例',purchases:'購買紀錄',cpSaved:'這趟旅行用優惠券省下的錢',cpSavedN:'用了優惠券的店 {n} 家',cpSavedNone:'還沒有用優惠券省下的錢。在購物車按下已購買後，優惠券折扣會累積在這裡。',noPurch:'還沒有購買紀錄。',
+ example:'範例',clearEx:'清除範例',purchases:'購買紀錄',cpSaved:'這趟旅行用優惠券省下的錢',cpSavedN:'用了優惠券的店 {n} 家',cpSavedNone:'還沒有用優惠券省下的錢。在購物車按下已購買後，優惠券折扣會累積在這裡。',noPurch:'還沒有購買紀錄。',rcptLabel:'用收據確認優惠券',rcptPh:'收據合計（日圓）',rcptBtn:'確認',rcptPaid:'收據 {y}',rcptOk:'和套用優惠券的金額相近',rcptMiss:'比較接近沒套用優惠券的金額（差 {c}）',rcptFar:'和預估 {e} 差 {d}。請看收據上有沒有「クーポン」或「値引」這一行。',rcptEdit:'修改',rcptHint:'和用參考價算出的預估金額比較',rcptMeanMiss:'優惠券好像沒有套用',rcptMeanRedo:'可以取消後重新結帳嗎？',rcptExp:'套用優惠券的預估',rcptSteps:'請一起出示收據和優惠券畫面|請在結帳的那家店馬上詢問，也可能無法重新結帳',
  lang:'語言',home:'國籍（入境標準）',city:'購物地區',rates:'匯率（範例值，可自行修改）',rKRW:'1日圓 = 韓元',rTWD:'1日圓 = 新台幣',rUSD:'1美元 = 日圓',close:'關閉',
  korea:'韓國',taiwan:'台灣',tokyo:'東京 新宿',osaka:'大阪 難波',disclaim:'稅額僅供參考，實際金額以海關為準。',
  party:'一起結帳的人數（含自己）',ckParty:'{n} 人買差不多的量一起結帳 {g} → 優惠券 {r}%（各自結帳 {s}%）',ckPartySave:'全部合計約多省 {y} · 每人約 {p}',ckPartyWarn:'退稅和入境免稅額都以結帳的那一人計算，合併的金額全部算在他身上。',
@@ -876,9 +882,44 @@ function capInfo(){const KR=S.home==='KR';let gen=0;
   S.purchases.forEach(x=>{if(x.type==='general'||(!KR&&x.type==='perfume'))gen+=x.yen;});
   return {gen,limit:KR?800:35000,conv:y=>KR?y/S.rates.usd:y*S.rates.twd,
     fmt:v=>KR?'$'+Math.round(v).toLocaleString('en-US'):'NT$'+Math.round(v).toLocaleString('zh-TW')};}
+// Receipt check: the amount actually paid is compared with the route's expected total with and without the coupon.
+// The expectation uses reference prices, so the verdict only says which one the receipt is closer to.
+const RCPT_TOL=.1,RCPT_MIN=300;
+function rcptVerdict(x){
+  if(!(x.act>0)||!x.exp)return null;if(!x.cpn)return 'plain';
+  const tol=Math.max(RCPT_MIN,x.exp*RCPT_TOL),dOk=Math.abs(x.act-x.exp),dMiss=Math.abs(x.act-(x.exp+x.cpn));
+  return dMiss<dOk&&dMiss<=tol?'miss':dOk<=tol?'ok':'far';
+}
+const cpnKept=x=>rcptVerdict(x)==='miss'?0:(x.cpn||0);
+function rcptHTML(x,i){
+  if(!x.exp)return '';
+  if(!(x.act>0))return `<form class="rcpt" data-i="${i}"><label class="small muted">${t('rcptLabel')}<span class="rcpt-in"><input type="number" inputmode="numeric" min="1" required placeholder="${t('rcptPh')}" aria-label="${t('rcptPh')}"><button class="chip-btn">${t('rcptBtn')}</button></span></label>${x.cpn?`<span class="small muted">${t('rcptHint')}</span>`:''}</form>`;
+  const v=rcptVerdict(x),y=n=>Math.round(n).toLocaleString('ja-JP');
+  const msg=v==='ok'?`<span class="pill good">${t('rcptOk')}</span>`
+    :v==='miss'?`<span class="small rcpt-miss">${t('rcptMiss',{c:yen(x.cpn)})}</span><button class="chip-btn" data-a="rcptStaff" data-v="${i}">${t('staffBtn')}</button>`
+    :v==='far'?`<span class="small muted">${t('rcptFar',{e:yen(x.exp),d:'¥'+y(Math.abs(x.act-x.exp))})}</span>`:'';
+  return `<div class="rcpt"><div class="row small"><span class="num">${t('rcptPaid',{y:yen(x.act)})}</span>${msg}<button class="chip-btn" data-a="rcptEdit" data-v="${i}">${t('rcptEdit')}</button></div></div>`;
+}
+// Full-screen Japanese card for asking staff about a coupon the receipt seems to be missing.
+const RCPT_JA={miss:'クーポンが<br>適用されていない<br>ようです',redo:'返品・再会計は<br>できますか？'};
+function openRcptStaff(i){
+  const x=S.purchases[+i];if(!x||rcptVerdict(x)!=='miss')return;
+  const st=stores().find(s=>s.id===x.st),c=st&&st.cp,steps=t('rcptSteps').split('|');
+  const sh=document.getElementById('sheet');
+  sh.innerHTML=`<div class="staff ck" role="dialog" aria-modal="true" aria-label="${t('staffBtn')}">
+    ${st?`<div class="ck-store"><b>${esc(sname(st))}</b> <span lang="ja">${esc(st.ja)}</span></div>`:''}
+    <div class="ck-line"><span class="staff-q" lang="ja">${RCPT_JA.miss}</span><span class="staff-mean">${t('rcptMeanMiss')}</span></div>
+    <div class="ck-line"><span class="staff-q" lang="ja">${RCPT_JA.redo}</span><span class="staff-mean">${t('rcptMeanRedo')}</span>
+      ${c?`<a class="btn ck-open" href="${cpSrc(c)}" target="_blank" rel="noopener noreferrer">${t('cpOpen')}</a>`:''}</div>
+    <div class="ck-total"><span lang="ja">レシート</span><b class="num">${yen(x.act)}</b></div>
+    <div class="ck-total"><span>${t('rcptExp')}</span><b class="num">${yen(x.exp)}</b></div>
+    <ul class="ck-steps">${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+    <button class="chip-btn ck-close" data-a="closeSheet">${t('close')}</button></div>`;
+  sh.hidden=false;sh.querySelector('.ck').scrollTop=0;sh.querySelector('.ck-close').focus({preventScroll:true});
+}
 // Running total of coupon discounts recorded with each finished stop.
 function savedHTML(){
-  const used=S.purchases.filter(x=>x.cpn>0),sum=used.reduce((n,x)=>n+x.cpn,0);
+  const used=S.purchases.filter(x=>cpnKept(x)>0),sum=used.reduce((n,x)=>n+cpnKept(x),0);
   if(!sum)return `<p class="small muted saved-none">${t('cpSavedNone')}</p>`;
   return `<div class="card pad saved"><span class="small muted">${t('cpSaved')}</span>
     <div class="row" style="align-items:baseline"><span class="big">${yen(sum)}</span><span class="muted num">${homeAmt(sum)}</span></div>
@@ -910,7 +951,7 @@ function viewTrack(){
     ${KR?lim(t('perfume'),perf<=100,perf+'ml',t('perfKR')):''}</div>`;
   const hasEx=S.purchases.some(x=>x.ex);
   const list=S.purchases.length?S.purchases.map((x,i)=>`<div class="li"><div><div class="rank-name">${esc(typeof x.n==='object'?(x.n[S.lang]||x.n.ko):x.n)}</div>
-     <div class="row small muted"><span>${t(x.type)}${x.vol?` · ${x.vol}${x.type==='tobacco'?t('sticks'):'ml'}`:''}</span>${x.ex?`<span class="pill warn">${t('example')}</span>`:''}${x.cpn?`<span class="pill accent">${t('couponApplied',{c:x.cpn.toLocaleString('ja-JP')})}</span>`:''}</div></div>
+     <div class="row small muted"><span>${t(x.type)}${x.vol?` · ${x.vol}${x.type==='tobacco'?t('sticks'):'ml'}`:''}</span>${x.ex?`<span class="pill warn">${t('example')}</span>`:''}${cpnKept(x)?`<span class="pill accent">${t('couponApplied',{c:x.cpn.toLocaleString('ja-JP')})}</span>`:''}</div>${rcptHTML(x,i)}</div>
      <div class="row"><span class="price">${yen(x.yen)}</span><button class="del" data-a="delp" data-v="${i}" aria-label="${S.lang==='ko'?'삭제':'刪除'}">✕</button></div></div>`).join(''):`<div class="empty">${t('noPurch')}</div>`;
   return `<div><h2>${t('trackTitle')}</h2><span class="small muted">${KR?t('trackKR'):t('trackTW')}</span></div>
    <div class="card pad" style="display:flex;flex-direction:column;gap:10px">
@@ -1155,9 +1196,11 @@ const A={
  got:v=>{const g=new Set(S.got||[]);g.has(v)?g.delete(v):g.add(v);S.got=[...g];const y=window.scrollY;render();window.scrollTo(0,y);},
  report:v=>{const[sid,pid,st]=v.split('|');const k=sid+'|'+pid;S.reports[k]={st,at:Date.now()};
    const live=shareReport(k,{st});toast(live?t('reportedShared'):t('reported'));render();},
- done:()=>{const{plan}=computePlan();plan.groups.forEach(g=>{const n=g.lines.map(l=>pname(l.p)).join(', ');const c=g.cpn?cpnYen(g):0;S.purchases.push({n:sname(g.st)+' · '+n,yen:Math.round(g.net),type:'general',...(c?{cpn:c}:{})});});
+ done:()=>{const{plan}=computePlan();plan.groups.forEach(g=>{const n=g.lines.map(l=>pname(l.p)).join(', ');const c=g.cpn?cpnYen(g):0;S.purchases.push({n:sname(g.st)+' · '+n,yen:Math.round(g.net),type:'general',st:g.st.id,exp:Math.round(g.paid),ref:Math.round(g.paid)-Math.round(g.net),...(c?{cpn:c}:{})});});
    S.list=[];S.got=[];S.tab='track';toast(t('recorded'));window.scrollTo(0,0);render();},
  delp:v=>{S.purchases.splice(+v,1);render();},
+ rcptEdit:v=>{const x=S.purchases[+v];if(!x)return;if(x.yen0!=null)x.yen=x.yen0;delete x.act;delete x.yen0;render();},
+ rcptStaff:v=>openRcptStaff(v),
  clearex:()=>{S.purchases=S.purchases.filter(x=>!x.ex);render();},
  settings:()=>openSettings(),
  cpSame:v=>{if(!CHAINS.some(c=>c.id===v&&c.cp))return;S.cpOk={...(S.cpOk||{}),[v]:today()};toast(t('cpSameDone'));render();},
@@ -1216,6 +1259,10 @@ document.addEventListener('change',e=>{
   save();
 });
 document.addEventListener('submit',e=>{
+  if(e.target.classList.contains('rcpt')){e.preventDefault();const x=S.purchases[+e.target.dataset.i];
+    const a=parseInt(e.target.querySelector('input').value,10);if(!x||!(a>0))return;
+    if(x.yen0==null)x.yen0=x.yen;x.act=a;x.yen=a-(x.ref>0&&x.exp?Math.round(a*x.ref/x.exp):0);
+    const y=window.scrollY;render();window.scrollTo(0,y);return;}
   if(e.target.id!=='addForm')return;e.preventDefault();
   const n=document.getElementById('fName').value.trim(),y=parseInt(document.getElementById('fYen').value,10),ty=document.getElementById('fType').value,vol=parseInt(document.getElementById('fVol').value,10)||0;
   if(!n||!(y>0))return;S.purchases.push({n,yen:y,type:ty,vol:ty==='general'?0:vol});render();
