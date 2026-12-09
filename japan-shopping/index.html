@@ -609,7 +609,7 @@ function usersHTML(){
   if(PICKS.state==='off')return `<div class="card empty">${t('usersOff')}</div>`;
   if(PICKS.state==='loading')return `<div class="card empty">${t('usersLoading')}</div>`;
   if(PICKS.state==='slow'&&!PICKS.people)return `<div class="card empty">${t('usersSlow')}</div>`;
-  const ranked=Object.entries(PICKS.counts).filter(([id])=>P[id]).sort((a,b)=>b[1]-a[1]||P[a[0]].tr-P[b[0]].tr).slice(0,USERS_TOP);
+  const ranked=Object.entries(PICKS.counts).filter(([id])=>isPid(id)).sort((a,b)=>b[1]-a[1]||P[a[0]].tr-P[b[0]].tr).slice(0,USERS_TOP);
   if(!ranked.length)return `<div class="card empty">${t('usersNone')}</div>`;
   let place=0,prev=null;
   const rows=ranked.map(([id,n],i)=>{if(n!==prev){place=i+1;prev=n;}const p=P[id];
@@ -1190,20 +1190,22 @@ function shareReport(k,entry){
 
 // picks/<viewerId> = {ids:[productId,...]} — products this traveler ever put in the cart; everyone reads all to rank them.
 const PICKS_MAX=200;
-const PICKS={state:'off',counts:{},people:0,chain:Promise.resolve(),pending:0};
+// Shared ids are untrusted: only an own key of P counts, so names like "constructor" never reach the ranking.
+const isPid=x=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(P,x);
+const PICKS={state:'off',counts:Object.create(null),people:0,chain:Promise.resolve(),pending:0};
 function writePicks(){
   if(!SHARE.db||!SHARE.uid||SHARE.state==='ro')return;
   const body={ids:S.picks.slice(-PICKS_MAX),v:1};PICKS.pending++;
   PICKS.chain=PICKS.chain.then(()=>SHARE.db.doc('picks/'+SHARE.uid).set(body)).catch(()=>{}).finally(()=>{PICKS.pending--;});
 }
 function notePick(id){
-  if(!P[id])return;S.picks=Array.isArray(S.picks)?S.picks:[];if(S.picks.includes(id))return;
+  if(!isPid(id))return;S.picks=Array.isArray(S.picks)?S.picks:[];if(S.picks.includes(id))return;
   S.picks=[...S.picks,id].slice(-PICKS_MAX);save();writePicks();
 }
 function aggregatePicks(docs){
-  const counts={};let people=0;
+  const counts=Object.create(null);let people=0;
   for(const d of docs){const b=d.data&&d.data();const ids=b&&Array.isArray(b.ids)?b.ids:null;if(!ids)continue;
-    const set=new Set(ids.slice(0,PICKS_MAX).filter(x=>typeof x==='string'&&P[x]));if(!set.size)continue;
+    const set=new Set(ids.slice(0,PICKS_MAX).filter(isPid));if(!set.size)continue;
     people++;set.forEach(x=>{counts[x]=(counts[x]||0)+1;});}
   PICKS.counts=counts;PICKS.people=people;
 }
@@ -1213,7 +1215,7 @@ function watchPicks(db,uid){
   db.collection('picks').onSnapshot(snap=>{
     // First server answer: merge picks made offline with the ones already saved, and save the union once.
     if(!merged&&!snap.metadata.fromCache){merged=true;const own=snap.docs.find(d=>d.id===uid);const b=own&&own.data();
-      const saved=b&&Array.isArray(b.ids)?b.ids.filter(x=>typeof x==='string'&&P[x]):[];
+      const saved=b&&Array.isArray(b.ids)?b.ids.filter(isPid):[];
       const local=[...(Array.isArray(S.picks)?S.picks:[]),...S.list.map(l=>l.id)];const all=[...new Set([...saved,...local])].slice(-PICKS_MAX);
       S.picks=all;save();if(all.length>saved.length)writePicks();}
     aggregatePicks(snap.docs);
