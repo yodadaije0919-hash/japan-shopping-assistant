@@ -8,27 +8,28 @@
 <meta name="description" content="한국·대만 여행자를 위한 일본 드럭스토어 쇼핑 비서: 관광객 쿠폰, 면세 환급, 입국 면세한도를 한 화면에서.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Noto+Serif+KR:wght@500;600&display=swap">
 <style>
 /* Layout: phone-width app shell (max 480px) with sticky header and fixed bottom tab bar.
-   Look: Japanese drugstore shelf. Near-white mint ground, bright mint fills with dark-green text on them (--accent-text for mint words), square yellow price cards, small corners. */
+   Look: quiet Japanese minimal. Ivory paper ground, sumi-ink text, Mincho (serif) headings, hairline rules instead of boxes,
+   one vermilion accent used sparingly (active tab, top ranks, savings). Primary buttons are ink-filled. */
 :root{
-  --bg:#F4FBF8; --surface:#FFFFFF; --ink:#15302A; --muted:#526D66; --line:#D6EEE5;
-  --accent:#22CC9C; --on-accent:#04382B; --accent-text:#087C5F; --accent-soft:#DDF7EE; --tag:#FFD43B; --tag-ink:#2B2000;
-  --good:#1D7A45; --good-soft:#E2F2E8; --warn:#9A5F0C; --warn-soft:#FAEFDA; --bad:#B3261E; --bad-soft:#F9E3E0;
-  --f-display:"Black Han Sans","Noto Sans KR",system-ui,sans-serif;
+  --bg:#F6F3ED; --surface:#FFFDF8; --ink:#1E1C19; --muted:#6E685F; --line:#E3DDD2;
+  --accent:#C2382C; --on-accent:#FFFFFF; --accent-text:#AE3126; --accent-soft:#F5E6E1; --tag:#1E1C19; --tag-ink:#F6F3ED;
+  --good:#3D6B4A; --good-soft:#E6EDE5; --warn:#8C5E1A; --warn-soft:#F3EADB; --bad:#AE3126; --bad-soft:#F5E6E1;
+  --f-display:"Noto Serif KR","Noto Serif JP","Songti TC","PMingLiU",serif;
   --f-body:"Noto Sans KR","Noto Sans JP",-apple-system,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --f-jp:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
   --f-num:"Noto Sans KR","Noto Sans JP",-apple-system,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0E1715; --surface:#15211D; --ink:#E4EFEB; --muted:#98B0A9; --line:#26372F;
-  --accent:#4FE0B5; --on-accent:#04382B; --accent-text:#4FE0B5; --accent-soft:#143A2F; --tag:#FFD43B; --tag-ink:#2A1F00;
-  --good:#4CC47F; --good-soft:#15301F; --warn:#E5AA4B; --warn-soft:#33270F; --bad:#FF8A7E; --bad-soft:#3A1916; color-scheme:dark}}
+  --bg:#151412; --surface:#1D1B18; --ink:#ECE7DE; --muted:#A39C90; --line:#302C27;
+  --accent:#C2382C; --on-accent:#FFFFFF; --accent-text:#EE8A7D; --accent-soft:#3A201C; --tag:#ECE7DE; --tag-ink:#151412;
+  --good:#8DBE97; --good-soft:#1F2B21; --warn:#D9A95E; --warn-soft:#2F2617; --bad:#EE8A7D; --bad-soft:#3A201C; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0E1715; --surface:#15211D; --ink:#E4EFEB; --muted:#98B0A9; --line:#26372F;
-  --accent:#4FE0B5; --on-accent:#04382B; --accent-text:#4FE0B5; --accent-soft:#143A2F; --tag:#FFD43B; --tag-ink:#2A1F00;
-  --good:#4CC47F; --good-soft:#15301F; --warn:#E5AA4B; --warn-soft:#33270F; --bad:#FF8A7E; --bad-soft:#3A1916; color-scheme:dark}
+  --bg:#151412; --surface:#1D1B18; --ink:#ECE7DE; --muted:#A39C90; --line:#302C27;
+  --accent:#C2382C; --on-accent:#FFFFFF; --accent-text:#EE8A7D; --accent-soft:#3A201C; --tag:#ECE7DE; --tag-ink:#151412;
+  --good:#8DBE97; --good-soft:#1F2B21; --warn:#D9A95E; --warn-soft:#2F2617; --bad:#EE8A7D; --bad-soft:#3A201C; color-scheme:dark}
 *{box-sizing:border-box}
 ::selection{background:var(--tag);color:var(--tag-ink)}
 input,textarea{caret-color:var(--accent)}
@@ -39,11 +40,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .app{max-width:480px;margin:0 auto;min-height:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
-.brand{font-family:var(--f-display);font-size:21px;letter-spacing:.01em;line-height:1.1}
-.brand small{display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);letter-spacing:0;margin-top:3px}
-.chip-btn{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.brand{font-family:var(--f-display);font-weight:600;font-size:20px;letter-spacing:.04em;line-height:1.2}
+.brand small{display:block;font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0;margin-top:3px}
+.chip-btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 13px;font-size:13px;white-space:nowrap}
 .quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}
 .staff{position:fixed;inset:0;z-index:25;overflow-y:auto;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:24px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
 .staff-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
@@ -72,21 +73,21 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .ck .ck-close{background:#fff;color:#111;border-color:#ccc;min-height:44px;padding:8px 24px}
 .ck-btn{padding:10px 14px}
 .seen{display:flex;flex-direction:column;gap:6px}.seen .chip-btn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
-.quick button{flex:none;color:var(--muted)}.quick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.sample{font-size:12px;color:var(--warn);background:var(--warn-soft);padding-block:6px;text-align:center}
-main{display:flex;flex-direction:column;gap:16px;padding-block:16px}
-h2{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0;text-wrap:balance}
+.quick button{flex:none;color:var(--muted)}.quick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sample{font-size:11.5px;color:var(--muted);background:transparent;border-bottom:1px solid var(--line);padding-block:7px;text-align:center;letter-spacing:.01em}
+main{display:flex;flex-direction:column;gap:20px;padding-block:20px}
+h2{font-family:var(--f-display);font-weight:600;font-size:19px;letter-spacing:.03em;margin:0;text-wrap:balance}
 h3{font-size:15px;margin:0}
 .muted{color:var(--muted)}
 .small{font-size:12.5px}
 .jp{font-family:var(--f-jp);font-size:12px;color:var(--muted)}
 .num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.card{background:var(--surface);border:0;border-radius:3px;box-shadow:0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
 .pad{padding:14px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px;gap:3px}
-.seg button{border:0;background:transparent;border-radius:4px;padding:9px 6px;font-weight:500;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
-.notice{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:6px;background:var(--accent-soft);font-size:13.5px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0}
+.seg button{border:0;background:transparent;border-radius:0;padding:10px 4px 11px;font-weight:500;color:var(--muted);box-shadow:inset 0 -2px 0 transparent}
+.seg button[aria-pressed="true"]{background:transparent;color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.notice{display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-left:2px solid var(--accent);background:transparent;font-size:13.5px}
 .notice b{color:var(--accent-text)}
 .rank{display:flex;flex-direction:column}
 .rank-row{display:grid;grid-template-columns:22px 44px 1fr auto;gap:10px;align-items:center;padding:12px 14px;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;width:100%}
@@ -94,16 +95,16 @@ h3{font-size:15px;margin:0}
 .rank-item{display:flex;align-items:stretch;border-top:1px solid var(--line)}
 .rank-item:first-child{border-top:0}
 .rank-item .rank-row{border-top:0;flex:1;min-width:0;padding-right:6px}
-.qadd{flex:none;align-self:center;min-width:44px;height:44px;margin-right:10px;border:1px solid var(--line);border-radius:22px;background:transparent;color:var(--ink);font-size:20px;line-height:1;padding:0 10px;font-variant-numeric:tabular-nums}
-.qadd.on{font-size:13px;font-weight:700;color:var(--accent-text);border-color:currentColor}
-.rank-n{font-family:var(--f-display);font-size:22px;text-align:center;color:var(--muted)}
+.qadd{flex:none;align-self:center;min-width:40px;height:40px;margin-right:10px;border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--muted);font-size:18px;font-weight:300;line-height:1;padding:0 10px;font-variant-numeric:tabular-nums}
+.qadd.on{font-size:13px;font-weight:700;color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.rank-n{font-family:var(--f-display);font-weight:500;font-size:18px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
 .rank-row:nth-child(-n+3) .rank-n{color:var(--accent-text)}
 .rank-main{min-width:0;display:flex;flex-direction:column;gap:2px}
 .rank-name{font-weight:500;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-height:1.3;overflow-wrap:anywhere}
 :lang(ko) .rank-name,:lang(ko) .rank-side,:lang(ko) h2,:lang(ko) h3{word-break:keep-all;overflow-wrap:anywhere}
 .jp{word-break:keep-all;overflow-wrap:anywhere}
-.thumb{width:44px;height:44px;border-radius:4px;background:var(--accent-soft);border:1px solid var(--line);flex:none;display:grid;place-items:center;position:relative;overflow:hidden;font-size:22px;line-height:1}
-.cat-mark{font-family:var(--f-jp);font-weight:700;font-size:.62em;letter-spacing:.02em;color:var(--accent-text)}
+.thumb{width:44px;height:44px;border-radius:2px;background:var(--bg);border:1px solid var(--line);flex:none;display:grid;place-items:center;position:relative;overflow:hidden;font-size:22px;line-height:1}
+.cat-mark{font-family:"Noto Serif JP",var(--f-display);font-weight:500;font-size:.68em;letter-spacing:0;color:var(--muted)}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0}
 .thumb img.on{opacity:1}
 .hero-img{width:96px;height:96px;font-size:44px}
@@ -112,20 +113,20 @@ h3{font-size:15px;margin:0}
 .credit a{color:inherit}
 .hm{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rank-side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px;max-width:96px}
-.pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:500;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:500;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .pill.accent{background:var(--accent-soft);color:var(--accent-text)}
 .pill.good{background:var(--good-soft);color:var(--good)}
 .pill.warn{background:var(--warn-soft);color:var(--warn)}
 .pill.bad{background:var(--bad-soft);color:var(--bad)}
 .pill.line{border:1px solid var(--line);color:var(--muted)}
-.tag{display:inline-block;background:var(--tag);color:var(--tag-ink);font-family:var(--f-num);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;padding:3px 8px 2px;border-radius:1px;border-bottom:2px solid color-mix(in srgb,var(--tag-ink) 22%,var(--tag));transform:rotate(-1.5deg)}
+.tag{display:inline-block;font-family:var(--f-num);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:var(--ink)}
 .price{font-family:var(--f-num);font-weight:700;font-variant-numeric:tabular-nums}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .between{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.search{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:12px 14px;font:inherit;color:var(--ink)}
-.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.cats button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:6px 9px;font-size:13px;white-space:nowrap;flex:none}
-.cats button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.search{width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;border-radius:0;padding:12px 2px;font:inherit;color:var(--ink)}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap;flex:none;color:var(--muted)}
+.cats button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sort{display:flex;justify-content:flex-end;align-items:center;gap:2px;margin:-4px 0 -6px}
 .sort button{background:none;border:0;padding:8px 6px;font-size:13px;color:var(--muted)}
 .sort button[aria-pressed="true"]{color:var(--accent-text);font-weight:700}
@@ -135,14 +136,14 @@ h3{font-size:15px;margin:0}
 .store{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
 .store:first-of-type{border-top:0}
 .store .pill.line{white-space:normal}
-.store.best{background:color-mix(in srgb,var(--tag) 12%,transparent)}
+.store.best{background:var(--accent-soft)}
 .report{display:flex;gap:6px;flex:none}
-.report button{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:5px 10px;font-size:12.5px;white-space:nowrap}
-.btn{border:0;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:13px 16px;font-weight:700;width:100%}
+.report button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:12.5px;white-space:nowrap}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:3px;padding:13px 16px;font-weight:700;letter-spacing:.02em;width:100%}
 .more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--accent-text);font-weight:700;padding:14px;text-align:center}
-.btn.ghost{background:var(--surface);color:var(--accent-text);border:1px solid var(--accent)}
-.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.stepper button{border:0;background:var(--bg);width:34px;height:32px;font-size:17px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.stepper button{border:0;background:transparent;width:34px;height:32px;font-size:17px}
 .stepper span{min-width:32px;text-align:center;font-family:var(--f-num)}
 .li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
 .li:first-child{border-top:0}
@@ -151,7 +152,7 @@ h3{font-size:15px;margin:0}
 .group:first-of-type{border-top:0}
 .pick{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;width:100%;background:none;border:0;padding:6px 0;margin:-6px 0;text-align:left;color:var(--ink);font-size:13px;min-height:40px}
 .pick .box{width:20px;height:20px;border:1.5px solid var(--muted);border-radius:5px;display:grid;place-items:center;font-size:13px;line-height:1;color:transparent}
-.pick[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pick[aria-checked="true"] .box{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .pick[aria-checked="true"] .pick-name{text-decoration:line-through;color:var(--muted)}
 .pick[aria-checked="true"] .num{opacity:.6}
 .fill{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
@@ -167,16 +168,22 @@ h3{font-size:15px;margin:0}
 .cpn-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px}
 .cpn-row+.cpn-row{border-top:1px solid var(--line)}
 .cpn-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
-.cpn-open{flex:none;font-size:13px;font-weight:700;color:var(--accent-text);border:1px solid var(--accent);border-radius:6px;padding:9px 12px;text-decoration:none}
+.cpn-open{flex:none;font-size:13px;font-weight:700;color:var(--ink);border:1px solid var(--ink);border-radius:3px;padding:9px 12px;text-decoration:none}
 .nw{white-space:nowrap}
 .cpn-tips{border-top:1px solid var(--line);margin:0}
 .cpn-basis{margin:0;border-bottom:1px solid var(--line)}
 .cpn-lost{color:var(--bad)}
 .cpn-stale{color:var(--warn);font-weight:600}
 .cpn-same{align-self:flex-start;margin-top:2px}
-.saved{display:flex;flex-direction:column;gap:6px;border-color:var(--accent)}
+.saved{display:flex;flex-direction:column;gap:6px;box-shadow:inset 3px 0 0 var(--accent),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
 .saved .big{color:var(--accent-text)}
 .saved-none{margin:0}
+.sr{display:flex;flex-direction:column;gap:8px}
+.sr-top{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.sr-top li{padding:6px 0;border-top:1px solid var(--line)}
+.sr-top li.me{color:var(--accent-text);font-weight:700}
+.sr-toggle{display:flex;gap:8px;align-items:flex-start;color:var(--muted)}
+.sr-toggle input{margin-top:2px}
 .rank-no{font-weight:700;color:var(--muted);text-align:center}
 .rank-no.top{color:var(--accent-text)}
 .rcpt{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;margin-top:2px}
@@ -185,28 +192,28 @@ h3{font-size:15px;margin:0}
 .rcpt-in input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:8px 10px;font:inherit}
 .rcpt .row{flex-wrap:wrap;gap:6px}
 .rcpt-miss{color:var(--bad);font-weight:600}
-.stop{font-family:var(--f-display);background:var(--ink);color:var(--surface);width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;flex:none}
+.stop{font-family:var(--f-display);font-weight:600;background:var(--ink);color:var(--bg);width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;flex:none}
 .big{font-family:var(--f-num);font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.bar{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:2px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--good)}
+.bar{height:6px;background:var(--line);border:0;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:999px}
 .bar.over i{background:var(--bad)}
 .bar.near i{background:var(--warn)}
 .limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.limit{border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.limit{border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 2px;display:flex;flex-direction:column;gap:2px}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:0}
 .form .full{grid-column:1/-1}
 .form input,.form select,.sheet input,.sheet select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:10px 12px;font:inherit;width:100%;min-width:0}
 .del{border:0;background:transparent;color:var(--muted);font-size:13px;padding:4px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .tabbar-in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 .tabbar button{border:0;background:transparent;padding:9px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--muted);position:relative}
-.tabbar button svg{width:22px;height:22px}
-.tabbar button[aria-current="page"]{color:var(--accent-text);font-weight:700}
+.tabbar button svg{width:21px;height:21px;stroke-width:1.6}
+.tabbar button[aria-current="page"]{color:var(--ink);font-weight:700}.tabbar button[aria-current="page"]::after{content:"";position:absolute;top:0;left:50%;width:18px;height:2px;margin-left:-9px;background:var(--accent)}
 .badge{position:absolute;top:5px;left:calc(50% + 6px);background:var(--bad);color:#fff;font-size:10.5px;font-family:var(--f-num);border-radius:999px;padding:0 5px;line-height:16px}
 [hidden]{display:none!important}
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(10,14,28,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet-in{background:var(--surface);width:100%;max-width:480px;border-radius:12px 12px 0 0;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px;max-height:88%;overflow:auto}
+.sheet-in{background:var(--bg);width:100%;max-width:480px;border-radius:6px 6px 0 0;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px;max-height:88%;overflow:auto}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:6px;font-size:13.5px;max-width:calc(100% - 32px)}
 .photo{position:relative;border:1.5px dashed var(--line);border-radius:6px;padding:14px;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:var(--accent-text)!important;font-weight:500;min-height:88px}
 .photo img{max-height:220px;width:auto;object-fit:contain;border-radius:4px}
@@ -256,7 +263,7 @@ ko:{app:'일본 쇼핑 비서',sub:'쿠폰과 면세를 챙겨서 사는 일본 
  twOver:'초과분은 품목별 세율로 공항에서 과세돼요. 금액이 크면 자진신고하세요.',
  tipKR:'출국 전 국내 면세점에서 산 물건도 합산돼요. 직접 추가해 두세요.',
  addItem:'구매 직접 추가',name:'물건 이름',yen:'가격 (엔)',type:'종류',amount:'용량/수량',ml:'ml',sticks:'개비',add:'추가',
- example:'예시',clearEx:'예시 지우기',purchases:'구매 기록',cpSaved:'이번 여행에서 쿠폰으로 아낀 돈',cpSavedN:'쿠폰 쓴 매장 {n}곳',cpSavedNone:'아직 쿠폰으로 아낀 돈이 없어요. 장바구니에서 구매 완료를 누르면 쿠폰 할인이 여기에 쌓여요.',noPurch:'기록된 구매가 없어요.',rcptLabel:'영수증으로 쿠폰 확인',rcptPh:'영수증 합계 (엔)',rcptBtn:'확인',rcptPaid:'영수증 {y}',rcptOk:'쿠폰 적용 금액과 비슷해요',rcptMiss:'쿠폰이 빠진 금액에 더 가까워요 ({c} 차이)',rcptFar:'예상 금액({e})과 {d} 달라요. 영수증에 「クーポン」이나 「値引」 줄이 있는지 보세요.',rcptEdit:'고치기',rcptHint:'참고가로 계산한 예상 금액과 비교해요',rcptMeanMiss:'쿠폰이 적용 안 된 것 같아요',rcptMeanRedo:'취소하고 다시 계산할 수 있나요?',rcptExp:'쿠폰 적용 예상',rcptSteps:'영수증과 쿠폰 화면을 함께 보여 주세요|계산한 그 매장에서 바로 물어보세요. 다시 계산이 안 될 수도 있어요',
+ example:'예시',clearEx:'예시 지우기',purchases:'구매 기록',cpSaved:'이번 여행에서 쿠폰으로 아낀 돈',cpSavedN:'쿠폰 쓴 매장 {n}곳',cpSavedNone:'아직 쿠폰으로 아낀 돈이 없어요. 장바구니에서 구매 완료를 누르면 쿠폰 할인이 여기에 쌓여요.',noPurch:'기록된 구매가 없어요.',srHead:'쿠폰 고수 순위',srMine:'{n}명 중 {r}위',srTop:'상위 {p}%',srNext:'{y} 더 아끼면 {r}위',srFirst:'지금 1위예요',srPlace:'{r}위',srMe:'나',srNoMine:'구매 완료로 쿠폰 할인이 기록되면 순위에 들어가요.',srHidden:'내 기록은 순위에 올리지 않고 있어요.',srNone:'아직 순위에 오른 사람이 없어요.',srFew:'아직 참여자가 적어서 순위가 자주 바뀌어요.',srToggle:'내 기록을 순위에 올리기 (아낀 금액과 매장 수만, 이름 없이)',srOff:'Claude 아티팩트로 열면 다른 여행자와 쿠폰으로 아낀 돈을 비교해요.',srLoading:'순위를 불러오는 중이에요',srSlow:'순위를 불러오지 못했어요. 잠시 뒤에 다시 열어 보세요.',rcptLabel:'영수증으로 쿠폰 확인',rcptPh:'영수증 합계 (엔)',rcptBtn:'확인',rcptPaid:'영수증 {y}',rcptOk:'쿠폰 적용 금액과 비슷해요',rcptMiss:'쿠폰이 빠진 금액에 더 가까워요 ({c} 차이)',rcptFar:'예상 금액({e})과 {d} 달라요. 영수증에 「クーポン」이나 「値引」 줄이 있는지 보세요.',rcptEdit:'고치기',rcptHint:'참고가로 계산한 예상 금액과 비교해요',rcptMeanMiss:'쿠폰이 적용 안 된 것 같아요',rcptMeanRedo:'취소하고 다시 계산할 수 있나요?',rcptExp:'쿠폰 적용 예상',rcptSteps:'영수증과 쿠폰 화면을 함께 보여 주세요|계산한 그 매장에서 바로 물어보세요. 다시 계산이 안 될 수도 있어요',
  lang:'언어',home:'국적 (입국 기준)',city:'쇼핑 지역',rates:'환율 (예시값, 직접 수정)',rKRW:'1엔 = 원',rTWD:'1엔 = 대만달러',rUSD:'1달러 = 엔',close:'닫기',
  korea:'한국',taiwan:'대만',tokyo:'도쿄 신주쿠',osaka:'오사카 난바',disclaim:'세금 계산은 참고용이에요. 정확한 금액은 세관에서 확정돼요.',
  party:'같이 결제할 일행 (나 포함)',ckParty:'{n}명이 비슷하게 사서 한 번에 내면 {g} → 쿠폰 {r}% (각자 내면 {s}%)',ckPartySave:'모두 합쳐 약 {y} 더 아껴요 · 1인당 약 {p}',ckPartyWarn:'면세 환급과 입국 면세한도는 결제한 한 사람 기준이에요. 합친 금액이 모두 그 사람 몫으로 잡혀요.',
@@ -297,7 +304,7 @@ zh:{app:'日本購物小幫手',sub:'優惠券、退稅一次搞定的日本購�
  twOver:'超過部分會在機場依品項稅率課稅，金額大時請主動申報。',
  tipKR:'出國前在韓國免稅店買的也要合計，請自行加入。',
  addItem:'手動新增購買',name:'物品名稱',yen:'價格（日圓）',type:'種類',amount:'容量/數量',ml:'ml',sticks:'支',add:'新增',
- example:'範例',clearEx:'清除範例',purchases:'購買紀錄',cpSaved:'這趟旅行用優惠券省下的錢',cpSavedN:'用了優惠券的店 {n} 家',cpSavedNone:'還沒有用優惠券省下的錢。在購物車按下已購買後，優惠券折扣會累積在這裡。',noPurch:'還沒有購買紀錄。',rcptLabel:'用收據確認優惠券',rcptPh:'收據合計（日圓）',rcptBtn:'確認',rcptPaid:'收據 {y}',rcptOk:'和套用優惠券的金額相近',rcptMiss:'比較接近沒套用優惠券的金額（差 {c}）',rcptFar:'和預估 {e} 差 {d}。請看收據上有沒有「クーポン」或「値引」這一行。',rcptEdit:'修改',rcptHint:'和用參考價算出的預估金額比較',rcptMeanMiss:'優惠券好像沒有套用',rcptMeanRedo:'可以取消後重新結帳嗎？',rcptExp:'套用優惠券的預估',rcptSteps:'請一起出示收據和優惠券畫面|請在結帳的那家店馬上詢問，也可能無法重新結帳',
+ example:'範例',clearEx:'清除範例',purchases:'購買紀錄',cpSaved:'這趟旅行用優惠券省下的錢',cpSavedN:'用了優惠券的店 {n} 家',cpSavedNone:'還沒有用優惠券省下的錢。在購物車按下已購買後，優惠券折扣會累積在這裡。',noPurch:'還沒有購買紀錄。',srHead:'優惠券達人排行',srMine:'{n} 人中第 {r} 名',srTop:'前 {p}%',srNext:'再省 {y} 就是第 {r} 名',srFirst:'目前第 1 名',srPlace:'第 {r} 名',srMe:'我',srNoMine:'按下已購買並記錄優惠券折扣後就會加入排行。',srHidden:'你的紀錄目前沒有放進排行。',srNone:'還沒有人進入排行。',srFew:'參與的人還不多，排行可能常常變動。',srToggle:'把我的紀錄放進排行（只有省下的金額和店家數，不含姓名）',srOff:'用 Claude Artifact 開啟時，可以和其他旅客比較用優惠券省下的錢。',srLoading:'正在載入排行',srSlow:'無法載入排行，請稍後再開一次。',rcptLabel:'用收據確認優惠券',rcptPh:'收據合計（日圓）',rcptBtn:'確認',rcptPaid:'收據 {y}',rcptOk:'和套用優惠券的金額相近',rcptMiss:'比較接近沒套用優惠券的金額（差 {c}）',rcptFar:'和預估 {e} 差 {d}。請看收據上有沒有「クーポン」或「値引」這一行。',rcptEdit:'修改',rcptHint:'和用參考價算出的預估金額比較',rcptMeanMiss:'優惠券好像沒有套用',rcptMeanRedo:'可以取消後重新結帳嗎？',rcptExp:'套用優惠券的預估',rcptSteps:'請一起出示收據和優惠券畫面|請在結帳的那家店馬上詢問，也可能無法重新結帳',
  lang:'語言',home:'國籍（入境標準）',city:'購物地區',rates:'匯率（範例值，可自行修改）',rKRW:'1日圓 = 韓元',rTWD:'1日圓 = 新台幣',rUSD:'1美元 = 日圓',close:'關閉',
  korea:'韓國',taiwan:'台灣',tokyo:'東京 新宿',osaka:'大阪 難波',disclaim:'稅額僅供參考，實際金額以海關為準。',
  party:'一起結帳的人數（含自己）',ckParty:'{n} 人買差不多的量一起結帳 {g} → 優惠券 {r}%（各自結帳 {s}%）',ckPartySave:'全部合計約多省 {y} · 每人約 {p}',ckPartyWarn:'退稅和入境免稅額都以結帳的那一人計算，合併的金額全部算在他身上。',
@@ -539,7 +546,7 @@ function stockOf(st,p){
 
 /* ---------- state ---------- */
 function defaults(){return{lang:'ko',home:'KR',city:'tokyo',rates:{krw:9.4,twd:.21,usd:150},tab:'home',rank:'tourist',detail:null,q:'',cat:'all',
- list:[],purchases:[],picks:[],reports:{},priceRep:{},points:0};}
+ list:[],purchases:[],picks:[],srOn:true,reports:{},priceRep:{},points:0};}
 let S;try{S=Object.assign(defaults(),JSON.parse(localStorage.getItem('jsa-v1')||'{}'));}catch(e){S=defaults();}
 function save(){try{localStorage.setItem('jsa-v1',JSON.stringify(S));}catch(e){}}
 
@@ -941,6 +948,30 @@ function openRcptStaff(i){
     <button class="chip-btn ck-close" data-a="closeSheet">${t('close')}</button></div>`;
   sh.hidden=false;sh.querySelector('.ck').scrollTop=0;sh.querySelector('.ck-close').focus({preventScroll:true});
 }
+// This traveler's coupon savings, as shared with the savings ranking.
+function mySaved(){const used=S.purchases.filter(x=>cpnKept(x)>0);return{yen:used.reduce((n,x)=>n+cpnKept(x),0),n:used.length};}
+// Coupon savings ranking: everyone's recorded coupon total, no names. Mine comes from this device so it updates at once.
+const SR_TOP=3,SR_FEW=5,SR_PCT_MAX=50;
+function srHTML(){
+  const head=`<h3>${t('srHead')}</h3>`;
+  if(SAVED.state==='off')return `<p class="small muted" style="margin:0">${t('srOff')}</p>`;
+  if(SAVED.state==='loading')return `<div class="card pad sr">${head}<span class="small muted">${t('srLoading')}</span></div>`;
+  const me=mySaved(),on=S.srOn!==false&&me.yen>0;
+  const all=[...SAVED.others,...(on?[{yen:me.yen,me:true}]:[])].sort((a,b)=>b.yen-a.yen||(a.me?0:1)-(b.me?0:1));
+  const toggle=`<label class="sr-toggle small"><input type="checkbox" data-a="srToggle" ${S.srOn!==false?'checked':''}> ${t('srToggle')}</label>`;
+  if(SAVED.state==='slow'&&!all.length)return `<div class="card pad sr">${head}<span class="small muted">${t('srSlow')}</span>${toggle}</div>`;
+  const placeOf=y=>1+all.filter(x=>x.yen>y).length;
+  let mine='';
+  if(on){const r=placeOf(me.yen),above=all.filter(x=>x.yen>me.yen).map(x=>x.yen),pct=Math.max(1,Math.ceil(r/all.length*100));
+    const next=above.length?Math.min(...above):null;
+    mine=`<div class="row" style="align-items:baseline"><span class="big">${t('srMine',{n:all.length,r})}</span>${pct<=SR_PCT_MAX?`<span class="pill accent">${t('srTop',{p:pct})}</span>`:''}</div>
+      <span class="small muted">${next==null?t('srFirst'):t('srNext',{y:yen(next-me.yen+1),r:placeOf(next)})}</span>`;}
+  else mine=`<span class="small muted">${me.yen>0?t('srHidden'):t('srNoMine')}</span>`;
+  const top=all.slice(0,SR_TOP).map(x=>`<li class="between${x.me?' me':''}"><span>${t('srPlace',{r:placeOf(x.yen)})}${x.me?` · ${t('srMe')}`:''}</span><span class="num">${yen(x.yen)}</span></li>`).join('');
+  return `<div class="card pad sr">${head}${mine}
+    ${top?`<ol class="sr-top">${top}</ol>`:`<span class="small muted">${t('srNone')}</span>`}
+    ${all.length&&all.length<SR_FEW?`<span class="small muted">${t('srFew')}</span>`:''}${toggle}</div>`;
+}
 // Running total of coupon discounts recorded with each finished stop.
 function savedHTML(){
   const used=S.purchases.filter(x=>cpnKept(x)>0),sum=used.reduce((n,x)=>n+cpnKept(x),0);
@@ -985,6 +1016,7 @@ function viewTrack(){
      <span class="small muted">${yen(gen)}</span>
    </div>
    ${savedHTML()}
+   ${srHTML()}
    ${taxBox}${limits}
    ${KR?`<p class="small muted" style="margin:0">${t('tipKR')}</p>`:''}
    <div class="card"><div class="pad between" style="border-bottom:1px solid var(--line)"><h3>${t('purchases')}</h3>${hasEx?`<button class="chip-btn" data-a="clearex">${t('clearEx')}</button>`:''}</div>${list}</div>
@@ -1176,7 +1208,7 @@ function shareReport(k,entry){
     const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
     const uid=user?await user.id():null;
     if(!db||!uid)return;
-    SHARE.db=db;SHARE.uid=uid;SHARE.state='loading';watchPicks(db,uid);safeRender();
+    SHARE.db=db;SHARE.uid=uid;SHARE.state='loading';watchPicks(db,uid);watchSaved(db,uid);safeRender();
     const timer=setTimeout(()=>{if(SHARE.state==='loading'){SHARE.state='slow';safeRender();}},10000);
     db.collection('reports').onSnapshot(snap=>{
       const own=snap.docs.find(d=>d.id===uid);
@@ -1224,6 +1256,30 @@ function watchPicks(db,uid){
   },()=>{clearTimeout(timer);PICKS.state='slow';if(S.tab==='home')safeRender();});
 }
 
+// saved/<viewerId> = {yen,n} — coupon savings total and number of stores, for the savings ranking. No names, no items.
+const SR_MAX_YEN=2000000,SR_MAX_N=200;
+const SAVED={state:'off',others:[],last:null,chain:Promise.resolve()};
+const srValid=b=>b&&Number.isInteger(b.yen)&&b.yen>0&&b.yen<=SR_MAX_YEN&&Number.isInteger(b.n)&&b.n>0&&b.n<=SR_MAX_N;
+// Writes my entry only when it changed; switched off or nothing saved yet means no entry at all.
+function syncSaved(){
+  if(!SHARE.db||!SHARE.uid||SHARE.state==='ro'||SAVED.state==='off'||SAVED.state==='loading')return;
+  const me=mySaved(),want=S.srOn!==false&&me.yen>0?{yen:Math.min(me.yen,SR_MAX_YEN),n:Math.min(me.n,SR_MAX_N),v:1}:null;
+  const key=JSON.stringify(want);if(key===SAVED.last)return;SAVED.last=key;
+  const ref=SHARE.db.doc('saved/'+SHARE.uid);
+  SAVED.chain=SAVED.chain.then(()=>want?ref.set(want):ref.delete()).catch(()=>{SAVED.last=null;});
+}
+function watchSaved(db,uid){
+  SAVED.state='loading';
+  const timer=setTimeout(()=>{if(SAVED.state==='loading'){SAVED.state='slow';if(S.tab==='track')safeRender();}},10000);
+  db.collection('saved').onSnapshot(snap=>{
+    const own=snap.docs.find(d=>d.id===uid);
+    if(SAVED.last===null&&!snap.metadata.fromCache){const b=own&&own.data();SAVED.last=JSON.stringify(srValid(b)?{yen:b.yen,n:b.n,v:1}:null);}
+    SAVED.others=snap.docs.filter(d=>d.id!==uid).map(d=>d.data()).filter(srValid).map(b=>({yen:b.yen}));
+    if(!snap.metadata.fromCache){clearTimeout(timer);SAVED.state='live';}
+    if(S.tab==='track')safeRender();else syncSaved();
+  },()=>{clearTimeout(timer);SAVED.state='slow';if(S.tab==='track')safeRender();});
+}
+
 /* ---------- render + events ---------- */
 /* Required credit for the Yahoo! JAPAN Web API (format A). Do not restyle. */
 const CREDIT='<footer class="credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet --><a href="https://developer.yahoo.co.jp/sitemap/" target="_blank" rel="noopener">Webサービス by Yahoo! JAPAN</a><!-- End Yahoo! JAPAN Web Services Attribution Snippet --></footer>';
@@ -1231,7 +1287,7 @@ function render(){
   renderTop();renderTabs();
   const v=document.getElementById('view');
   v.innerHTML=(S.tab==='home'?viewHome():S.tab==='compare'?viewCompare():S.tab==='list'?viewList():viewTrack())+CREDIT;
-  save();
+  save();syncSaved();
 }
 let toastT;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2200);}
 const A={
@@ -1261,6 +1317,7 @@ const A={
  delp:v=>{S.purchases.splice(+v,1);render();},
  rcptEdit:v=>{const x=S.purchases[+v];if(!x)return;if(x.yen0!=null)x.yen=x.yen0;delete x.act;delete x.yen0;render();},
  rcptStaff:v=>openRcptStaff(v),
+ srToggle:(v,el)=>{S.srOn=!!(el&&el.checked);render();},
  clearex:()=>{S.purchases=S.purchases.filter(x=>!x.ex);render();},
  settings:()=>openSettings(),
  cpSame:v=>{if(!CHAINS.some(c=>c.id===v&&c.cp))return;S.cpOk={...(S.cpOk||{}),[v]:today()};toast(t('cpSameDone'));render();},
