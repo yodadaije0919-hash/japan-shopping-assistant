@@ -71,7 +71,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background
 .ck-steps{font-size:13.5px;color:#555;display:flex;flex-direction:column;gap:4px}
 .ck-steps li::before{content:"· "}
 .ck .ck-close{background:#fff;color:#111;border-color:#ccc;min-height:44px;padding:8px 24px}
-.ck-btn{padding:10px 14px}
+.btn.ck-btn{padding:10px 14px;flex:1 1 auto;width:auto}
 .seen{display:flex;flex-direction:column;gap:6px}.seen .chip-btn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
 .quick button{flex:none;color:var(--muted)}.quick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .sample{font-size:11.5px;color:var(--muted);background:transparent;border-bottom:1px solid var(--line);padding-block:7px;text-align:center;letter-spacing:.01em}
@@ -155,6 +155,21 @@ h3{font-size:15px;margin:0}
 .pick[aria-checked="true"] .box{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .pick[aria-checked="true"] .pick-name{text-decoration:line-through;color:var(--muted)}
 .pick[aria-checked="true"] .num{opacity:.6}
+.calc-label{font-size:14px;color:#555}
+.sheet .calc-in{width:100%;max-width:440px;font-size:28px;font-weight:700;text-align:center;padding:10px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#111}
+.calc-out{display:flex;flex-direction:column;gap:10px;width:100%;max-width:440px;text-align:left}
+.calc-now{display:flex;justify-content:space-between;gap:12px;font-size:16px;color:#222}
+.calc-now b{color:#AE3126}
+.calc-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.calc-steps li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid #e3ddd2;border-radius:6px;font-size:15px;color:#222}
+.calc-gain{font-size:13.5px;color:#3D6B4A;font-weight:700}
+.calc-cost{font-size:13.5px;color:#6E685F}
+.calc-stay{font-size:14px;font-weight:700;color:#222}
+.calc-party{font-size:13.5px;color:#222}
+.calc-hint,.calc-note{font-size:13px;color:#6E685F;max-width:440px}
+.cpn-acts{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:none}
+.cpn-acts .cpn-open{text-align:center}
+.calc-btn{padding:10px 14px}
 .recap{display:flex;flex-direction:column;gap:12px}
 .recap-img{width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
 .prep{display:flex;flex-direction:column;gap:10px}
@@ -281,6 +296,7 @@ ko:{app:'일본 쇼핑 비서',sub:'쿠폰과 면세를 챙겨서 사는 일본 
  twOver:'초과분은 품목별 세율로 공항에서 과세돼요. 금액이 크면 자진신고하세요.',
  tipKR:'출국 전 국내 면세점에서 산 물건도 합산돼요. 직접 추가해 두세요.',
  addItem:'구매 직접 추가',name:'물건 이름',yen:'가격 (엔)',type:'종류',amount:'용량/수량',ml:'ml',sticks:'개비',add:'추가',
+ calcBtn:'금액 넣어 보기',calcLabel:'바구니 합계 (세금 포함, 엔)',calcNow:'쿠폰 {p}%',calcCut:'−{y}',calcTfOk:'면세 돼요',calcTfNo:'면세 안 돼요',calcPay:'예상 결제',calcNext:'{y} 더 담으면 쿠폰 {p}%',calcTf:'{y} 더 담으면 면세 (세금 약 10% 환급)',calcGain:'실제로는 {y} 이득이에요',calcCost:'그래도 결제는 {y} 늘어요. 필요한 물건일 때만 담으세요',calcStay:'지금 금액으로 사는 게 나아요',calcParty:'{n}명 합치면 {g} → 쿠폰 {p}%',calcNote:'매장 가격표의 세금 포함 금액을 더해서 넣어요. 면세는 세금 10% 기준 어림이에요.',calcEmpty:'금액을 넣으면 쿠폰과 면세를 바로 계산해요.',
  rcBtn:'결산 카드 만들기',rcTag:'일본 여행 쿠폰 결산',rcSaved:'쿠폰으로 아낀 돈',rcStores:'쿠폰 쓴 매장',rcStoresN:'{n}곳',rcRank:'쿠폰 고수 순위',rcShare:'저장·공유',rcHint:'이름과 산 물건은 들어가지 않아요. 이미지를 길게 눌러 저장할 수도 있어요.',rcFile:'쿠폰결산',rcSavedOk:'이미지를 저장했어요',rcFail:'이미지를 만들지 못했어요',
  prepHead:'쿠폰 준비',prepCount:'{n}/{m}',prepDone:'쿠폰 준비 끝',prepDesc:'출발 전에 하나씩 눌러 체크하세요. 이 기기에 저장돼요.',prepCp:'{s} 쿠폰 페이지 미리 열어 보기',prepShot:'스크린샷은 안 돼요. 계산대에서 페이지를 직접 열어 보여 주세요',prepPass:'여권 챙기기',prepPassSub:'면세는 여권 실물이 필요해요',prepParty:'일행과 한 번에 낼지 정하기',prepPartySub:'한 번에 내면 쿠폰 단계가 오를 수 있어요. 면세 한도는 결제한 사람 기준이에요',
  stHead:'쿠폰 도장 수첩',stCount:'도장 {n}/{m}',stAll:'도장 다 모았어요',stDesc:'쿠폰을 쓰고 구매 완료를 누르면 그 체인에 도장이 찍혀요.',stFrom:'{y}부터 {p}%',stEnded:'쿠폰 끝남',stGot:'도장 찍음',stNot:'아직',
@@ -325,6 +341,7 @@ zh:{app:'日本購物小幫手',sub:'優惠券、退稅一次搞定的日本購�
  twOver:'超過部分會在機場依品項稅率課稅，金額大時請主動申報。',
  tipKR:'出國前在韓國免稅店買的也要合計，請自行加入。',
  addItem:'手動新增購買',name:'物品名稱',yen:'價格（日圓）',type:'種類',amount:'容量/數量',ml:'ml',sticks:'支',add:'新增',
+ calcBtn:'輸入金額試算',calcLabel:'購物籃合計（含稅，日圓）',calcNow:'優惠券 {p}%',calcCut:'−{y}',calcTfOk:'可以免稅',calcTfNo:'無法免稅',calcPay:'預估付款',calcNext:'再放 {y} 可用優惠券 {p}%',calcTf:'再放 {y} 可以免稅（約退 10% 稅）',calcGain:'實際上反而省 {y}',calcCost:'但付款會多 {y}，需要的東西再加就好',calcStay:'用現在的金額買比較划算',calcParty:'{n} 人合併 {g} → 優惠券 {p}%',calcNote:'把店內價格標籤的含稅金額加總後輸入。免稅以 10% 稅率估算。',calcEmpty:'輸入金額就會馬上計算優惠券和免稅。',
  rcBtn:'製作結算卡',rcTag:'日本旅行優惠券結算',rcSaved:'用優惠券省下的錢',rcStores:'用了優惠券的店',rcStoresN:'{n} 家',rcRank:'優惠券達人排行',rcShare:'儲存・分享',rcHint:'不含姓名和買的東西。也可以長按圖片儲存。',rcFile:'優惠券結算',rcSavedOk:'已儲存圖片',rcFail:'無法製作圖片',
  prepHead:'優惠券準備',prepCount:'{n}/{m}',prepDone:'優惠券準備完成',prepDesc:'出發前逐項點選打勾，會存在這台裝置。',prepCp:'先打開{s}優惠券頁面看看',prepShot:'不接受截圖，結帳時請直接打開頁面出示',prepPass:'帶護照',prepPassSub:'免稅需要護照正本',prepParty:'決定是否和同行者一起結帳',prepPartySub:'一起結帳可能升到更高的優惠券級距。免稅額以結帳的人計算',
  stHead:'優惠券集章冊',stCount:'集章 {n}/{m}',stAll:'全部集滿了',stDesc:'使用優惠券並按下「購買完成」，該連鎖店就會蓋章。',stFrom:'滿{y}享{p}%',stEnded:'優惠券已結束',stGot:'已蓋章',stNot:'尚未',
@@ -628,7 +645,8 @@ function couponsHTML(){
     const recheck=stale?`<span class="small cpn-stale">${t('cpStale')}</span><button class="chip-btn cpn-same" data-a="cpSame" data-v="${st.id}">${t('cpSame')}</button>`:'';
     return `<div class="cpn-row"><div class="cpn-meta"><span class="row"><b>${esc(sname(st))}</b>${inPlan.has(st.id)?`<span class="pill accent">${t('cpInPlan')}</span>`:''}</span>
       <span class="small num">${tiers}</span>${extra?`<span class="small muted">${extra}</span>`:''}${when}${recheck}</div>
-      <a class="cpn-open" href="${cpSrc(c)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(sname(st)+' '+t('cpOpen'))}">${t('cpOpen')}</a></div>`;}).join('');
+      <div class="cpn-acts"><a class="cpn-open" href="${cpSrc(c)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(sname(st)+' '+t('cpOpen'))}">${t('cpOpen')}</a>
+      <button class="chip-btn" data-a="calc" data-v="${st.id}" aria-label="${esc(sname(st)+' '+t('calcBtn'))}">${t('calcBtn')}</button></div></div>`;}).join('');
   const lost=CHAINS.filter(cpLost).map(st=>t('cpLostOne',{s:sname(st),d:dotDate(st.cp.until)})).join(', ');
   const basis=tripFrom()?`<p class="small muted pad cpn-basis">${t('cpBasis',{a:dotDate(tripFrom()),b:dotDate(tripTo())})}</p>`:'';
   const lostP=lost?`<p class="small pad cpn-tips cpn-lost">${t('cpLostTrip',{list:esc(lost)})}</p>`:'';
@@ -887,6 +905,42 @@ function prepHTML(groups){
     ${items.map(x=>`<div class="prep-row"><button class="pick" role="checkbox" aria-checked="${on(x.k)}" data-a="prep" data-v="${esc(x.k)}"><span class="box" aria-hidden="true">✓</span><span class="pick-name"><span class="prep-t">${esc(x.txt)}</span>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button>${x.href?`<a class="cpn-open" href="${x.href}" target="_blank" rel="noopener noreferrer">${t('cpOpen')}</a>`:''}</div>`).join('')}
     <span class="small muted">${t('prepDesc')}</span></div>`;
 }
+// In-store calculator: the traveler types the real tax-included basket total, since shelf prices differ from the reference prices.
+// Tax-free needs ¥5,000 before tax; the tax is taken as 10% (most drugstore goods), so the numbers are estimates.
+const CALC_TAX=.1,TF_MIN=5000;
+// Smallest basket total above g that reaches a higher coupon rate, from the tier steps and any "after discount" floor.
+function cpStepUp(st,g){const c=cpLive(st);if(!c)return null;const now=cpRate(st,g);
+  const cands=c.tiers.flatMap(([min,p])=>[min,c.after?Math.ceil(c.after/(1-p/100)):0]).filter(v=>v>g).sort((a,b)=>a-b);
+  for(const v of cands){const p=cpRate(st,v);if(p>now)return{at:v,p};}return null;}
+function calcPay(st,g){const p=cpRate(st,g),after=g*(1-p/100),tf=g/(1+CALC_TAX)>=TF_MIN;
+  return{p,cut:Math.floor(g*p/100),tf,pay:Math.round(tf?after/(1+CALC_TAX):after)};}
+function calcHTML(st,g){
+  if(!(g>0))return `<span class="calc-hint">${t('calcEmpty')}</span>`;
+  const r=calcPay(st,g),steps=[];
+  const step=(at,label)=>{const d=calcPay(st,at).pay-r.pay;steps.push({d,html:`<li><b>${esc(label)}</b><span class="${d<=0?'calc-gain':'calc-cost'}">${esc(d<=0?t('calcGain',{y:yen(-d)}):t('calcCost',{y:yen(d)}))}</span></li>`});};
+  if(!r.tf)step(Math.ceil(TF_MIN*(1+CALC_TAX)),t('calcTf',{y:yen(Math.ceil(TF_MIN*(1+CALC_TAX))-g)}));
+  const up=cpStepUp(st,g);if(up)step(up.at,t('calcNext',{y:yen(up.at-g),p:up.p}));
+  const n=partyN(),all=n>1?cpRate(st,g*n):0;
+  return `<div class="calc-now"><span>${t('calcNow',{p:r.p})}${r.cut?` <b class="num">${t('calcCut',{y:yen(r.cut)})}</b>`:''}</span><span>${r.tf?t('calcTfOk'):t('calcTfNo')}</span></div>
+    <div class="ck-total"><span>${t('calcPay')}</span><b class="num">${yen(r.pay)}</b></div>
+    ${steps.length?`<ul class="calc-steps">${steps.map(x=>x.html).join('')}</ul>`:''}
+    ${steps.length&&steps.every(x=>x.d>0)?`<span class="calc-stay">${t('calcStay')}</span>`:''}
+    ${all>r.p?`<span class="calc-party">${esc(t('calcParty',{n,g:yen(g*n),p:all}))}</span>`:''}`;
+}
+let CALC_ST=null;
+function openCalc(stId,g0){
+  const st=CHAINS.find(c=>c.id===stId);if(!st)return;CALC_ST=st;
+  const c=cpLive(st),g=Math.round(+g0||0),sh=document.getElementById('sheet');
+  sh.innerHTML=`<div class="staff ck calc" role="dialog" aria-modal="true" aria-label="${esc(sname(st)+' · '+t('calcBtn'))}">
+    <div class="ck-store"><b>${esc(sname(st))}</b> <span lang="ja">${esc(st.ja)}</span></div>
+    <label class="calc-label" for="calcIn">${t('calcLabel')}</label>
+    <input id="calcIn" class="calc-in num" type="number" inputmode="numeric" min="0" step="1" value="${g||''}" placeholder="12000">
+    <div id="calcOut" class="calc-out" aria-live="polite">${calcHTML(st,g)}</div>
+    ${c?`<a class="btn ck-open" href="${cpSrc(c)}" target="_blank" rel="noopener noreferrer">${t('cpOpen')}</a>`:''}
+    <span class="calc-note">${t('calcNote')}</span>
+    <button class="chip-btn ck-close" data-a="closeSheet">${t('close')}</button></div>`;
+  sh.hidden=false;const inp=sh.querySelector('#calcIn');inp.focus({preventScroll:true});inp.select();
+}
 function viewList(){
   // An empty cart offers the top tourist picks so a first purchase is one tap away.
   if(!S.list.length)return `<h2>${t('listTitle')}</h2><div class="card empty">${t('listEmpty')}</div>
@@ -913,7 +967,7 @@ function viewList(){
         ${cpLive(g.st)?cpLink(cpLive(g.st),t('couponTerms')):''}
         ${cpLost(g.st)?`<span class="small cpn-lost">${t('cpLostStop',{d:dotDate(g.st.cp.until)})}</span>`:''}</div>
       ${fillHTML(g,plan.total)}
-      ${g.cpn||g.elig?`<button class="btn ghost ck-btn" data-a="checkout" data-v="${g.st.id}">${t('ckBtn')}</button>`:''}
+      <div class="row">${g.cpn||g.elig?`<button class="btn ghost ck-btn" data-a="checkout" data-v="${g.st.id}">${t('ckBtn')}</button>`:''}<button class="chip-btn calc-btn" data-a="calc" data-v="${g.st.id}|${Math.round(g.gross)}">${t('calcBtn')}</button></div>
     </div>`;}).join('');
   const alt=(label,total)=>`<div class="between small"><span class="muted" style="min-width:0">${label}</span><span class="num">${yen(total)}${total>plan.total?` <span class="pill good">${t('save',{s:Math.round(total-plan.total).toLocaleString('ja-JP')})}</span>`:''}</span></div>`;
   return `<h2>${t('listTitle')}</h2><div class="card">${items}</div>
@@ -1462,6 +1516,7 @@ const A={
  nStock:v=>{if(SN){SN.stock=v;document.querySelectorAll('[data-a="nStock"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}},
  submitRep:()=>submitRep(),
  checkout:v=>openCheckout(v),
+ calc:v=>{const[id,g]=String(v).split('|');openCalc(id,g);},
  recap:()=>openRecap(),
  recapShare:()=>shareRecap(),
  closeSheet:()=>{document.getElementById('sheet').hidden=true;render();},
@@ -1482,6 +1537,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   const id=e.target.id;
+  if(id==='calcIn'&&CALC_ST){document.getElementById('calcOut').innerHTML=calcHTML(CALC_ST,Math.round(+e.target.value||0));return;}
   if(id==='q'){S.q=e.target.value;document.getElementById('results').innerHTML=resultsHTML();
     document.querySelectorAll('.quick button').forEach(b=>b.setAttribute('aria-pressed',S.q.trim()===b.dataset.v));save();}
   const num=x=>{const n=parseFloat(x);return n>0?n:null;};
