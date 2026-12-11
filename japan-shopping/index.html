@@ -155,6 +155,13 @@ h3{font-size:15px;margin:0}
 .pick[aria-checked="true"] .box{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .pick[aria-checked="true"] .pick-name{text-decoration:line-through;color:var(--muted)}
 .pick[aria-checked="true"] .num{opacity:.6}
+.prep{display:flex;flex-direction:column;gap:10px}
+.prep-row{display:flex;align-items:center;gap:10px}
+.prep-row .pick{grid-template-columns:28px 1fr;margin:0;flex:1;min-width:0}
+.prep-row .pick-name small{display:block;font-size:12px;color:var(--muted);margin-top:2px;text-decoration:none}
+.prep-row .pick[aria-checked="true"] .pick-name{text-decoration:none;color:var(--ink)}
+.prep-row .pick[aria-checked="true"] .prep-t{text-decoration:line-through;color:var(--muted)}
+.prep-row .cpn-open{flex:none}
 .fill{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}
 .fill-row{display:flex;align-items:center;gap:8px}
 .fill-name{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -272,6 +279,7 @@ ko:{app:'일본 쇼핑 비서',sub:'쿠폰과 면세를 챙겨서 사는 일본 
  twOver:'초과분은 품목별 세율로 공항에서 과세돼요. 금액이 크면 자진신고하세요.',
  tipKR:'출국 전 국내 면세점에서 산 물건도 합산돼요. 직접 추가해 두세요.',
  addItem:'구매 직접 추가',name:'물건 이름',yen:'가격 (엔)',type:'종류',amount:'용량/수량',ml:'ml',sticks:'개비',add:'추가',
+ prepHead:'쿠폰 준비',prepCount:'{n}/{m}',prepDone:'쿠폰 준비 끝',prepDesc:'출발 전에 하나씩 눌러 체크하세요. 이 기기에 저장돼요.',prepCp:'{s} 쿠폰 페이지 미리 열어 보기',prepShot:'스크린샷은 안 돼요. 계산대에서 페이지를 직접 열어 보여 주세요',prepPass:'여권 챙기기',prepPassSub:'면세는 여권 실물이 필요해요',prepParty:'일행과 한 번에 낼지 정하기',prepPartySub:'한 번에 내면 쿠폰 단계가 오를 수 있어요. 면세 한도는 결제한 사람 기준이에요',
  stHead:'쿠폰 도장 수첩',stCount:'도장 {n}/{m}',stAll:'도장 다 모았어요',stDesc:'쿠폰을 쓰고 구매 완료를 누르면 그 체인에 도장이 찍혀요.',stFrom:'{y}부터 {p}%',stEnded:'쿠폰 끝남',stGot:'도장 찍음',stNot:'아직',
  example:'예시',clearEx:'예시 지우기',purchases:'구매 기록',cpSaved:'이번 여행에서 쿠폰으로 아낀 돈',cpSavedN:'쿠폰 쓴 매장 {n}곳',cpSavedNone:'아직 쿠폰으로 아낀 돈이 없어요. 장바구니에서 구매 완료를 누르면 쿠폰 할인이 여기에 쌓여요.',noPurch:'기록된 구매가 없어요.',srHead:'쿠폰 고수 순위',srMine:'{n}명 중 {r}위',srTop:'상위 {p}%',srNext:'{y} 더 아끼면 {r}위',srFirst:'지금 1위예요',srPlace:'{r}위',srMe:'나',srNoMine:'구매 완료로 쿠폰 할인이 기록되면 순위에 들어가요.',srHidden:'내 기록은 순위에 올리지 않고 있어요.',srNone:'아직 순위에 오른 사람이 없어요.',srFew:'아직 참여자가 적어서 순위가 자주 바뀌어요.',srToggle:'내 기록을 순위에 올리기 (아낀 금액과 매장 수만, 이름 없이)',srOff:'Claude 아티팩트로 열면 다른 여행자와 쿠폰으로 아낀 돈을 비교해요.',srLoading:'순위를 불러오는 중이에요',srSlow:'순위를 불러오지 못했어요. 잠시 뒤에 다시 열어 보세요.',rcptLabel:'영수증으로 쿠폰 확인',rcptPh:'영수증 합계 (엔)',rcptBtn:'확인',rcptPaid:'영수증 {y}',rcptOk:'쿠폰 적용 금액과 비슷해요',rcptMiss:'쿠폰이 빠진 금액에 더 가까워요 ({c} 차이)',rcptFar:'예상 금액({e})과 {d} 달라요. 영수증에 「クーポン」이나 「値引」 줄이 있는지 보세요.',rcptEdit:'고치기',rcptHint:'참고가로 계산한 예상 금액과 비교해요',rcptMeanMiss:'쿠폰이 적용 안 된 것 같아요',rcptMeanRedo:'취소하고 다시 계산할 수 있나요?',rcptExp:'쿠폰 적용 예상',rcptSteps:'영수증과 쿠폰 화면을 함께 보여 주세요|계산한 그 매장에서 바로 물어보세요. 다시 계산이 안 될 수도 있어요',
  lang:'언어',home:'국적 (입국 기준)',city:'쇼핑 지역',rates:'환율 (예시값, 직접 수정)',rKRW:'1엔 = 원',rTWD:'1엔 = 대만달러',rUSD:'1달러 = 엔',close:'닫기',
@@ -314,6 +322,7 @@ zh:{app:'日本購物小幫手',sub:'優惠券、退稅一次搞定的日本購�
  twOver:'超過部分會在機場依品項稅率課稅，金額大時請主動申報。',
  tipKR:'出國前在韓國免稅店買的也要合計，請自行加入。',
  addItem:'手動新增購買',name:'物品名稱',yen:'價格（日圓）',type:'種類',amount:'容量/數量',ml:'ml',sticks:'支',add:'新增',
+ prepHead:'優惠券準備',prepCount:'{n}/{m}',prepDone:'優惠券準備完成',prepDesc:'出發前逐項點選打勾，會存在這台裝置。',prepCp:'先打開{s}優惠券頁面看看',prepShot:'不接受截圖，結帳時請直接打開頁面出示',prepPass:'帶護照',prepPassSub:'免稅需要護照正本',prepParty:'決定是否和同行者一起結帳',prepPartySub:'一起結帳可能升到更高的優惠券級距。免稅額以結帳的人計算',
  stHead:'優惠券集章冊',stCount:'集章 {n}/{m}',stAll:'全部集滿了',stDesc:'使用優惠券並按下「購買完成」，該連鎖店就會蓋章。',stFrom:'滿{y}享{p}%',stEnded:'優惠券已結束',stGot:'已蓋章',stNot:'尚未',
  example:'範例',clearEx:'清除範例',purchases:'購買紀錄',cpSaved:'這趟旅行用優惠券省下的錢',cpSavedN:'用了優惠券的店 {n} 家',cpSavedNone:'還沒有用優惠券省下的錢。在購物車按下已購買後，優惠券折扣會累積在這裡。',noPurch:'還沒有購買紀錄。',srHead:'優惠券達人排行',srMine:'{n} 人中第 {r} 名',srTop:'前 {p}%',srNext:'再省 {y} 就是第 {r} 名',srFirst:'目前第 1 名',srPlace:'第 {r} 名',srMe:'我',srNoMine:'按下已購買並記錄優惠券折扣後就會加入排行。',srHidden:'你的紀錄目前沒有放進排行。',srNone:'還沒有人進入排行。',srFew:'參與的人還不多，排行可能常常變動。',srToggle:'把我的紀錄放進排行（只有省下的金額和店家數，不含姓名）',srOff:'用 Claude Artifact 開啟時，可以和其他旅客比較用優惠券省下的錢。',srLoading:'正在載入排行',srSlow:'無法載入排行，請稍後再開一次。',rcptLabel:'用收據確認優惠券',rcptPh:'收據合計（日圓）',rcptBtn:'確認',rcptPaid:'收據 {y}',rcptOk:'和套用優惠券的金額相近',rcptMiss:'比較接近沒套用優惠券的金額（差 {c}）',rcptFar:'和預估 {e} 差 {d}。請看收據上有沒有「クーポン」或「値引」這一行。',rcptEdit:'修改',rcptHint:'和用參考價算出的預估金額比較',rcptMeanMiss:'優惠券好像沒有套用',rcptMeanRedo:'可以取消後重新結帳嗎？',rcptExp:'套用優惠券的預估',rcptSteps:'請一起出示收據和優惠券畫面|請在結帳的那家店馬上詢問，也可能無法重新結帳',
  lang:'語言',home:'國籍（入境標準）',city:'購物地區',rates:'匯率（範例值，可自行修改）',rKRW:'1日圓 = 韓元',rTWD:'1日圓 = 新台幣',rUSD:'1美元 = 日圓',close:'關閉',
@@ -855,6 +864,25 @@ function fillHTML(g,total){
     ${list.map(c=>`<div class="fill-row"><span class="fill-name">${esc(pname(c.p))}</span><span class="num small muted nw">${yen(c.price)} → ${t('fillCost',{x:c.extra.toLocaleString('ja-JP')})}</span>${qaddBtn(c.p)}</div>`).join('')}
     <span class="small muted">${t('fillNote')}</span></div>`;
 }
+// Pre-departure coupon checklist: one line per coupon chain on the route, plus passport and paying together.
+// Ticks are kept per device in S.prep, keyed so a re-planned route keeps them.
+function prepItems(groups){
+  const items=[];
+  groups.forEach(g=>{const c=g.cpn?cpLive(g.st):null;if(!c)return;
+    const ends=c.until&&tripTo()&&c.until<tripTo()?t('cpEndsTrip',{d:dotDate(c.until)}):'';
+    items.push({k:'cp:'+g.st.id,txt:t('prepCp',{s:sname(g.st)}),sub:[c.noShot?t('prepShot'):'',ends].filter(Boolean).join(' · '),href:cpSrc(c)});});
+  if(groups.some(g=>g.elig))items.push({k:'passport',txt:t('prepPass'),sub:t('prepPassSub')});
+  if(partyN()>1&&groups.some(g=>g.cpn))items.push({k:'party',txt:t('prepParty'),sub:t('prepPartySub')});
+  return items;
+}
+function prepHTML(groups){
+  const items=prepItems(groups);if(!items.length)return'';
+  const on=k=>!!(S.prep&&S.prep[k]),n=items.filter(x=>on(x.k)).length;
+  return `<div class="card pad prep">
+    <div class="between"><h3>${t('prepHead')}</h3>${n===items.length?`<span class="pill accent">${t('prepDone')}</span>`:`<span class="small muted num">${t('prepCount',{n,m:items.length})}</span>`}</div>
+    ${items.map(x=>`<div class="prep-row"><button class="pick" role="checkbox" aria-checked="${on(x.k)}" data-a="prep" data-v="${esc(x.k)}"><span class="box" aria-hidden="true">✓</span><span class="pick-name"><span class="prep-t">${esc(x.txt)}</span>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button>${x.href?`<a class="cpn-open" href="${x.href}" target="_blank" rel="noopener noreferrer">${t('cpOpen')}</a>`:''}</div>`).join('')}
+    <span class="small muted">${t('prepDesc')}</span></div>`;
+}
 function viewList(){
   // An empty cart offers the top tourist picks so a first purchase is one tap away.
   if(!S.list.length)return `<h2>${t('listTitle')}</h2><div class="card empty">${t('listEmpty')}</div>
@@ -885,6 +913,7 @@ function viewList(){
     </div>`;}).join('');
   const alt=(label,total)=>`<div class="between small"><span class="muted" style="min-width:0">${label}</span><span class="num">${yen(total)}${total>plan.total?` <span class="pill good">${t('save',{s:Math.round(total-plan.total).toLocaleString('ja-JP')})}</span>`:''}</span></div>`;
   return `<h2>${t('listTitle')}</h2><div class="card">${items}</div>
+   ${prepHTML(plan.groups)}
    <div class="card">
     <div class="pad" style="display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line)">
      <h2>${t('planTitle')}</h2><span class="small muted">${t('planDesc')}</span>
@@ -1341,6 +1370,7 @@ const A={
    if(S.tab==='list'){render();return;}save();renderTabs();if(el&&P[v])el.outerHTML=qaddBtn(P[v]);},
  add:v=>{notePick(v);const q=S._dq||1;const l=S.list.find(x=>x.id===v);if(l)l.q+=q;else S.list.push({id:v,q});toast(t('added'));render();},
  lq:v=>{const[id,d]=v.split('|');const l=S.list.find(x=>x.id===id);if(!l)return;l.q+=(+d);if(l.q<=0){S.list=S.list.filter(x=>x.id!==id);S.got=(S.got||[]).filter(x=>x!==id);}render();},
+ prep:v=>{S.prep={...(S.prep||{}),[v]:!(S.prep&&S.prep[v])};const y=window.scrollY;render();window.scrollTo(0,y);},
  got:v=>{const g=new Set(S.got||[]);g.has(v)?g.delete(v):g.add(v);S.got=[...g];const y=window.scrollY;render();window.scrollTo(0,y);},
  report:v=>{const[sid,pid,st]=v.split('|');const k=sid+'|'+pid;S.reports[k]={st,at:Date.now()};
    const live=shareReport(k,{st});toast(live?t('reportedShared'):t('reported'));render();},
