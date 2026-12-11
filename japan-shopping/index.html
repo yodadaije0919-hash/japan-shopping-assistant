@@ -155,6 +155,11 @@ h3{font-size:15px;margin:0}
 .pick[aria-checked="true"] .box{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .pick[aria-checked="true"] .pick-name{text-decoration:line-through;color:var(--muted)}
 .pick[aria-checked="true"] .num{opacity:.6}
+.vote{gap:6px;margin-top:6px;flex-wrap:nowrap}
+.vote .muted{white-space:nowrap}
+.vote .chip-btn{padding:4px 10px;min-height:32px}
+.vote .chip-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.calc-warn{font-size:13.5px;color:#AE3126;max-width:440px}
 .calc-label{font-size:14px;color:#555}
 .sheet .calc-in{width:100%;max-width:440px;font-size:28px;font-weight:700;text-align:center;padding:10px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#111}
 .calc-out{display:flex;flex-direction:column;gap:10px;width:100%;max-width:440px;text-align:left}
@@ -296,6 +301,7 @@ ko:{app:'일본 쇼핑 비서',sub:'쿠폰과 면세를 챙겨서 사는 일본 
  twOver:'초과분은 품목별 세율로 공항에서 과세돼요. 금액이 크면 자진신고하세요.',
  tipKR:'출국 전 국내 면세점에서 산 물건도 합산돼요. 직접 추가해 두세요.',
  addItem:'구매 직접 추가',name:'물건 이름',yen:'가격 (엔)',type:'종류',amount:'용량/수량',ml:'ml',sticks:'개비',add:'추가',
+ voteQ:'쿠폰 됐어요?',voteOk:'됐어요',voteNo:'안 됐어요',ok7:'최근 7일',okYes:'{n}명 됐어요',okNo:'{n}명 안 됐어요',okWarn:'요즘 안 된다는 제보가 있어요. 쿠폰 열기로 조건을 확인하세요',
  calcBtn:'금액 넣어 보기',calcLabel:'바구니 합계 (세금 포함, 엔)',calcNow:'쿠폰 {p}%',calcCut:'−{y}',calcTfOk:'면세 돼요',calcTfNo:'면세 안 돼요',calcPay:'예상 결제',calcNext:'{y} 더 담으면 쿠폰 {p}%',calcTf:'{y} 더 담으면 면세 (세금 약 10% 환급)',calcGain:'실제로는 {y} 이득이에요',calcCost:'그래도 결제는 {y} 늘어요. 필요한 물건일 때만 담으세요',calcStay:'지금 금액으로 사는 게 나아요',calcParty:'{n}명 합치면 {g} → 쿠폰 {p}%',calcNote:'매장 가격표의 세금 포함 금액을 더해서 넣어요. 면세는 세금 10% 기준 어림이에요.',calcEmpty:'금액을 넣으면 쿠폰과 면세를 바로 계산해요.',
  rcBtn:'결산 카드 만들기',rcTag:'일본 여행 쿠폰 결산',rcSaved:'쿠폰으로 아낀 돈',rcStores:'쿠폰 쓴 매장',rcStoresN:'{n}곳',rcRank:'쿠폰 고수 순위',rcShare:'저장·공유',rcHint:'이름과 산 물건은 들어가지 않아요. 이미지를 길게 눌러 저장할 수도 있어요.',rcFile:'쿠폰결산',rcSavedOk:'이미지를 저장했어요',rcFail:'이미지를 만들지 못했어요',
  prepHead:'쿠폰 준비',prepCount:'{n}/{m}',prepDone:'쿠폰 준비 끝',prepDesc:'출발 전에 하나씩 눌러 체크하세요. 이 기기에 저장돼요.',prepCp:'{s} 쿠폰 페이지 미리 열어 보기',prepShot:'스크린샷은 안 돼요. 계산대에서 페이지를 직접 열어 보여 주세요',prepPass:'여권 챙기기',prepPassSub:'면세는 여권 실물이 필요해요',prepParty:'일행과 한 번에 낼지 정하기',prepPartySub:'한 번에 내면 쿠폰 단계가 오를 수 있어요. 면세 한도는 결제한 사람 기준이에요',
@@ -341,6 +347,7 @@ zh:{app:'日本購物小幫手',sub:'優惠券、退稅一次搞定的日本購�
  twOver:'超過部分會在機場依品項稅率課稅，金額大時請主動申報。',
  tipKR:'出國前在韓國免稅店買的也要合計，請自行加入。',
  addItem:'手動新增購買',name:'物品名稱',yen:'價格（日圓）',type:'種類',amount:'容量/數量',ml:'ml',sticks:'支',add:'新增',
+ voteQ:'優惠券有成功嗎？',voteOk:'成功了',voteNo:'沒成功',ok7:'最近 7 天',okYes:'{n} 人成功',okNo:'{n} 人沒成功',okWarn:'最近有人回報無法使用，請按「打開優惠券」確認條件',
  calcBtn:'輸入金額試算',calcLabel:'購物籃合計（含稅，日圓）',calcNow:'優惠券 {p}%',calcCut:'−{y}',calcTfOk:'可以免稅',calcTfNo:'無法免稅',calcPay:'預估付款',calcNext:'再放 {y} 可用優惠券 {p}%',calcTf:'再放 {y} 可以免稅（約退 10% 稅）',calcGain:'實際上反而省 {y}',calcCost:'但付款會多 {y}，需要的東西再加就好',calcStay:'用現在的金額買比較划算',calcParty:'{n} 人合併 {g} → 優惠券 {p}%',calcNote:'把店內價格標籤的含稅金額加總後輸入。免稅以 10% 稅率估算。',calcEmpty:'輸入金額就會馬上計算優惠券和免稅。',
  rcBtn:'製作結算卡',rcTag:'日本旅行優惠券結算',rcSaved:'用優惠券省下的錢',rcStores:'用了優惠券的店',rcStoresN:'{n} 家',rcRank:'優惠券達人排行',rcShare:'儲存・分享',rcHint:'不含姓名和買的東西。也可以長按圖片儲存。',rcFile:'優惠券結算',rcSavedOk:'已儲存圖片',rcFail:'無法製作圖片',
  prepHead:'優惠券準備',prepCount:'{n}/{m}',prepDone:'優惠券準備完成',prepDesc:'出發前逐項點選打勾，會存在這台裝置。',prepCp:'先打開{s}優惠券頁面看看',prepShot:'不接受截圖，結帳時請直接打開頁面出示',prepPass:'帶護照',prepPassSub:'免稅需要護照正本',prepParty:'決定是否和同行者一起結帳',prepPartySub:'一起結帳可能升到更高的優惠券級距。免稅額以結帳的人計算',
@@ -644,7 +651,7 @@ function couponsHTML(){
     const when=`<span class="small ${stale?'cpn-stale':'muted'}">${ago<=0?t('cpCheckedToday'):t('cpChecked',{d:ck.slice(5).replace('-','/'),n:ago})}</span>`;
     const recheck=stale?`<span class="small cpn-stale">${t('cpStale')}</span><button class="chip-btn cpn-same" data-a="cpSame" data-v="${st.id}">${t('cpSame')}</button>`:'';
     return `<div class="cpn-row"><div class="cpn-meta"><span class="row"><b>${esc(sname(st))}</b>${inPlan.has(st.id)?`<span class="pill accent">${t('cpInPlan')}</span>`:''}</span>
-      <span class="small num">${tiers}</span>${extra?`<span class="small muted">${extra}</span>`:''}${when}${recheck}</div>
+      <span class="small num">${tiers}</span>${extra?`<span class="small muted">${extra}</span>`:''}${when}${recheck}${cpokHTML(st.id)}</div>
       <div class="cpn-acts"><a class="cpn-open" href="${cpSrc(c)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(sname(st)+' '+t('cpOpen'))}">${t('cpOpen')}</a>
       <button class="chip-btn" data-a="calc" data-v="${st.id}" aria-label="${esc(sname(st)+' '+t('calcBtn'))}">${t('calcBtn')}</button></div></div>`;}).join('');
   const lost=CHAINS.filter(cpLost).map(st=>t('cpLostOne',{s:sname(st),d:dotDate(st.cp.until)})).join(', ');
@@ -935,6 +942,7 @@ function openCalc(stId,g0){
     <div class="ck-store"><b>${esc(sname(st))}</b> <span lang="ja">${esc(st.ja)}</span></div>
     <label class="calc-label" for="calcIn">${t('calcLabel')}</label>
     <input id="calcIn" class="calc-in num" type="number" inputmode="numeric" min="0" step="1" value="${g||''}" placeholder="12000">
+    ${c&&cpokBad(st.id)?`<span class="calc-warn">${t('okWarn')}</span>`:''}
     <div id="calcOut" class="calc-out" aria-live="polite">${calcHTML(st,g)}</div>
     ${c?`<a class="btn ck-open" href="${cpSrc(c)}" target="_blank" rel="noopener noreferrer">${t('cpOpen')}</a>`:''}
     <span class="calc-note">${t('calcNote')}</span>
@@ -965,6 +973,7 @@ function viewList(){
         ${g.cpn?`<span class="pill accent">${t('couponApplied',{c:cpnIn.toLocaleString('ja-JP')})}</span>`:''}
         ${(()=>{const n=cpNext(g.st,g.gross);return n&&n.need<=CP_HINT?`<span class="small muted">${t('couponNext',{need:Math.ceil(n.need).toLocaleString('ja-JP'),p:n.p})}</span>`:'';})()}
         ${cpLive(g.st)?cpLink(cpLive(g.st),t('couponTerms')):''}
+        ${cpLive(g.st)&&cpokBad(g.st.id)?`<span class="small cpn-stale">${t('okWarn')}</span>`:''}
         ${cpLost(g.st)?`<span class="small cpn-lost">${t('cpLostStop',{d:dotDate(g.st.cp.until)})}</span>`:''}</div>
       ${fillHTML(g,plan.total)}
       <div class="row">${g.cpn||g.elig?`<button class="btn ghost ck-btn" data-a="checkout" data-v="${g.st.id}">${t('ckBtn')}</button>`:''}<button class="chip-btn calc-btn" data-a="calc" data-v="${g.st.id}|${Math.round(g.gross)}">${t('calcBtn')}</button></div>
@@ -1018,6 +1027,15 @@ function rcptVerdict(x){
   if(!(x.act>0)||!x.exp)return null;if(!x.cpn)return 'plain';
   const tol=Math.max(RCPT_MIN,x.exp*RCPT_TOL),dOk=Math.abs(x.act-x.exp),dMiss=Math.abs(x.act-(x.exp+x.cpn));
   return dMiss<dOk&&dMiss<=tol?'miss':dOk<=tol?'ok':'far';
+}
+// Did the coupon work at the register? An explicit answer wins; otherwise a receipt check that clearly says so.
+const cpChain=id=>typeof id==='string'?CHAINS.find(c=>c.id===id&&c.cp)||null:null;
+function cpVote(x){if(!x||!x.cpn||x.ex||!cpChain(x.st))return null;if(x.vote==='ok'||x.vote==='no')return x.vote;
+  const v=rcptVerdict(x);return v==='ok'?'ok':v==='miss'?'no':null;}
+function voteHTML(x,i){
+  if(!x.cpn||x.ex||!cpChain(x.st))return '';const v=cpVote(x);
+  const b=(k,l)=>`<button class="chip-btn vote-${k}" data-a="vote" data-v="${i}|${k}" aria-pressed="${v===k}">${t(l)}</button>`;
+  return `<div class="vote row small"><span class="muted">${t('voteQ')}</span>${b('ok','voteOk')}${b('no','voteNo')}</div>`;
 }
 const cpnKept=x=>rcptVerdict(x)==='miss'?0:(x.cpn||0);
 function rcptHTML(x,i){
@@ -1189,7 +1207,7 @@ function viewTrack(){
     ${KR?lim(t('perfume'),perf<=100,perf+'ml',t('perfKR')):''}</div>`;
   const hasEx=S.purchases.some(x=>x.ex);
   const list=S.purchases.length?S.purchases.map((x,i)=>`<div class="li"><div><div class="rank-name">${esc(typeof x.n==='object'?(x.n[S.lang]||x.n.ko):x.n)}</div>
-     <div class="row small muted"><span>${t(x.type)}${x.vol?` · ${x.vol}${x.type==='tobacco'?t('sticks'):'ml'}`:''}</span>${x.ex?`<span class="pill warn">${t('example')}</span>`:''}${cpnKept(x)?`<span class="pill accent">${t('couponApplied',{c:x.cpn.toLocaleString('ja-JP')})}</span>`:''}</div>${rcptHTML(x,i)}</div>
+     <div class="row small muted"><span>${t(x.type)}${x.vol?` · ${x.vol}${x.type==='tobacco'?t('sticks'):'ml'}`:''}</span>${x.ex?`<span class="pill warn">${t('example')}</span>`:''}${cpnKept(x)?`<span class="pill accent">${t('couponApplied',{c:x.cpn.toLocaleString('ja-JP')})}</span>`:''}</div>${rcptHTML(x,i)}${voteHTML(x,i)}</div>
      <div class="row"><span class="price">${yen(x.yen)}</span><button class="del" data-a="delp" data-v="${i}" aria-label="${S.lang==='ko'?'삭제':'刪除'}">✕</button></div></div>`).join(''):`<div class="empty">${t('noPurch')}</div>`;
   return `<div><h2>${t('trackTitle')}</h2><span class="small muted">${KR?t('trackKR'):t('trackTW')}</span></div>
    <div class="card pad" style="display:flex;flex-direction:column;gap:10px">
@@ -1393,7 +1411,7 @@ function shareReport(k,entry){
     const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
     const uid=user?await user.id():null;
     if(!db||!uid)return;
-    SHARE.db=db;SHARE.uid=uid;SHARE.state='loading';watchPicks(db,uid);watchSaved(db,uid);safeRender();
+    SHARE.db=db;SHARE.uid=uid;SHARE.state='loading';watchPicks(db,uid);watchSaved(db,uid);watchCpok(db,uid);safeRender();
     const timer=setTimeout(()=>{if(SHARE.state==='loading'){SHARE.state='slow';safeRender();}},10000);
     db.collection('reports').onSnapshot(snap=>{
       const own=snap.docs.find(d=>d.id===uid);
@@ -1465,6 +1483,40 @@ function watchSaved(db,uid){
   },()=>{clearTimeout(timer);SAVED.state='slow';if(S.tab==='track')safeRender();});
 }
 
+// cpok/<viewerId> = {items:[{st,d,ok}]} — whether a chain's coupon worked at the register on a day. No amounts, no names.
+const CPOK_MAX=50,CPOK_DAYS=7,CPOK_WARN=2;
+const CPOK={state:'off',others:[],last:null,chain:Promise.resolve()};
+const cpokValid=x=>x&&cpChain(x.st)&&isDay(x.d)&&typeof x.ok==='boolean';
+function myVotes(){return S.purchases.map(x=>{const v=cpVote(x);return v?{st:x.st,d:isDay(x.vd)?x.vd:today(),ok:v==='ok'}:null;}).filter(Boolean).slice(-CPOK_MAX);}
+function syncCpok(){
+  if(!SHARE.db||!SHARE.uid||SHARE.state==='ro'||CPOK.state==='off'||CPOK.state==='loading')return;
+  const items=myVotes(),key=JSON.stringify(items);if(key===CPOK.last)return;CPOK.last=key;
+  const ref=SHARE.db.doc('cpok/'+SHARE.uid);
+  CPOK.chain=CPOK.chain.then(()=>items.length?ref.set({items,v:1}):ref.delete()).catch(()=>{CPOK.last=null;});
+}
+function watchCpok(db,uid){
+  CPOK.state='loading';
+  db.collection('cpok').onSnapshot(snap=>{
+    if(CPOK.last===null&&!snap.metadata.fromCache){const own=snap.docs.find(d=>d.id===uid),b=own&&own.data();
+      CPOK.last=JSON.stringify(b&&Array.isArray(b.items)?b.items:[]);}
+    CPOK.others=snap.docs.filter(d=>d.id!==uid).map(d=>{const b=d.data();return b&&Array.isArray(b.items)?b.items.slice(0,CPOK_MAX).filter(cpokValid):[];});
+    if(!snap.metadata.fromCache)CPOK.state='live';
+    safeRender();
+  },()=>{CPOK.state='slow';});
+}
+// People whose latest answer for this chain in the last week was "worked" or "did not work".
+function cpokStats(stId){
+  if(CPOK.state!=='live')return null;
+  const from=new Date(Date.parse(today())-(CPOK_DAYS-1)*864e5).toLocaleDateString('sv-SE'),r={ok:0,no:0};
+  [...CPOK.others,myVotes()].forEach(items=>{const last=items.filter(x=>x.st===stId&&x.d>=from&&x.d<=today()).sort((a,b)=>a.d<b.d?-1:1).pop();
+    if(last)r[last.ok?'ok':'no']++;});
+  return r.ok+r.no?r:null;
+}
+const cpokBad=stId=>{const r=cpokStats(stId);return!!r&&r.no>=CPOK_WARN&&r.no>=r.ok;};
+function cpokHTML(stId){const r=cpokStats(stId);if(!r)return '';
+  const parts=[r.ok?t('okYes',{n:r.ok}):'',r.no?t('okNo',{n:r.no}):''].filter(Boolean).join(' · ');
+  return `<span class="small muted">${t('ok7')} · ${parts}</span>${cpokBad(stId)?`<span class="small cpn-stale">${t('okWarn')}</span>`:''}`;}
+
 /* ---------- render + events ---------- */
 /* Required credit for the Yahoo! JAPAN Web API (format A). Do not restyle. */
 const CREDIT='<footer class="credit"><!-- Begin Yahoo! JAPAN Web Services Attribution Snippet --><a href="https://developer.yahoo.co.jp/sitemap/" target="_blank" rel="noopener">Webサービス by Yahoo! JAPAN</a><!-- End Yahoo! JAPAN Web Services Attribution Snippet --></footer>';
@@ -1472,7 +1524,7 @@ function render(){
   renderTop();renderTabs();
   const v=document.getElementById('view');
   v.innerHTML=(S.tab==='home'?viewHome():S.tab==='compare'?viewCompare():S.tab==='list'?viewList():viewTrack())+CREDIT;
-  save();syncSaved();
+  save();syncSaved();syncCpok();
 }
 let toastT;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2200);}
 const A={
@@ -1516,6 +1568,8 @@ const A={
  nStock:v=>{if(SN){SN.stock=v;document.querySelectorAll('[data-a="nStock"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}},
  submitRep:()=>submitRep(),
  checkout:v=>openCheckout(v),
+ vote:v=>{const[i,k]=String(v).split('|');const x=S.purchases[+i];if(!x||(k!=='ok'&&k!=='no'))return;
+   if(x.vote===k)delete x.vote;else x.vote=k;x.vd=today();const y=window.scrollY;render();window.scrollTo(0,y);},
  calc:v=>{const[id,g]=String(v).split('|');openCalc(id,g);},
  recap:()=>openRecap(),
  recapShare:()=>shareRecap(),
@@ -1568,7 +1622,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('submit',e=>{
   if(e.target.classList.contains('rcpt')){e.preventDefault();const x=S.purchases[+e.target.dataset.i];
     const a=parseInt(e.target.querySelector('input').value,10);if(!x||!(a>0))return;
-    if(x.yen0==null)x.yen0=x.yen;x.act=a;x.yen=a-(x.ref>0&&x.exp?Math.round(a*x.ref/x.exp):0);
+    if(x.yen0==null)x.yen0=x.yen;x.act=a;x.vd=today();x.yen=a-(x.ref>0&&x.exp?Math.round(a*x.ref/x.exp):0);
     const y=window.scrollY;render();window.scrollTo(0,y);return;}
   if(e.target.id!=='addForm')return;e.preventDefault();
   const n=document.getElementById('fName').value.trim(),y=parseInt(document.getElementById('fYen').value,10),ty=document.getElementById('fType').value,vol=parseInt(document.getElementById('fVol').value,10)||0;
