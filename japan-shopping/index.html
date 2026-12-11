@@ -155,6 +155,8 @@ h3{font-size:15px;margin:0}
 .pick[aria-checked="true"] .box{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .pick[aria-checked="true"] .pick-name{text-decoration:line-through;color:var(--muted)}
 .pick[aria-checked="true"] .num{opacity:.6}
+.recap{display:flex;flex-direction:column;gap:12px}
+.recap-img{width:100%;height:auto;border-radius:3px;box-shadow:0 0 0 1px var(--line)}
 .prep{display:flex;flex-direction:column;gap:10px}
 .prep-row{display:flex;align-items:center;gap:10px}
 .prep-row .pick{grid-template-columns:28px 1fr;margin:0;flex:1;min-width:0}
@@ -279,6 +281,7 @@ ko:{app:'일본 쇼핑 비서',sub:'쿠폰과 면세를 챙겨서 사는 일본 
  twOver:'초과분은 품목별 세율로 공항에서 과세돼요. 금액이 크면 자진신고하세요.',
  tipKR:'출국 전 국내 면세점에서 산 물건도 합산돼요. 직접 추가해 두세요.',
  addItem:'구매 직접 추가',name:'물건 이름',yen:'가격 (엔)',type:'종류',amount:'용량/수량',ml:'ml',sticks:'개비',add:'추가',
+ rcBtn:'결산 카드 만들기',rcTag:'일본 여행 쿠폰 결산',rcSaved:'쿠폰으로 아낀 돈',rcStores:'쿠폰 쓴 매장',rcStoresN:'{n}곳',rcRank:'쿠폰 고수 순위',rcShare:'저장·공유',rcHint:'이름과 산 물건은 들어가지 않아요. 이미지를 길게 눌러 저장할 수도 있어요.',rcFile:'쿠폰결산',rcSavedOk:'이미지를 저장했어요',rcFail:'이미지를 만들지 못했어요',
  prepHead:'쿠폰 준비',prepCount:'{n}/{m}',prepDone:'쿠폰 준비 끝',prepDesc:'출발 전에 하나씩 눌러 체크하세요. 이 기기에 저장돼요.',prepCp:'{s} 쿠폰 페이지 미리 열어 보기',prepShot:'스크린샷은 안 돼요. 계산대에서 페이지를 직접 열어 보여 주세요',prepPass:'여권 챙기기',prepPassSub:'면세는 여권 실물이 필요해요',prepParty:'일행과 한 번에 낼지 정하기',prepPartySub:'한 번에 내면 쿠폰 단계가 오를 수 있어요. 면세 한도는 결제한 사람 기준이에요',
  stHead:'쿠폰 도장 수첩',stCount:'도장 {n}/{m}',stAll:'도장 다 모았어요',stDesc:'쿠폰을 쓰고 구매 완료를 누르면 그 체인에 도장이 찍혀요.',stFrom:'{y}부터 {p}%',stEnded:'쿠폰 끝남',stGot:'도장 찍음',stNot:'아직',
  example:'예시',clearEx:'예시 지우기',purchases:'구매 기록',cpSaved:'이번 여행에서 쿠폰으로 아낀 돈',cpSavedN:'쿠폰 쓴 매장 {n}곳',cpSavedNone:'아직 쿠폰으로 아낀 돈이 없어요. 장바구니에서 구매 완료를 누르면 쿠폰 할인이 여기에 쌓여요.',noPurch:'기록된 구매가 없어요.',srHead:'쿠폰 고수 순위',srMine:'{n}명 중 {r}위',srTop:'상위 {p}%',srNext:'{y} 더 아끼면 {r}위',srFirst:'지금 1위예요',srPlace:'{r}위',srMe:'나',srNoMine:'구매 완료로 쿠폰 할인이 기록되면 순위에 들어가요.',srHidden:'내 기록은 순위에 올리지 않고 있어요.',srNone:'아직 순위에 오른 사람이 없어요.',srFew:'아직 참여자가 적어서 순위가 자주 바뀌어요.',srToggle:'내 기록을 순위에 올리기 (아낀 금액과 매장 수만, 이름 없이)',srOff:'Claude 아티팩트로 열면 다른 여행자와 쿠폰으로 아낀 돈을 비교해요.',srLoading:'순위를 불러오는 중이에요',srSlow:'순위를 불러오지 못했어요. 잠시 뒤에 다시 열어 보세요.',rcptLabel:'영수증으로 쿠폰 확인',rcptPh:'영수증 합계 (엔)',rcptBtn:'확인',rcptPaid:'영수증 {y}',rcptOk:'쿠폰 적용 금액과 비슷해요',rcptMiss:'쿠폰이 빠진 금액에 더 가까워요 ({c} 차이)',rcptFar:'예상 금액({e})과 {d} 달라요. 영수증에 「クーポン」이나 「値引」 줄이 있는지 보세요.',rcptEdit:'고치기',rcptHint:'참고가로 계산한 예상 금액과 비교해요',rcptMeanMiss:'쿠폰이 적용 안 된 것 같아요',rcptMeanRedo:'취소하고 다시 계산할 수 있나요?',rcptExp:'쿠폰 적용 예상',rcptSteps:'영수증과 쿠폰 화면을 함께 보여 주세요|계산한 그 매장에서 바로 물어보세요. 다시 계산이 안 될 수도 있어요',
@@ -322,6 +325,7 @@ zh:{app:'日本購物小幫手',sub:'優惠券、退稅一次搞定的日本購�
  twOver:'超過部分會在機場依品項稅率課稅，金額大時請主動申報。',
  tipKR:'出國前在韓國免稅店買的也要合計，請自行加入。',
  addItem:'手動新增購買',name:'物品名稱',yen:'價格（日圓）',type:'種類',amount:'容量/數量',ml:'ml',sticks:'支',add:'新增',
+ rcBtn:'製作結算卡',rcTag:'日本旅行優惠券結算',rcSaved:'用優惠券省下的錢',rcStores:'用了優惠券的店',rcStoresN:'{n} 家',rcRank:'優惠券達人排行',rcShare:'儲存・分享',rcHint:'不含姓名和買的東西。也可以長按圖片儲存。',rcFile:'優惠券結算',rcSavedOk:'已儲存圖片',rcFail:'無法製作圖片',
  prepHead:'優惠券準備',prepCount:'{n}/{m}',prepDone:'優惠券準備完成',prepDesc:'出發前逐項點選打勾，會存在這台裝置。',prepCp:'先打開{s}優惠券頁面看看',prepShot:'不接受截圖，結帳時請直接打開頁面出示',prepPass:'帶護照',prepPassSub:'免稅需要護照正本',prepParty:'決定是否和同行者一起結帳',prepPartySub:'一起結帳可能升到更高的優惠券級距。免稅額以結帳的人計算',
  stHead:'優惠券集章冊',stCount:'集章 {n}/{m}',stAll:'全部集滿了',stDesc:'使用優惠券並按下「購買完成」，該連鎖店就會蓋章。',stFrom:'滿{y}享{p}%',stEnded:'優惠券已結束',stGot:'已蓋章',stNot:'尚未',
  example:'範例',clearEx:'清除範例',purchases:'購買紀錄',cpSaved:'這趟旅行用優惠券省下的錢',cpSavedN:'用了優惠券的店 {n} 家',cpSavedNone:'還沒有用優惠券省下的錢。在購物車按下已購買後，優惠券折扣會累積在這裡。',noPurch:'還沒有購買紀錄。',srHead:'優惠券達人排行',srMine:'{n} 人中第 {r} 名',srTop:'前 {p}%',srNext:'再省 {y} 就是第 {r} 名',srFirst:'目前第 1 名',srPlace:'第 {r} 名',srMe:'我',srNoMine:'按下已購買並記錄優惠券折扣後就會加入排行。',srHidden:'你的紀錄目前沒有放進排行。',srNone:'還沒有人進入排行。',srFew:'參與的人還不多，排行可能常常變動。',srToggle:'把我的紀錄放進排行（只有省下的金額和店家數，不含姓名）',srOff:'用 Claude Artifact 開啟時，可以和其他旅客比較用優惠券省下的錢。',srLoading:'正在載入排行',srSlow:'無法載入排行，請稍後再開一次。',rcptLabel:'用收據確認優惠券',rcptPh:'收據合計（日圓）',rcptBtn:'確認',rcptPaid:'收據 {y}',rcptOk:'和套用優惠券的金額相近',rcptMiss:'比較接近沒套用優惠券的金額（差 {c}）',rcptFar:'和預估 {e} 差 {d}。請看收據上有沒有「クーポン」或「値引」這一行。',rcptEdit:'修改',rcptHint:'和用參考價算出的預估金額比較',rcptMeanMiss:'優惠券好像沒有套用',rcptMeanRedo:'可以取消後重新結帳嗎？',rcptExp:'套用優惠券的預估',rcptSteps:'請一起出示收據和優惠券畫面|請在結帳的那家店馬上詢問，也可能無法重新結帳',
@@ -992,12 +996,17 @@ function openRcptStaff(i){
 function mySaved(){const used=S.purchases.filter(x=>cpnKept(x)>0);return{yen:used.reduce((n,x)=>n+cpnKept(x),0),n:used.length};}
 // Coupon savings ranking: everyone's recorded coupon total, no names. Mine comes from this device so it updates at once.
 const SR_TOP=3,SR_FEW=5,SR_PCT_MAX=50;
+function srList(){const me=mySaved(),on=S.srOn!==false&&me.yen>0;
+  const all=[...SAVED.others,...(on?[{yen:me.yen,me:true}]:[])].sort((a,b)=>b.yen-a.yen||(a.me?0:1)-(b.me?0:1));
+  return{me,on,all};}
+// My place in the ranking, or null when the ranking is off, still loading, or my record is not in it.
+function srMyPlace(){if(SAVED.state==='off'||SAVED.state==='loading')return null;
+  const{me,on,all}=srList();return on?{r:1+all.filter(x=>x.yen>me.yen).length,n:all.length}:null;}
 function srHTML(){
   const head=`<h3>${t('srHead')}</h3>`;
   if(SAVED.state==='off')return `<p class="small muted" style="margin:0">${t('srOff')}</p>`;
   if(SAVED.state==='loading')return `<div class="card pad sr">${head}<span class="small muted">${t('srLoading')}</span></div>`;
-  const me=mySaved(),on=S.srOn!==false&&me.yen>0;
-  const all=[...SAVED.others,...(on?[{yen:me.yen,me:true}]:[])].sort((a,b)=>b.yen-a.yen||(a.me?0:1)-(b.me?0:1));
+  const {me,on,all}=srList();
   const toggle=`<label class="sr-toggle small"><input type="checkbox" data-a="srToggle" ${S.srOn!==false?'checked':''}> ${t('srToggle')}</label>`;
   if(SAVED.state==='slow'&&!all.length)return `<div class="card pad sr">${head}<span class="small muted">${t('srSlow')}</span>${toggle}</div>`;
   const placeOf=y=>1+all.filter(x=>x.yen>y).length;
@@ -1015,10 +1024,12 @@ function srHTML(){
 // Coupon stamp book: one stamp per chain where a recorded purchase kept its coupon discount.
 // Only chains that publish a tourist coupon get a cell; the empty cells show the coupon's first step.
 const STAMP_MARK='得';
+function stampGot(){const got=Object.create(null);
+  S.purchases.forEach(x=>{const k=cpnKept(x);if(k>0&&typeof x.st==='string')got[x.st]=(got[x.st]||0)+k;});
+  return got;}
 function stampHTML(){
   const chains=CHAINS.filter(c=>c.cp);if(!chains.length)return'';
-  const got=Object.create(null);
-  S.purchases.forEach(x=>{const k=cpnKept(x);if(k>0&&typeof x.st==='string')got[x.st]=(got[x.st]||0)+k;});
+  const got=stampGot();
   const n=chains.filter(c=>got[c.id]).length;
   const hint=c=>{const live=cpLive({...c,sid:''});if(!live)return t('stEnded');
     const [min,p]=live.tiers[0];return t('stFrom',{y:yen(Math.max(min,live.after||0)),p});};
@@ -1039,6 +1050,64 @@ function savedHTML(){
   return `<div class="card pad saved"><span class="small muted">${t('cpSaved')}</span>
     <div class="row" style="align-items:baseline"><span class="big">${yen(sum)}</span><span class="muted num">${homeAmt(sum)}</span></div>
     <span class="small muted">${t('cpSavedN',{n:used.length})}</span></div>`;
+}
+// Trip-end recap card: coupon savings, stamp book and ranking drawn on a canvas so it can be saved or shared as one image.
+// Always drawn in the light palette, with no names or products, only amounts, stamps and place.
+const RC_W=1080,RC_H=1350,RC={bg:'#F6F3ED',ink:'#1E1C19',muted:'#6E685F',line:'#E3DDD2',accent:'#C2382C'};
+const RC_SANS='"Noto Sans KR","Noto Sans JP","PingFang TC",sans-serif',RC_SERIF='"Noto Serif KR","Noto Serif JP","Songti TC",serif';
+async function recapCanvas(){
+  await Promise.all([`600 100px ${RC_SERIF}`,`500 40px ${RC_SERIF}`,`400 30px ${RC_SANS}`,`700 30px ${RC_SANS}`].map(f=>document.fonts.load(f).catch(()=>null)));
+  const cv=document.createElement('canvas');cv.width=RC_W;cv.height=RC_H;const x=cv.getContext('2d');
+  const text=(s,px,py,font,color,align='center')=>{x.font=font;x.fillStyle=color;x.textAlign=align;x.fillText(s,px,py);};
+  const rule=y=>{x.strokeStyle=RC.line;x.lineWidth=2;x.beginPath();x.moveTo(110,y);x.lineTo(RC_W-110,y);x.stroke();};
+  x.fillStyle=RC.bg;x.fillRect(0,0,RC_W,RC_H);
+  x.strokeStyle=RC.line;x.lineWidth=2;x.strokeRect(40,40,RC_W-80,RC_H-80);
+  const me=mySaved(),day=(tripFrom()||today()).slice(0,7).replace('-','.');
+  text(`${t('rcTag')} · ${day}`,RC_W/2,170,`400 32px ${RC_SANS}`,RC.muted);
+  text(t('rcSaved'),RC_W/2,280,`500 50px ${RC_SERIF}`,RC.ink);
+  text(yen(me.yen),RC_W/2,450,`600 150px ${RC_SERIF}`,RC.accent);
+  text(homeAmt(me.yen),RC_W/2,530,`400 38px ${RC_SANS}`,RC.muted);
+  rule(600);
+  const chains=CHAINS.filter(c=>c.cp),got=stampGot(),cw=(RC_W-160)/chains.length;
+  chains.forEach((c,i)=>{const cx=80+cw*(i+.5),cy=730,g=got[c.id];
+    x.save();x.translate(cx,cy);
+    if(g){x.rotate(-8*Math.PI/180);x.strokeStyle=RC.accent;x.lineWidth=5;x.beginPath();x.arc(0,0,66,0,7);x.stroke();
+      x.lineWidth=2;x.beginPath();x.arc(0,0,56,0,7);x.stroke();text(STAMP_MARK,0,22,`600 64px ${RC_SERIF}`,RC.accent);}
+    else{x.setLineDash([8,8]);x.strokeStyle=RC.muted;x.lineWidth=2;x.beginPath();x.arc(0,0,66,0,7);x.stroke();}
+    x.restore();
+    x.font=`700 26px ${RC_SANS}`;const nm=sname(c),fit=x.measureText(nm).width>cw-12?`700 21px ${RC_SANS}`:`700 26px ${RC_SANS}`;
+    text(nm,cx,850,fit,RC.ink);
+    text(g?'-'+yen(g):'—',cx,892,`400 26px ${RC_SANS}`,g?RC.accent:RC.muted);});
+  rule(960);
+  const place=srMyPlace(),cols=[[t('rcStores'),t('rcStoresN',{n:me.n})],...(place?[[t('rcRank'),t('srMine',{n:place.n,r:place.r})]]:[])];
+  cols.forEach(([k,v],i)=>{const cx=cols.length===1?RC_W/2:RC_W/4*(1+2*i);
+    text(k,cx,1050,`400 30px ${RC_SANS}`,RC.muted);text(v,cx,1125,`600 56px ${RC_SERIF}`,RC.ink);});
+  x.fillStyle=RC.accent;x.fillRect(RC_W/2-14,1205,28,28);
+  text(t('app'),RC_W/2,1275,`500 32px ${RC_SERIF}`,RC.ink);
+  return cv;
+}
+let recapBlob=null;
+async function openRecap(){
+  let cv;try{cv=await recapCanvas();}catch(e){toast(t('rcFail'));return;}
+  recapBlob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  const sh=document.getElementById('sheet');
+  sh.innerHTML=`<div class="staff ck recap" role="dialog" aria-modal="true" aria-label="${esc(t('rcBtn'))}">
+    <img class="recap-img" src="${cv.toDataURL('image/png')}" alt="${esc(t('rcSaved')+' '+yen(mySaved().yen))}">
+    <span class="small muted">${t('rcHint')}</span>
+    <button class="btn" data-a="recapShare">${t('rcShare')}</button>
+    <button class="chip-btn ck-close" data-a="closeSheet">${t('close')}</button></div>`;
+  sh.hidden=false;sh.querySelector('.ck-close').focus({preventScroll:true});
+}
+async function shareRecap(){
+  if(!recapBlob){toast(t('rcFail'));return;}
+  const name=`${t('rcFile')}-${today()}.png`,file=new File([recapBlob],name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  // Inside a Claude artifact a plain download link does nothing; the downloads capability asks the viewer instead.
+  const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+  if(dl){try{await dl.save({filename:name,data:recapBlob});toast(t('rcSavedOk'));}catch(e){if(!e||e.code!=='declined')toast(t('rcFail'));}return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(recapBlob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(t('rcSavedOk'));
 }
 function viewTrack(){
   const KR=S.home==='KR';let gen=0,alcMl=0,alcN=0,alcYen=0,tob=0,perf=0;
@@ -1078,6 +1147,7 @@ function viewTrack(){
    ${savedHTML()}
    ${stampHTML()}
    ${srHTML()}
+   ${mySaved().yen>0?`<button class="btn ghost" data-a="recap">${t('rcBtn')}</button>`:''}
    ${taxBox}${limits}
    ${KR?`<p class="small muted" style="margin:0">${t('tipKR')}</p>`:''}
    <div class="card"><div class="pad between" style="border-bottom:1px solid var(--line)"><h3>${t('purchases')}</h3>${hasEx?`<button class="chip-btn" data-a="clearex">${t('clearEx')}</button>`:''}</div>${list}</div>
@@ -1392,6 +1462,8 @@ const A={
  nStock:v=>{if(SN){SN.stock=v;document.querySelectorAll('[data-a="nStock"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));}},
  submitRep:()=>submitRep(),
  checkout:v=>openCheckout(v),
+ recap:()=>openRecap(),
+ recapShare:()=>shareRecap(),
  closeSheet:()=>{document.getElementById('sheet').hidden=true;render();},
  // Full-screen Japanese card a traveler can hold up to store staff. The top buttons switch the question; a tap anywhere else closes it.
  staff:v=>{const [id,n0]=String(v).split('|');const p=P[id];if(!p)return;const n=Math.min(2,Math.max(0,+n0||0));
