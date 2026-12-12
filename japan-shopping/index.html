@@ -207,6 +207,20 @@ h3{font-size:15px;margin:0}
 .saved{display:flex;flex-direction:column;gap:6px;box-shadow:inset 3px 0 0 var(--accent),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
 .saved .big{color:var(--accent-text)}
 .saved-none{margin:0}
+.goal{display:flex;flex-direction:column;gap:10px}
+.goal .big{color:var(--accent-text)}
+.goal .bar{height:10px}
+.goal .bar i{background:var(--accent)}
+.goal-picks{display:flex;flex-wrap:wrap;gap:8px}
+.goal-own{display:flex;gap:8px;align-items:center}
+.goal-own input{flex:1 1 auto;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:10px 12px;font:inherit}
+.goal-own .btn{flex:none;width:auto}
+.goal-seals{display:flex;gap:18px}
+.goal-seal{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.goal-seal .stamp-seal{width:40px;height:40px;margin:0}
+.goal-seal .stamp-seal span{font-size:18px}
+.goal-seal.on{color:var(--accent-text);font-weight:700}
+.goal-seal.on .stamp-seal{border:2px solid var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);transform:rotate(-8deg);box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px var(--accent)}
 .sr{display:flex;flex-direction:column;gap:8px}
 .sr-top{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
 .sr-top li{padding:6px 0;border-top:1px solid var(--line)}
@@ -303,6 +317,7 @@ ko:{app:'일본 쇼핑 비서',sub:'쿠폰과 면세를 챙겨서 사는 일본 
  addItem:'구매 직접 추가',name:'물건 이름',yen:'가격 (엔)',type:'종류',amount:'용량/수량',ml:'ml',sticks:'개비',add:'추가',
  voteQ:'쿠폰 됐어요?',voteOk:'됐어요',voteNo:'안 됐어요',ok7:'최근 7일',okYes:'{n}명 됐어요',okNo:'{n}명 안 됐어요',okWarn:'요즘 안 된다는 제보가 있어요. 쿠폰 열기로 조건을 확인하세요',
  calcBtn:'금액 넣어 보기',calcLabel:'바구니 합계 (세금 포함, 엔)',calcNow:'쿠폰 {p}%',calcCut:'−{y}',calcTfOk:'면세 돼요',calcTfNo:'면세 안 돼요',calcPay:'예상 결제',calcNext:'{y} 더 담으면 쿠폰 {p}%',calcTf:'{y} 더 담으면 면세 (세금 약 10% 환급)',calcGain:'실제로는 {y} 이득이에요',calcCost:'그래도 결제는 {y} 늘어요. 필요한 물건일 때만 담으세요',calcStay:'지금 금액으로 사는 게 나아요',calcParty:'{n}명 합치면 {g} → 쿠폰 {p}%',calcNote:'매장 가격표의 세금 포함 금액을 더해서 넣어요. 면세는 세금 10% 기준 어림이에요.',calcEmpty:'금액을 넣으면 쿠폰과 면세를 바로 계산해요.',
+ goalHead:'쿠폰 절약 목표',goalDesc:'이번 여행에서 쿠폰으로 얼마를 아낄지 정해 보세요. 구매 완료로 기록된 쿠폰 할인이 게이지를 채워요.',goalOwn:'직접 적기 (엔)',goalSet:'정하기',goalChange:'바꾸기',goalCancel:'그대로 두기',goalOff:'목표 지우기',goalLeft:'{y} 남았어요',goalHalf:'반 왔어요',goalAll:'목표 달성',goalAhead:'지금 장보기 목록대로 사면 {y} 더 채워져요',goalAheadDone:'지금 장보기 목록대로 사면 목표를 채워요 ({y})',goalNoList:'장보기 목록에 물건을 담으면 얼마나 더 채울 수 있는지 알려 드려요',goalHitHalf:'쿠폰 절약 목표의 절반을 채웠어요',goalHitAll:'쿠폰 절약 목표를 달성했어요',goalRc:'목표 {g} 중 {y} 달성',goalBad:'금액을 1엔 이상으로 적어 주세요',
  rcBtn:'결산 카드 만들기',rcTag:'일본 여행 쿠폰 결산',rcSaved:'쿠폰으로 아낀 돈',rcStores:'쿠폰 쓴 매장',rcStoresN:'{n}곳',rcRank:'쿠폰 고수 순위',rcShare:'저장·공유',rcHint:'이름과 산 물건은 들어가지 않아요. 이미지를 길게 눌러 저장할 수도 있어요.',rcFile:'쿠폰결산',rcSavedOk:'이미지를 저장했어요',rcFail:'이미지를 만들지 못했어요',
  prepHead:'쿠폰 준비',prepCount:'{n}/{m}',prepDone:'쿠폰 준비 끝',prepDesc:'출발 전에 하나씩 눌러 체크하세요. 이 기기에 저장돼요.',prepCp:'{s} 쿠폰 페이지 미리 열어 보기',prepShot:'스크린샷은 안 돼요. 계산대에서 페이지를 직접 열어 보여 주세요',prepPass:'여권 챙기기',prepPassSub:'면세는 여권 실물이 필요해요',prepParty:'일행과 한 번에 낼지 정하기',prepPartySub:'한 번에 내면 쿠폰 단계가 오를 수 있어요. 면세 한도는 결제한 사람 기준이에요',
  stHead:'쿠폰 도장 수첩',stCount:'도장 {n}/{m}',stAll:'도장 다 모았어요',stDesc:'쿠폰을 쓰고 구매 완료를 누르면 그 체인에 도장이 찍혀요.',stFrom:'{y}부터 {p}%',stEnded:'쿠폰 끝남',stGot:'도장 찍음',stNot:'아직',
@@ -349,6 +364,7 @@ zh:{app:'日本購物小幫手',sub:'優惠券、退稅一次搞定的日本購�
  addItem:'手動新增購買',name:'物品名稱',yen:'價格（日圓）',type:'種類',amount:'容量/數量',ml:'ml',sticks:'支',add:'新增',
  voteQ:'優惠券有成功嗎？',voteOk:'成功了',voteNo:'沒成功',ok7:'最近 7 天',okYes:'{n} 人成功',okNo:'{n} 人沒成功',okWarn:'最近有人回報無法使用，請按「打開優惠券」確認條件',
  calcBtn:'輸入金額試算',calcLabel:'購物籃合計（含稅，日圓）',calcNow:'優惠券 {p}%',calcCut:'−{y}',calcTfOk:'可以免稅',calcTfNo:'無法免稅',calcPay:'預估付款',calcNext:'再放 {y} 可用優惠券 {p}%',calcTf:'再放 {y} 可以免稅（約退 10% 稅）',calcGain:'實際上反而省 {y}',calcCost:'但付款會多 {y}，需要的東西再加就好',calcStay:'用現在的金額買比較划算',calcParty:'{n} 人合併 {g} → 優惠券 {p}%',calcNote:'把店內價格標籤的含稅金額加總後輸入。免稅以 10% 稅率估算。',calcEmpty:'輸入金額就會馬上計算優惠券和免稅。',
+ goalHead:'優惠券省錢目標',goalDesc:'設定這趟旅行想用優惠券省下多少。按下已購買後記錄的優惠券折扣會填滿量表。',goalOwn:'自己輸入（日圓）',goalSet:'設定',goalChange:'修改',goalCancel:'維持原樣',goalOff:'清除目標',goalLeft:'還差 {y}',goalHalf:'過半了',goalAll:'達成目標',goalAhead:'照目前的購物清單買，還能再省 {y}',goalAheadDone:'照目前的購物清單買，就能達成目標（{y}）',goalNoList:'把商品加進購物清單，就會告訴你還能再省多少',goalHitHalf:'優惠券省錢目標已達一半',goalHitAll:'優惠券省錢目標達成了',goalRc:'目標 {g}，已省 {y}',goalBad:'請輸入 1 日圓以上的金額',
  rcBtn:'製作結算卡',rcTag:'日本旅行優惠券結算',rcSaved:'用優惠券省下的錢',rcStores:'用了優惠券的店',rcStoresN:'{n} 家',rcRank:'優惠券達人排行',rcShare:'儲存・分享',rcHint:'不含姓名和買的東西。也可以長按圖片儲存。',rcFile:'優惠券結算',rcSavedOk:'已儲存圖片',rcFail:'無法製作圖片',
  prepHead:'優惠券準備',prepCount:'{n}/{m}',prepDone:'優惠券準備完成',prepDesc:'出發前逐項點選打勾，會存在這台裝置。',prepCp:'先打開{s}優惠券頁面看看',prepShot:'不接受截圖，結帳時請直接打開頁面出示',prepPass:'帶護照',prepPassSub:'免稅需要護照正本',prepParty:'決定是否和同行者一起結帳',prepPartySub:'一起結帳可能升到更高的優惠券級距。免稅額以結帳的人計算',
  stHead:'優惠券集章冊',stCount:'集章 {n}/{m}',stAll:'全部集滿了',stDesc:'使用優惠券並按下「購買完成」，該連鎖店就會蓋章。',stFrom:'滿{y}享{p}%',stEnded:'優惠券已結束',stGot:'已蓋章',stNot:'尚未',
@@ -1123,6 +1139,36 @@ function savedHTML(){
     <div class="row" style="align-items:baseline"><span class="big">${yen(sum)}</span><span class="muted num">${homeAmt(sum)}</span></div>
     <span class="small muted">${t('cpSavedN',{n:used.length})}</span></div>`;
 }
+// Coupon savings goal: a target this traveler sets on this device; recorded coupon discounts fill the gauge.
+const GOAL_PICKS=[3000,5000,10000],GOAL_MAX=1000000,GOAL_HALF=.5;
+let GOAL_EDIT=false;
+const goalLevel=(y,g)=>g>0?(y>=g?2:y>=g*GOAL_HALF?1:0):0;
+// Coupon discount the current shopping list would add, counted the same way a finished stop records it.
+const goalAhead=()=>S.list.length?computePlan().plan.groups.reduce((n,g)=>n+(g.cpn?cpnYen(g):0),0):0;
+function goalSetHTML(){
+  const picks=GOAL_PICKS.map(y=>`<button class="chip-btn num" data-a="goalSet" data-v="${y}" aria-pressed="${S.goal===y}">${yen(y)}</button>`).join('');
+  return `<div class="card pad goal"><h3>${t('goalHead')}</h3><span class="small muted">${t('goalDesc')}</span>
+    <div class="goal-picks">${picks}</div>
+    <form class="goal-own" id="goalForm"><input id="goalIn" type="number" inputmode="numeric" min="1" max="${GOAL_MAX}" placeholder="${esc(t('goalOwn'))}" aria-label="${esc(t('goalOwn'))}" ${S.goal&&!GOAL_PICKS.includes(S.goal)?`value="${S.goal}"`:''}><button class="btn" type="submit">${t('goalSet')}</button></form>
+    ${S.goal?`<div class="row"><button class="chip-btn" data-a="goalCancel">${t('goalCancel')}</button><button class="chip-btn" data-a="goalOff">${t('goalOff')}</button></div>`:''}</div>`;
+}
+function goalHTML(){
+  const g=S.goal;if(!(g>0)||GOAL_EDIT)return goalSetHTML();
+  const me=mySaved().yen,pct=Math.min(100,me/g*100),lv=goalLevel(me,g),ahead=goalAhead();
+  const seal=(on,mark,label)=>`<span class="goal-seal${on?' on':''}"><span class="stamp-seal" aria-hidden="true">${on?`<span lang="ja">${mark}</span>`:''}</span>${label}</span>`;
+  const hint=lv===2?'':!S.list.length?t('goalNoList'):ahead>0?t(me+ahead>=g?'goalAheadDone':'goalAhead',{y:yen(ahead)}):'';
+  return `<div class="card pad goal">
+    <div class="between"><h3>${t('goalHead')}</h3><button class="chip-btn" data-a="goalEdit">${t('goalChange')}</button></div>
+    <div class="row" style="align-items:baseline"><span class="big">${yen(me)}</span><span class="muted num">/ ${yen(g)}</span></div>
+    <div class="bar" role="progressbar" aria-label="${esc(t('goalHead'))}" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+    <div class="between small"><span class="muted num">${homeAmt(me)} / ${homeAmt(g)}</span>${lv<2?`<span class="num">${t('goalLeft',{y:yen(g-me)})}</span>`:''}</div>
+    <div class="goal-seals">${seal(lv>=1,'半',t('goalHalf'))}${seal(lv===2,STAMP_MARK,t('goalAll'))}</div>
+    ${hint?`<span class="small muted">${hint}</span>`:''}</div>`;
+}
+// Celebrate once when the recorded savings first cross half or all of the goal.
+function checkGoal(){const lv=goalLevel(mySaved().yen,S.goal),seen=S.goalSeen||0;
+  if(lv===seen)return;if(lv>seen)toast(t(lv===2?'goalHitAll':'goalHitHalf'));S.goalSeen=lv;}
+function setGoal(y){S.goal=y;S.goalSeen=goalLevel(mySaved().yen,y);GOAL_EDIT=false;const sy=window.scrollY;render();window.scrollTo(0,sy);}
 // Trip-end recap card: coupon savings, stamp book and ranking drawn on a canvas so it can be saved or shared as one image.
 // Always drawn in the light palette, with no names or products, only amounts, stamps and place.
 const RC_W=1080,RC_H=1350,RC={bg:'#F6F3ED',ink:'#1E1C19',muted:'#6E685F',line:'#E3DDD2',accent:'#C2382C'};
@@ -1138,7 +1184,8 @@ async function recapCanvas(){
   text(`${t('rcTag')} · ${day}`,RC_W/2,170,`400 32px ${RC_SANS}`,RC.muted);
   text(t('rcSaved'),RC_W/2,280,`500 50px ${RC_SERIF}`,RC.ink);
   text(yen(me.yen),RC_W/2,450,`600 150px ${RC_SERIF}`,RC.accent);
-  text(homeAmt(me.yen),RC_W/2,530,`400 38px ${RC_SANS}`,RC.muted);
+  text(homeAmt(me.yen),RC_W/2,S.goal>0?510:530,`400 38px ${RC_SANS}`,RC.muted);
+  if(S.goal>0)text(t('goalRc',{g:yen(S.goal),y:yen(me.yen)}),RC_W/2,570,`700 30px ${RC_SANS}`,me.yen>=S.goal?RC.accent:RC.ink);
   rule(600);
   const chains=CHAINS.filter(c=>c.cp),got=stampGot(),cw=(RC_W-160)/chains.length;
   chains.forEach((c,i)=>{const cx=80+cw*(i+.5),cy=730,g=got[c.id];
@@ -1217,6 +1264,7 @@ function viewTrack(){
      <span class="small muted">${yen(gen)}</span>
    </div>
    ${savedHTML()}
+   ${goalHTML()}
    ${stampHTML()}
    ${srHTML()}
    ${mySaved().yen>0?`<button class="btn ghost" data-a="recap">${t('rcBtn')}</button>`:''}
@@ -1524,7 +1572,7 @@ function render(){
   renderTop();renderTabs();
   const v=document.getElementById('view');
   v.innerHTML=(S.tab==='home'?viewHome():S.tab==='compare'?viewCompare():S.tab==='list'?viewList():viewTrack())+CREDIT;
-  save();syncSaved();syncCpok();
+  checkGoal();save();syncSaved();syncCpok();
 }
 let toastT;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2200);}
 const A={
@@ -1546,6 +1594,10 @@ const A={
    if(S.tab==='list'){render();return;}save();renderTabs();if(el&&P[v])el.outerHTML=qaddBtn(P[v]);},
  add:v=>{notePick(v);const q=S._dq||1;const l=S.list.find(x=>x.id===v);if(l)l.q+=q;else S.list.push({id:v,q});toast(t('added'));render();},
  lq:v=>{const[id,d]=v.split('|');const l=S.list.find(x=>x.id===id);if(!l)return;l.q+=(+d);if(l.q<=0){S.list=S.list.filter(x=>x.id!==id);S.got=(S.got||[]).filter(x=>x!==id);}render();},
+ goalSet:v=>setGoal(+v),
+ goalEdit:()=>{GOAL_EDIT=true;const y=window.scrollY;render();window.scrollTo(0,y);},
+ goalCancel:()=>{GOAL_EDIT=false;const y=window.scrollY;render();window.scrollTo(0,y);},
+ goalOff:()=>{delete S.goal;delete S.goalSeen;GOAL_EDIT=false;const y=window.scrollY;render();window.scrollTo(0,y);},
  prep:v=>{S.prep={...(S.prep||{}),[v]:!(S.prep&&S.prep[v])};const y=window.scrollY;render();window.scrollTo(0,y);},
  got:v=>{const g=new Set(S.got||[]);g.has(v)?g.delete(v):g.add(v);S.got=[...g];const y=window.scrollY;render();window.scrollTo(0,y);},
  report:v=>{const[sid,pid,st]=v.split('|');const k=sid+'|'+pid;S.reports[k]={st,at:Date.now()};
@@ -1624,6 +1676,8 @@ document.addEventListener('submit',e=>{
     const a=parseInt(e.target.querySelector('input').value,10);if(!x||!(a>0))return;
     if(x.yen0==null)x.yen0=x.yen;x.act=a;x.vd=today();x.yen=a-(x.ref>0&&x.exp?Math.round(a*x.ref/x.exp):0);
     const y=window.scrollY;render();window.scrollTo(0,y);return;}
+  if(e.target.id==='goalForm'){e.preventDefault();const y=parseInt(document.getElementById('goalIn').value,10);
+    if(!(y>0)||y>GOAL_MAX){toast(t('goalBad'));return;}setGoal(y);return;}
   if(e.target.id!=='addForm')return;e.preventDefault();
   const n=document.getElementById('fName').value.trim(),y=parseInt(document.getElementById('fYen').value,10),ty=document.getElementById('fType').value,vol=parseInt(document.getElementById('fVol').value,10)||0;
   if(!n||!(y>0))return;S.purchases.push({n,yen:y,type:ty,vol:ty==='general'?0:vol});render();
